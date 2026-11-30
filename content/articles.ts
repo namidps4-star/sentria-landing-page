@@ -2,6 +2,7 @@ import { PHARMACY_STOCK_COUNT } from "./article-pages/pharmacy-stock-count"
 import { PHARMACY_STOCK_OUTS } from "./article-pages/pharmacy-stock-outs"
 import { FEFO_PAGES } from "./article-pages/fefo"
 import { EXPIRY_WASTE_PAGES } from "./article-pages/expiry-waste"
+import { COLD_CHAIN_PAGES } from "./article-pages/cold-chain"
 
 // Articles page content: the listing (ARTICLES) and the article pages (ARTICLE_PAGES).
 
@@ -62,6 +63,19 @@ export const ARTICLES: Article[] = [
     },
     minutes: 5,
     image: "/articles/expiry-waste-boxes.jpg",
+  },
+  {
+    id: "cold-chain-pharmacy",
+    publishAt: "2026-12-07T06:00:00Z",
+    sector: "health",
+    dept: "pharmacy",
+    tag: { en: "Health › Pharmacy", fr: "Santé › Pharmacie" },
+    title: {
+      en: "How to keep fridge medicines between 2 and 8\u00a0°C",
+      fr: "Comment garder les médicaments au froid entre 2 et 8\u00a0°C",
+    },
+    minutes: 5,
+    image: "/articles/cold-chain-insulin-pens.jpg",
   },
   {
     id: "fefo-first-expired-first-out",
@@ -126,7 +140,7 @@ export type ArticlePage = {
 }
 
 
-export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES]
+export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES, ...COLD_CHAIN_PAGES]
 
 
 /* Text changes that go live on a set date, without a new deploy. Until `from`
