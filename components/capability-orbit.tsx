@@ -3,7 +3,6 @@
 import { useCallback, useEffect, useId, useRef, useState, type ButtonHTMLAttributes, type CSSProperties } from "react"
 import type { Capability } from "@/content/africa-capabilities"
 import { CapabilityBubble } from "@/components/capability-bubble"
-import { CapabilityScreen } from "@/components/capability-screen"
 import { CapabilityTrail } from "@/components/capability-trail"
 
 type Labels = {
@@ -257,20 +256,6 @@ export function CapabilityOrbit({ items, labels }: { items: Capability[]; labels
           </div>
         ))}
       </div>
-
-      <CapabilityScreen
-        items={items}
-        shown={shown}
-        open={active !== null}
-        labels={labels}
-        id={panelId}
-        onPointerEnter={(e) => {
-          if (e.pointerType === "mouse" && active !== null) clearTimer()
-        }}
-        onPointerLeave={(e) => {
-          if (e.pointerType === "mouse" && active !== null) scheduleClose()
-        }}
-      />
 
       <div className="afr-orb-bubs">
         {items.map((item, i) => (
