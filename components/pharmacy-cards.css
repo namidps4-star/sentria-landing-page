@@ -1,0 +1,61 @@
+/* The pharmacy blocks: delivery check, supplier delivery times, between branches. Built on wc-cards.css. */
+
+/* Delivery check */
+.ph-rcv td { vertical-align: middle; }
+.ph-mono { font-variant-numeric: tabular-nums; color: #6e7068; }
+.ph-flag { color: #b23a30; font-weight: 600; }
+.wc-status.ph-bad { background: #ff5a4e; color: #14150f; }
+.wc-status.ph-warn { background: #ffe9c2; color: #6b4a00; }
+.wc-status.ph-ok { background: #0b0c08; color: #d6ff3f; }
+
+/* Supplier delivery times */
+.ph-sup { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.ph-sup li { opacity: 0; transform: translateY(8px); animation: wc-rise 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; animation-delay: calc(0.3s + var(--i) * 0.15s); }
+.ph-sup-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; font-size: 14px; }
+.ph-sup-head b { font-weight: 700; }
+.ph-sup-head span { color: #6e7068; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ph-sup-head strong { color: #0b0c08; }
+.ph-sup li.late .ph-sup-head strong { color: #b23a30; }
+.ph-sup-track { position: relative; height: 14px; margin-top: 8px; border-radius: 999px; background: #eef0e6; }
+.ph-sup-track i { position: absolute; top: 0; bottom: 0; left: 0; border-radius: 999px; }
+.ph-sup-worst { background: #d9dccb; transform-origin: left; transform: scaleX(0); animation: wc-grow-x 0.9s 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.ph-sup-real { background: #0b0c08; transform-origin: left; transform: scaleX(0); animation: wc-grow-x 0.9s 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.ph-sup li.late .ph-sup-real { background: #ff5a4e; }
+.ph-sup-tick { width: 3px; margin-left: -1.5px; top: -5px !important; bottom: -5px !important; background: #d6ff3f; box-shadow: 0 0 0 2px #0b0c08; border-radius: 2px !important; }
+.ph-sup-legend { margin-top: 18px; }
+.ph-lg-tick { display: inline-block; width: 3px; height: 14px; background: #d6ff3f; box-shadow: 0 0 0 2px #0b0c08; border-radius: 2px; }
+.ph-lg-real { display: inline-block; width: 22px; height: 10px; border-radius: 999px; background: #0b0c08; }
+
+/* Between branches */
+.ph-br { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: stretch; gap: 12px; }
+.ph-br-site { display: flex; flex-direction: column; gap: 4px; border-radius: 18px; padding: 16px; background: #f6f6f2; opacity: 0; transform: translateY(8px); animation: wc-rise 0.6s 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) forwards; }
+.ph-br-site.to { background: #0b0c08; color: #f5f3ea; animation-delay: 0.7s; }
+.ph-br-site small { font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #6e7068; }
+.ph-br-site.to small { color: #b9bca6; }
+.ph-br-site b { font-size: clamp(26px, 3vw, 34px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.1; margin-top: 6px; }
+.ph-br-site span { font-size: 14px; color: #6e7068; }
+.ph-br-site.to span { color: #b9bca6; }
+.ph-br-site em { font-style: normal; font-size: 13px; font-weight: 600; margin-top: auto; padding-top: 12px; }
+.ph-br-site.to em { color: #d6ff3f; }
+.ph-br-bad { color: #b23a30; }
+.ph-br-move { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px; font-weight: 700; color: #0b0c08; white-space: nowrap; opacity: 0; animation: wc-fade 0.5s 0.55s forwards; }
+.ph-br-move span { background: #d6ff3f; border-radius: 999px; padding: 6px 10px; }
+.ph-br-move svg { overflow: visible; }
+.ph-br-send-sm { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-sup li, .ph-br-site, .ph-br-move { opacity: 1; transform: none; }
+  .ph-sup-worst, .ph-sup-real { transform: none; }
+}
+
+@media (max-width: 560px) {
+  .ph-br { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .ph-br-move { display: none; }
+  .ph-br-send-sm { display: block; margin: 12px 0 0; font-size: 14px; font-weight: 700; }
+  .ph-sup-head { flex-direction: column; gap: 2px; }
+}
+
+/* On a phone the tiles sit two by two: the action tile takes the full row. */
+@media (max-width: 760px) {
+  .wsf .wc-tiles.three .wc-tile.on { grid-column: 1 / -1; }
+}
