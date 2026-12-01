@@ -6,6 +6,7 @@ import { FR } from "@/content/fr"
 import { T } from "./t"
 import { useText, useLang } from "./lang"
 import { Eyebrow, iv } from "./ui"
+import { BookDemoButton } from "./book-demo-button"
 
 const CALENDLY_SRC = "https://assets.calendly.com/assets/external/widget.js"
 
@@ -176,9 +177,7 @@ export function Demo() {
           </div>
           <div className="calendly-inline-widget" data-url="https://calendly.com/hello-sentria/30min" suppressHydrationWarning>
             {/* Shown only until the Calendly script replaces it with the booking widget. */}
-            <a className="btn btn-ink cal-fallback" href="https://calendly.com/hello-sentria/30min" target="_blank" rel="noopener">
-              <T s="Book a demo →" />
-            </a>
+            <BookDemoButton className="cal-fallback" href="https://calendly.com/hello-sentria/30min" target="_blank" />
           </div>
         </div>
       </div>

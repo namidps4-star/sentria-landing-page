@@ -6,6 +6,7 @@ import { useSiteCurrency } from "./site-currency"
 import { WcSlowStockCard } from "./wc-slow-stock-card"
 import "./wc-cards.css"
 import "./wholesale-features.css"
+import { BookDemoButton } from "./book-demo-button"
 
 /* The pharmacy feature block: slow stock. Same layout as the wholesaler blocks; the card moves in when it is seen. */
 export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
@@ -43,9 +44,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
             </h2>
             <p className="wsf-lead">{c.lead}</p>
             <p className="wsf-note">{c.note}</p>
-            <a className="btn btn-lime" href={href}>
-              {cta}
-            </a>
+            <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
           </div>
           <figure className="wsf-fig">
             <WcSlowStockCard lang={lang} currency={currency} />

@@ -6,6 +6,7 @@ import { useSiteCurrency } from "./site-currency"
 import { WcFeatureCard } from "./wc-feature-card"
 import "./wc-cards.css"
 import "./wholesale-features.css"
+import { BookDemoButton } from "./book-demo-button"
 
 /* The feature block of one activity: the text on one side, the card on the other. The card's motion starts when it is seen. */
 export function ActivityFeatureBlock({ slug, lang }: { slug: string; lang: "en" | "fr" }) {
@@ -43,9 +44,7 @@ export function ActivityFeatureBlock({ slug, lang }: { slug: string; lang: "en" 
             </h2>
             <p className="wsf-lead">{c.lead}</p>
             <p className="wsf-note">{c.note}</p>
-            <a className="btn btn-lime" href={href}>
-              {cta}
-            </a>
+            <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
           </div>
           <figure className="wsf-fig">
             <WcFeatureCard feature={f} lang={lang} currency={currency} />

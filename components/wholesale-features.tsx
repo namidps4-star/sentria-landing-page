@@ -10,6 +10,7 @@ import { WcColdChainCard } from "./wc-cold-chain-card"
 import { WcHubsCard } from "./wc-hubs-card"
 import "./wc-cards.css"
 import "./wholesale-features.css"
+import { BookDemoButton } from "./book-demo-button"
 
 /* Five hero blocks for the wholesaler page, one per feature.
    The mockup is a live card component; money follows the visitor's currency (USD fallback). */
@@ -55,9 +56,7 @@ export function WholesaleFeatures({ lang }: { lang: "en" | "fr" }) {
               </h2>
               <p className="wsf-lead">{f.lead[lang]}</p>
               <p className="wsf-note">{f.note[lang]}</p>
-              <a className="btn btn-lime" href={href}>
-                {cta}
-              </a>
+              <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
             </div>
             <figure className="wsf-fig" aria-label={f.alt[lang]}>
               {cards[f.key]}

@@ -76,9 +76,7 @@ export function Footer() {
             <div>
               <h4>{f.brand}</h4>
               <ul>
-                {link("#demo", "Book a demo")}
                 {link("#tarifs", "Pricing")}
-                {link("#demo", "Book a demo")}
               </ul>
             </div>
           </div>

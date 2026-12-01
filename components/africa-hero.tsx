@@ -8,6 +8,7 @@ import "./africa.css"
 import "./africa-hub.css"
 import "./africa-sector.css"
 import "./africa-deep.css"
+import { BookDemoButton } from "./book-demo-button"
 
 export type Copy = {
   h1: [string, string, string]
@@ -112,9 +113,7 @@ export function AfricaHero({ copy = AFRICA_EN, id = "afr", activities, extra, pa
             </p>
             <p className="afr-start" data-rv={fade} style={{ "--i": 2 } as React.CSSProperties}>{copy.start}</p>
             <div className="afr-actions" data-rv={rise} style={{ "--i": 2 } as React.CSSProperties}>
-              <a className="afr-btn afr-btn-p" href="#demo">
-                {copy.cta}
-              </a>
+              <BookDemoButton href="#demo" label={copy.cta.replace(/\s*→$/, "")} />
               <a className="afr-btn afr-btn-s" href={copy.cta2Href}>
                 {copy.cta2}
               </a>

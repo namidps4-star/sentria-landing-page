@@ -3,6 +3,7 @@ import { T } from "./t"
 import { TrustCluster } from "./trust-cluster"
 import { Arrow, Eyebrow, iv } from "./ui"
 import { Sec, H2 } from "./section-frame"
+import { BookDemoButton } from "./book-demo-button"
 
 /* ---------------------------------------------------------------- promise */
 
@@ -66,9 +67,7 @@ export function Final() {
           </span>
         </h2>
         <div className="rv-final-foot">
-          <a className="btn btn-lime btn-xl" href="#demo" data-mag="" data-rv="scale" style={iv(2)}>
-            <T s={s.cta} />
-          </a>
+          <BookDemoButton size="xl" href="#demo" mag dataRv="scale" style={iv(2)} label={<T s={s.cta.replace(/\s*→$/, "")} />} />
           <p className="rv-final-lead" data-rv="rise" style={iv(1)}>
             <T s={s.lead} />
           </p>

@@ -5,6 +5,7 @@ import { useSiteCurrency } from "@/components/site-currency"
 import { B } from "@/components/t"
 import { Check, iv } from "@/components/ui"
 import { SITE_PRICES, formatPrice } from "@/content/prices"
+import { BookDemoButton } from "./book-demo-button"
 
 type Plan = {
   id: "decouverte" | "pro" | "business" | "entreprise"
@@ -136,9 +137,7 @@ export function PricingGrid() {
                   </li>
                 ))}
               </ul>
-              <a className={`btn ${p.featured ? "btn-ink" : "btn-line"}`} href="#demo" data-mag="">
-                <B en={p.cta.en} fr={p.cta.fr} />
-              </a>
+              <BookDemoButton href="#demo" mag label={<B en={p.cta.en} fr={p.cta.fr} />} />
             </article>
           )
         })}
