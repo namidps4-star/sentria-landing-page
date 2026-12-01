@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { C } from "@/content/en"
 import { T } from "./t"
 import { Mark } from "./ui"
+import { BookDemoButton } from "./book-demo-button"
 import { localHref, useLang, useText } from "./lang"
 import { rollGlobeClick } from "./africa-globe-roll"
 
@@ -87,9 +88,7 @@ export function Header() {
           <a className="nav-signin" href={APP_URL}>
             {txt("Sign in", "Connexion")}
           </a>
-          <a className="btn btn-lime nav-cta" href={localHref("/#demo", lang)} data-mag="">
-            <T s="Book a demo →" />
-          </a>
+          <BookDemoButton className="nav-cta" href={localHref("/#demo", lang)} mag />
           <button
             type="button"
             className="burger"
@@ -125,9 +124,7 @@ export function Header() {
           <a className="btn btn-line" href={APP_URL}>
             {txt("Sign in", "Connexion")}
           </a>
-          <a className="btn btn-lime" href={localHref("/#demo", lang)} onClick={() => setOpen(false)}>
-            <T s="Book a demo →" />
-          </a>
+          <BookDemoButton href={localHref("/#demo", lang)} onClick={() => setOpen(false)} />
         </div>
       </div>
     </header>

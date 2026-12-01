@@ -1,0 +1,45 @@
+/* Reference-style demo button: ink capsule, raised lime pill with the label, arrow in the capsule. */
+.book-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 5px 5px 5px 5px;
+  border-radius: 999px;
+  background: #1b1d13;
+  color: #f5f3ea;
+  text-decoration: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 200ms ease;
+}
+.book-demo-in {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e4ff7a, #d6ff3f);
+  color: #0b0c08;
+  font-family: var(--f-body, Poppins, system-ui, sans-serif);
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.12), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+.book-demo-arrow {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 0;
+  border-radius: 999px;
+  color: #d6ff3f;
+  font-size: 18px;
+  line-height: 1;
+}
+.book-demo:hover {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 30px rgba(214, 255, 63, 0.18);
+}
+.book-demo:focus-visible {
+  outline: 2px solid #d6ff3f;
+  outline-offset: 3px;
+}
