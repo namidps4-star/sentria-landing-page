@@ -7,7 +7,7 @@ import { useSiteCurrency } from "./site-currency"
 import { WcSlowStockCard } from "./wc-slow-stock-card"
 import { WcReceivingCard } from "./wc-receiving-card"
 import { WcSupplierCard } from "./wc-supplier-card"
-import { WcBranchCard } from "./wc-branch-card"
+import { PhBranchMap } from "./ph-branch-map"
 import "./wc-cards.css"
 import "./wholesale-features.css"
 import "./pharmacy-cards.css"
@@ -21,7 +21,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
   const href = lang === "en" ? "/en#demo" : "/fr#demo"
 
   useEffect(() => {
-    const figs = document.querySelectorAll<HTMLElement>(".wsf-fig")
+    const figs = document.querySelectorAll<HTMLElement>(".wsf-fig, .afr-mh--bare")
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -39,7 +39,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
   const cards: Record<string, ReactNode> = {
     receiving: <WcReceivingCard lang={lang} />,
     suppliers: <WcSupplierCard lang={lang} />,
-    branches: <WcBranchCard lang={lang} currency={currency} />,
+    branches: <PhBranchMap lang={lang} />,
   }
 
   return (

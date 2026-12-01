@@ -1,8 +1,7 @@
 /* Three more pharmacy feature blocks, after slow stock: the delivery check, real supplier delivery
    times, and stock sent between branches before it expires. Each matches a check that runs today
    (health.receiving.*, the learned lead time in the reorder check, health.branch.swap).
-   Example figures, made up. Money is set per market, not converted (USD fallback). */
-import type { SiteCurrency } from "./prices"
+   Example figures, made up.*/
 
 type L = "en" | "fr"
 export type Block = {
@@ -133,33 +132,18 @@ export const SUPPLIER_CARD = {
   },
 } as const
 
-export const BRANCH_CARD = {
+/* The branch transfer on the city map (components/africa-network-map.tsx): two branches, 35 boxes travel. */
+export const BRANCH_MAP = {
   en: {
-    kicker: "Between your branches",
-    title: "Amoxicillin 500\u00a0mg, lot L-224",
-    sub: "Expires in 25 days",
-    from: { name: "Branch 1, city centre", stock: "60 boxes", sales: "Sells 1 a day", verdict: "35 boxes would expire here" },
-    to: { name: "Branch 2, market", stock: "8 boxes", sales: "Sells 6 a day", verdict: "Sells all 43 in about 7 days" },
-    send: "Send 35 boxes",
-    tiles: [["35 boxes", "kept from the bin"], ["value", "stock that sells"]],
-    action: ["Next trip", "check the dates first"],
-    foot: "You decide and move the stock. Example screen, numbers made up.",
+    alt: "Map of two pharmacy branches: 35 boxes of a lot that would expire at one go to the branch that sells it",
+    from: { name: "Branch 1, centre", sub: "35 boxes would expire", l1: "Boxes, now → after", v1: "60", v1b: "60 → 25", l2: "Send", v2: "35 boxes" },
+    to: { name: "Branch 2, market", sub: "Sells 6 a day", l1: "Boxes received", v1: "35", l2: "Product", v2: "Amoxicillin" },
+    move: ["Send 35 boxes", "before they expire"],
   },
   fr: {
-    kicker: "Entre vos pharmacies",
-    title: "Amoxicilline 500\u00a0mg, lot L-224",
-    sub: "Expire dans 25 jours",
-    from: { name: "Pharmacie 1, centre-ville", stock: "60 boîtes", sales: "1 vendue par jour", verdict: "35 boîtes expireraient ici" },
-    to: { name: "Pharmacie 2, marché", stock: "8 boîtes", sales: "6 vendues par jour", verdict: "Écoule les 43 en 7 jours environ" },
-    send: "Envoyer 35 boîtes",
-    tiles: [["35 boîtes", "évitées à la poubelle"], ["value", "de stock qui se vend"]],
-    action: ["Prochain trajet", "vérifier les dates avant"],
-    foot: "Vous décidez et déplacez le stock. Écran d'exemple, chiffres fictifs.",
+    alt: "Carte de deux pharmacies : 35 boîtes d'un lot qui expirerait dans l'une partent vers celle qui le vend",
+    from: { name: "Pharmacie 1, centre", sub: "35 boîtes expireraient", l1: "Boîtes, avant → après", v1: "60", v1b: "60 → 25", l2: "Envoi", v2: "35 boîtes" },
+    to: { name: "Pharmacie 2, marché", sub: "6 vendues par jour", l1: "Boîtes reçues", v1: "35", l2: "Produit", v2: "Amoxicilline" },
+    move: ["Envoyer 35 boîtes", "avant expiration"],
   },
 } as const
-
-/* The value of the 35 boxes, per market. */
-export const BRANCH_MONEY: Record<SiteCurrency, number> = {
-  USD: 640, EUR: 590, XOF: 384000, XAF: 384000, KES: 83200, NGN: 960000, GHS: 9600,
-  UGX: 2368000, TZS: 1664000, CDF: 1792000, MAD: 6400, GBP: 510, BRL: 3520,
-}

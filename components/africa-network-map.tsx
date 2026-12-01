@@ -33,7 +33,21 @@ const TEXT = {
   },
 }
 
-type Panel = { gauge: number; wide?: boolean; name: string; sub: string; l1: string; v1: string; v1b?: string; l2: string; v2: string; dots: "from" | "to" | "days"; icon: "cross" | "gear" | "clock" }
+type Panel = { gauge: number; wide?: boolean; name: string; sub: string; l1: string; v1: string; v1b?: string; l2: string; v2: string; dots: "from" | "to" | "days"; icon: "cross" | "gear" | "clock"; n?: number; keep?: number; boxW?: number }
+
+/* What the map shows: the panels, the move label and the alt text. The port panel is optional. */
+export type MapScene = { from: Panel; to: Panel; port?: Panel; move: readonly [string, string]; alt: string }
+
+function wholesaleScene(lang: "en" | "fr"): MapScene {
+  const t = TEXT[lang]
+  return {
+    alt: t.alt,
+    move: t.move as [string, string],
+    port: { gauge: 2 / 7, name: t.port.name, sub: t.port.sub, l1: t.port.l1, v1: "2", l2: t.port.l2, v2: lang === "en" ? "5 days" : "5 jours", dots: "days", icon: "clock" },
+    from: { gauge: 4 / 34, wide: true, name: t.from.name, sub: t.from.sub, l1: t.from.l1, v1: "34", v1b: "34 → 4", l2: t.from.l2, v2: lang === "en" ? "30 units" : "30 unités", dots: "from", icon: "cross", n: 34, keep: 4 },
+    to: { gauge: 1, name: t.to.name, sub: t.to.sub, l1: t.to.l1, v1: "30", l2: t.to.l2, v2: "Metformin", dots: "to", icon: "gear", n: 30 },
+  }
+}
 
 const TRAFFIC = { en: "stock", fr: "stock" }
 
@@ -45,7 +59,7 @@ function Callout({ id, x, y, corner, stick, delay, p, lang }: { id: string; x: n
   const px = corner === "bl" ? 0 : -PW
   const py = up ? -stick - PH : stick
   const sy = up ? -stick : stick
-  const cells = Array.from({ length: p.dots === "from" ? 34 : 30 }, (_, i) => i)
+  const cells = Array.from({ length: p.n ?? (p.dots === "from" ? 34 : 30) }, (_, i) => i)
   /* the panel tilts in perspective: its far end rises, turning on the corner the stick meets */
   const ang = corner === "bl" ? -3 : 3
   const tilt = `translate(${px} ${py}) translate(${corner === "bl" ? 0 : PW} ${corner === "tr" ? 0 : PH}) skewY(${ang}) translate(${corner === "bl" ? 0 : -PW} ${corner === "tr" ? 0 : -PH})`
@@ -68,7 +82,7 @@ function Callout({ id, x, y, corner, stick, delay, p, lang }: { id: string; x: n
           {p.icon === "clock" && <path className="ico" d={`M${PW - 59} 26v12l9 7`} />}
           <line className="thin" x1="38" y1="76" x2={PW} y2="76" />
           <text className="lb" x="54" y="102">{p.l1}</text>
-          <rect className="box" x="54" y="110" width={p.wide ? 150 : 84} height="44" />
+          <rect className="box" x="54" y="110" width={p.boxW ?? (p.wide ? 150 : 84)} height="44" />
           <text className="val n1" x="64" y="146">{p.v1}</text>
           {p.v1b && <text className="val n2" x="64" y="146">{p.v1b}</text>}
           <text className="lb" x="54" y={PH - 8}>{p.l2} <tspan className="v2">{p.v2}</tspan></text>
@@ -78,7 +92,7 @@ function Callout({ id, x, y, corner, stick, delay, p, lang }: { id: string; x: n
               {cells.map((i) => {
                 const r = Math.floor(i / 12)
                 const c = i % 12
-                const lit = p.dots === "from" ? (i < 4 ? "keep" : "go") : "come"
+                const lit = p.dots === "from" ? (i < (p.keep ?? 4) ? "keep" : "go") : "come"
                 return <circle key={i} className={lit} cx={c * 11.8 + 7} cy={r * 21 + 9} r="4.6" style={{ "--k": i } as React.CSSProperties} />
               })}
             </g>
@@ -95,8 +109,51 @@ function Callout({ id, x, y, corner, stick, delay, p, lang }: { id: string; x: n
   )
 }
 
+/* The map figure alone: the picture, the pinned callouts and the moving stock. Plays when an ancestor with
+   class afr-mh gets data-in. */
+export function NetworkMap({ scene, lang }: { scene: MapScene; lang: "en" | "fr" }) {
+  const pins: [number[], string][] = [...(scene.port ? [[PORT, "port"] as [number[], string]] : []), [FROM, "from"], [TO, "to"]]
+  return (
+    <figure className="afr-mh-map">
+      <svg viewBox={`0 ${CROP[0]} ${W} ${CROP[1]}`} role="img" aria-label={scene.alt}>
+        <defs>
+          <radialGradient id="afr-mh-fade">
+            <stop offset=".62" stopColor="#fff" />
+            <stop offset="1" stopColor="#000" />
+          </radialGradient>
+          <pattern id="afr-mh-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="12" stroke="#f5f3ea" strokeOpacity=".28" strokeWidth="1.5" />
+          </pattern>
+          <mask id="afr-mh-mask" maskUnits="userSpaceOnUse" x="0" y={CROP[0]} width={W} height={CROP[1]}>
+            <rect x="0" y={CROP[0]} width={W} height={CROP[1]} fill="url(#afr-mh-fade)" />
+          </mask>
+        </defs>
+        <image href="/africa-city-map.jpg" x="0" y="0" width={W} height={H} mask="url(#afr-mh-mask)" className="pic" />
+
+        {scene.port && <Callout id="port" x={PORT[0]} y={PORT[1]} corner="bl" stick={70} delay={0.4} lang={lang} p={scene.port} />}
+        <Callout id="from" x={FROM[0]} y={FROM[1]} corner="tr" stick={25} delay={1.1} lang={lang} p={scene.from} />
+        <Callout id="to" x={TO[0]} y={TO[1]} corner="br" stick={30} delay={1.8} lang={lang} p={scene.to} />
+
+        <path className="flow" pathLength={1} d={LINE} fill="none" />
+        <circle className="runner" r="11" style={{ offsetPath: `path("${LINE}")` }} />
+        <g className="move" transform={`translate(${MID[0] - 34 - 360} ${MID[1] - 46})`}>
+          <rect width="360" height="92" rx="26" />
+          <text x="22" y="40">{scene.move[0]}</text>
+          <text x="22" y="72" className="v">{scene.move[1]}</text>
+        </g>
+
+        {pins.map(([[x, y], cls]) => (
+          <g key={cls} className={`pin ${cls}`}>
+            <circle className="ring" cx={x} cy={y} r="11" />
+            <circle className="core" cx={x} cy={y} r="5" />
+          </g>
+        ))}
+      </svg>
+    </figure>
+  )
+}
+
 export function MapHero({ kicker, title, result, lang }: { kicker?: string; title: string; result: string; lang: "en" | "fr" }) {
-  const t = TEXT[lang]
   return (
     <div className="afr-mh" data-rv="rise">
       <div className="afr-mh-copy">
@@ -104,42 +161,7 @@ export function MapHero({ kicker, title, result, lang }: { kicker?: string; titl
         <h3>{title}</h3>
         <p className="afr-mh-res">{result}</p>
       </div>
-      <figure className="afr-mh-map">
-        <svg viewBox={`0 ${CROP[0]} ${W} ${CROP[1]}`} role="img" aria-label={t.alt}>
-          <defs>
-            <radialGradient id="afr-mh-fade">
-              <stop offset=".62" stopColor="#fff" />
-              <stop offset="1" stopColor="#000" />
-            </radialGradient>
-            <pattern id="afr-mh-hatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <line x1="0" y1="0" x2="0" y2="12" stroke="#f5f3ea" strokeOpacity=".28" strokeWidth="1.5" />
-            </pattern>
-            <mask id="afr-mh-mask" maskUnits="userSpaceOnUse" x="0" y={CROP[0]} width={W} height={CROP[1]}>
-              <rect x="0" y={CROP[0]} width={W} height={CROP[1]} fill="url(#afr-mh-fade)" />
-            </mask>
-          </defs>
-          <image href="/africa-city-map.jpg" x="0" y="0" width={W} height={H} mask="url(#afr-mh-mask)" className="pic" />
-
-          <Callout id="port" x={PORT[0]} y={PORT[1]} corner="bl" stick={70} delay={0.4} lang={lang} p={{ gauge: 2 / 7, name: t.port.name, sub: t.port.sub, l1: t.port.l1, v1: "2", l2: t.port.l2, v2: lang === "en" ? "5 days" : "5 jours", dots: "days", icon: "clock" }} />
-          <Callout id="from" x={FROM[0]} y={FROM[1]} corner="tr" stick={25} delay={1.1} lang={lang} p={{ gauge: 4 / 34, wide: true, name: t.from.name, sub: t.from.sub, l1: t.from.l1, v1: "34", v1b: "34 → 4", l2: t.from.l2, v2: lang === "en" ? "30 units" : "30 unités", dots: "from", icon: "cross" }} />
-          <Callout id="to" x={TO[0]} y={TO[1]} corner="br" stick={30} delay={1.8} lang={lang} p={{ gauge: 1, name: t.to.name, sub: t.to.sub, l1: t.to.l1, v1: "30", l2: t.to.l2, v2: "Metformin", dots: "to", icon: "gear" }} />
-
-          <path className="flow" pathLength={1} d={LINE} fill="none" />
-          <circle className="runner" r="11" style={{ offsetPath: `path("${LINE}")` }} />
-          <g className="move" transform={`translate(${MID[0] - 34 - 360} ${MID[1] - 46})`}>
-            <rect width="360" height="92" rx="26" />
-            <text x="22" y="40">{t.move[0]}</text>
-            <text x="22" y="72" className="v">{t.move[1]}</text>
-          </g>
-
-          {[PORT, FROM, TO].map(([x, y], i) => (
-            <g key={i} className={`pin ${i === 0 ? "port" : i === 1 ? "from" : "to"}`}>
-              <circle className="ring" cx={x} cy={y} r="11" />
-              <circle className="core" cx={x} cy={y} r="5" />
-            </g>
-          ))}
-        </svg>
-      </figure>
+      <NetworkMap scene={wholesaleScene(lang)} lang={lang} />
     </div>
   )
 }
