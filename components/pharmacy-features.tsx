@@ -1,14 +1,20 @@
 "use client"
 
-import { useEffect } from "react"
+import { useEffect, type ReactNode } from "react"
 import { SLOW_STOCK_COPY } from "@/content/pharmacy-features"
+import { PHARMACY_BLOCKS } from "@/content/pharmacy-blocks"
 import { useSiteCurrency } from "./site-currency"
 import { WcSlowStockCard } from "./wc-slow-stock-card"
+import { WcReceivingCard } from "./wc-receiving-card"
+import { WcSupplierCard } from "./wc-supplier-card"
+import { PhBranchMap } from "./ph-branch-map"
 import "./wc-cards.css"
 import "./wholesale-features.css"
 import { BookDemoButton } from "./book-demo-button"
+import "./pharmacy-cards.css"
 
-/* The pharmacy feature block: slow stock. Same layout as the wholesaler blocks; the card moves in when it is seen. */
+/* The pharmacy feature blocks: slow stock, the delivery check, supplier delivery times and transfers between branches.
+   Same layout as the wholesaler blocks; each card moves in when it is seen. */
 export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
   const currency = useSiteCurrency()
   const c = SLOW_STOCK_COPY[lang]
@@ -16,7 +22,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
   const href = lang === "en" ? "/en#demo" : "/fr#demo"
 
   useEffect(() => {
-    const figs = document.querySelectorAll<HTMLElement>(".wsf-fig")
+    const figs = document.querySelectorAll<HTMLElement>(".wsf-fig, .afr-mh--bare")
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -30,6 +36,12 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
     figs.forEach((f) => io.observe(f))
     return () => io.disconnect()
   }, [])
+
+  const cards: Record<string, ReactNode> = {
+    receiving: <WcReceivingCard lang={lang} />,
+    suppliers: <WcSupplierCard lang={lang} />,
+    branches: <PhBranchMap lang={lang} />,
+  }
 
   return (
     <section className="wsf" aria-label={lang === "en" ? "Pharmacy features" : "Fonctions pour les pharmacies"}>
@@ -51,6 +63,26 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
           </figure>
         </div>
       </article>
+      {PHARMACY_BLOCKS.map((f) => (
+        <article key={f.key} className="wsf-item">
+          <div className="wrap wsf-grid">
+            <div className="wsf-text">
+              <div className="wsf-kicker">{f.kicker[lang]}</div>
+              <h2 className="wsf-h">
+                {f.h2[lang][0]}
+                <br />
+                {f.h2[lang][1]}
+              </h2>
+              <p className="wsf-lead">{f.lead[lang]}</p>
+              <p className="wsf-note">{f.note[lang]}</p>
+              <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
+            </div>
+            <figure className="wsf-fig" aria-label={f.alt[lang]}>
+              {cards[f.key]}
+            </figure>
+          </div>
+        </article>
+      ))}
     </section>
   )
 }
