@@ -4,7 +4,7 @@ import { WcPillBars } from "./wc-pill-bars"
 import { money } from "./wc-format"
 
 /* Example rates from USD for the example figures only (not live rates). */
-const RATE: Record<SiteCurrency, number> = { USD: 1, EUR: 0.92, XOF: 600, KES: 130, NGN: 1500, GHS: 15 }
+const RATE: Record<SiteCurrency, number> = { USD: 1, EUR: 0.92, XOF: 600, XAF: 600, KES: 130, NGN: 1500, GHS: 15, UGX: 3700, TZS: 2600, CDF: 2800, MAD: 10, GBP: 0.79, BRL: 5.5 }
 export const scaled = (usd: number, cur: SiteCurrency) => Math.round(usd * RATE[cur] / 10) * 10
 
 /* One feature card: a big figure, bars, a short table with a status, three tiles and one action. */

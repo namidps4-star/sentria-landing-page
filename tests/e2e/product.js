@@ -78,8 +78,8 @@ const { playwright, LAUNCH, APP_URL, pass, results, IGNORED_ERRORS, SHOTS } = re
       const W = innerWidth
       const sw = document.documentElement.scrollWidth
       const clipped = (el) => {
-        for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
-          if (/hidden|clip/.test(getComputedStyle(a).overflowX) && a.getBoundingClientRect().right <= W + 1) return true
+        for (let a = el.parentElement; a && a !== document.body; a = a.parentElement) {
+          if (/hidden|clip|auto|scroll/.test(getComputedStyle(a).overflowX) && a.getBoundingClientRect().right <= W + 1) return true
         }
         return false
       }

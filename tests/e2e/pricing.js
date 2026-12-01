@@ -16,7 +16,7 @@ const digits = (t) => Number(String(t).replace(/[^\d]/g, ''))
       const m = src.match(new RegExp(`${cur}:\\s*\\[\\s*([\\d_]+)\\s*,\\s*([\\d_]+)\\s*\\]`))
       return m && [Number(m[1].replace(/_/g, '')), Number(m[2].replace(/_/g, ''))].join('/')
     }
-    for (const cur of ['EUR', 'USD', 'XOF', 'KES', 'NGN', 'GHS']) {
+    for (const cur of ['EUR', 'USD', 'XOF', 'XAF', 'KES', 'NGN', 'GHS', 'UGX', 'TZS', 'CDF', 'MAD', 'GBP', 'BRL']) {
       pass(read(site, cur) === read(app, cur), `${cur}: site ${read(site, cur)} and app ${read(app, cur)}`)
     }
   } else {
@@ -34,6 +34,8 @@ const digits = (t) => Number(String(t).replace(/[^\d]/g, ''))
     ['en', '/en', 1440, null, 'USD'],
     ['fr', '/fr', 1440, 'BJ', 'XOF'],
     ['en', '/en', 390, 'KE', 'KES'],
+    ['fr', '/fr', 390, 'CM', 'XAF'],
+    ['en', '/en', 1440, 'GB', 'GBP'],
   ]
   for (const [lang, url, width, country, cur] of runs) {
     const [pro, business] = expected(cur)
