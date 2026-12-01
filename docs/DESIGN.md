@@ -87,7 +87,7 @@ Pattern on the page: the grounds alternate between light, dark and lime, with sa
 - `.btn-lime`: lime with ink text. On hover it turns #e6ff7a and gains a soft lime shadow (see section 11).
 - `.btn-ink`, `.btn-line`, `.btn-xl` (larger) are the other variants.
 - Hero call to action strip: three equal blocks. Lime "Book a demo →", a cream play button for the product tour, and a sand "See how it works".
-- Header: lime "Book a demo →" pill.
+- Header: "Book a demo" is the reference-style capsule (`components/book-demo-button.tsx`): ink capsule, raised lime pill with the label, arrow in the capsule. Used in the desktop nav and the mobile menu.
 - A section that asks for action ends in one "Book a demo" button. Other actions are text links.
 
 ## 6. Header and footer
