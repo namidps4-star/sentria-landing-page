@@ -137,7 +137,9 @@ export function PricingGrid() {
                   </li>
                 ))}
               </ul>
-              <BookDemoButton href="#demo" mag label={<B en={p.cta.en} fr={p.cta.fr} />} />
+              {(p.featured || p.id === "entreprise") && (
+                <BookDemoButton href="#demo" mag label={<B en={p.cta.en} fr={p.cta.fr} />} />
+              )}
             </article>
           )
         })}
