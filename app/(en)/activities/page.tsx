@@ -9,7 +9,7 @@ import { GLOBAL_HUB_CARDS } from "@/content/global-hub-cards"
 export const metadata: Metadata = {
   title: "Find your activity | SentrIA",
   description: "Pick the activity that matches your business and see how SentrIA tracks it.",
-  alternates: { languages: { en: "https://sentriahq.dev/activities", fr: "https://sentriahq.dev/fr/activites" } },
+  alternates: { canonical: "/activities", languages: { en: "/activities", fr: "/fr/activites" } },
 }
 
 export default function Page() {

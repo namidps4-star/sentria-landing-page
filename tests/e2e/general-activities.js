@@ -1,6 +1,7 @@
 // General activity pages (pharmacy, wholesaler, farm) for any country: EN /activities/*, FR /fr/activites/*.
-const { chromium } = require('playwright')
-const base = process.env.APP_URL || 'http://localhost:3300'
+const { playwright, LAUNCH, APP_URL } = require('./env')
+const { chromium } = playwright()
+const base = APP_URL
 let bad = 0
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++ }
 const PAGES = [
@@ -13,7 +14,7 @@ const PAGES = [
 ]
 
 ;(async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] })
+  const b = await chromium.launch(LAUNCH)
   for (const [path, h1] of PAGES) {
     const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } })
     await ctx.addInitScript(() => localStorage.setItem('sentria-skip-intro', '1'))

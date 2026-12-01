@@ -5,6 +5,7 @@ import { ACTIVITY_COPY } from "@/content/africa-activities"
 import { activityPath } from "@/content/africa-urls"
 import { GENERAL_ACTIVITIES } from "@/content/general-activities"
 import { SECTOR_PAGE } from "@/content/sector-pages"
+import { SECTOR_SLUGS, sectorPath, type SectorKey } from "@/content/sector-urls"
 
 const LANGS = { en: "https://sentriahq.dev/en", fr: "https://sentriahq.dev/fr" }
 const SITE = "https://sentriahq.dev"
@@ -51,6 +52,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return [
         { url: languages.en, changeFrequency: "monthly" as const, priority: 0.7, alternates },
         { url: languages.fr, changeFrequency: "monthly" as const, priority: 0.7, alternates },
+      ]
+    }),
+    ...(Object.keys(SECTOR_SLUGS) as SectorKey[]).flatMap((k) => {
+      const alternates = { languages: { en: `${SITE}${sectorPath("en", k)}`, fr: `${SITE}${sectorPath("fr", k)}` } }
+      return [
+        { url: alternates.languages.en, changeFrequency: "monthly" as const, priority: 0.7, alternates },
+        { url: alternates.languages.fr, changeFrequency: "monthly" as const, priority: 0.7, alternates },
       ]
     }),
     { url: "https://sentriahq.dev/privacy", changeFrequency: "yearly", priority: 0.3 },

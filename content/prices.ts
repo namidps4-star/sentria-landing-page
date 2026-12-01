@@ -5,9 +5,16 @@ export const SITE_PRICES = {
   EUR: [49, 99],
   USD: [49, 99],
   XOF: [32_000, 65_000],
+  XAF: [32_000, 65_000],
   KES: [5_400, 11_000],
   NGN: [42_000, 87_000],
   GHS: [540, 1_100],
+  UGX: [160_000, 325_000],
+  TZS: [110_000, 215_000],
+  CDF: [110_000, 215_000],
+  MAD: [540, 1_100],
+  GBP: [42, 85],
+  BRL: [215, 439],
 } as const
 
 export type SiteCurrency = keyof typeof SITE_PRICES
@@ -19,9 +26,16 @@ export const FALLBACK_CURRENCY: SiteCurrency = "USD"
 
 const COUNTRY_CURRENCY: Record<string, SiteCurrency> = {
   BJ: "XOF", BF: "XOF", CI: "XOF", GW: "XOF", ML: "XOF", NE: "XOF", SN: "XOF", TG: "XOF",
+  CM: "XAF", GA: "XAF", TD: "XAF", CG: "XAF", CF: "XAF", GQ: "XAF",
   KE: "KES",
   NG: "NGN",
   GH: "GHS",
+  UG: "UGX",
+  TZ: "TZS",
+  CD: "CDF",
+  MA: "MAD",
+  GB: "GBP",
+  BR: "BRL",
   FR: "EUR", AT: "EUR", BE: "EUR", CY: "EUR", DE: "EUR", EE: "EUR", ES: "EUR", FI: "EUR",
   GR: "EUR", HR: "EUR", IE: "EUR", IT: "EUR", LT: "EUR", LU: "EUR", LV: "EUR", MT: "EUR",
   NL: "EUR", PT: "EUR", SI: "EUR", SK: "EUR",

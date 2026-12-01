@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (ph) return share(`${ph.name.fr} | SentrIA`, "Page en préparation. Réservez une démo et nous vous présenterons cette activité.")
   const a = generalBySlug("fr", activity)
   if (!a) return {}
-  const alternates = { languages: { en: `https://sentriahq.dev/activities/${a.en}`, fr: `https://sentriahq.dev/fr/activites/${a.fr}` } }
+  const alternates = { canonical: `/fr/activites/${a.fr}`, languages: { en: `/activities/${a.en}`, fr: `/fr/activites/${a.fr}` } }
   return { ...share(`${headline(a.copy.fr.h1)} | SentrIA`, a.copy.fr.lead), alternates }
 }
 

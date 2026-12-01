@@ -1,0 +1,18 @@
+{
+  "about": "Lab budgets for tests/e2e/perf.js. Each page is loaded as a first-time visitor (intro plays) in a fresh context from the local production server, no network throttling; the median of the runs is compared with these limits. Tighten freely; raising a limit needs a reason in the commit message.",
+  "pages": ["/", "/en", "/fr"],
+  "runs": 3,
+  "viewports": { "desktop": [1440, 900], "phone": [390, 844] },
+  "budgets": {
+    "lcp_ms": 500,
+    "cls": 0.03,
+    "inp_ms": 150,
+    "load_ms": 600
+  },
+  "baseline": {
+    "date": "2026-12-01",
+    "ci_runner_slowest_median": { "lcp_ms": 144, "cls": 0.014, "inp_ms": 48, "load_ms": 171 },
+    "cloud_container_slowest_median": { "lcp_ms": 252, "cls": 0.014, "inp_ms": 64, "load_ms": 277 },
+    "margin": "about 2x the slower of the two machines, so both CI and a local scripts/verify.sh pass"
+  }
+}

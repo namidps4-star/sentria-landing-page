@@ -73,6 +73,9 @@
     flex-wrap: wrap;
     gap: 12px;
   }
+  .qf .quickfit-label {
+    flex: 1 1 100%;
+  }
   .qf-scroll {
     flex: 1 1 100%;
     /* the row scrolls sideways on a phone: fade its right edge so the cut-off choice reads as more */

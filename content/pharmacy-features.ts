@@ -9,6 +9,13 @@ export const SLOW_STOCK_MONEY: Record<SiteCurrency, { buckets: number[]; product
   KES: { buckets: [286000, 481000, 702000], products: [273000, 247000, 182000] },
   NGN: { buckets: [3300000, 5550000, 8100000], products: [3150000, 2850000, 2100000] },
   GHS: { buckets: [33000, 55500, 81000], products: [31500, 28500, 21000] },
+  XAF: { buckets: [1320000, 2220000, 3240000], products: [1260000, 1140000, 840000] },
+  UGX: { buckets: [8140000, 13690000, 19980000], products: [7770000, 7030000, 5180000] },
+  TZS: { buckets: [5720000, 9620000, 14040000], products: [5460000, 4940000, 3640000] },
+  CDF: { buckets: [6160000, 10360000, 15120000], products: [5880000, 5320000, 3920000] },
+  MAD: { buckets: [22000, 37000, 54000], products: [21000, 19000, 14000] },
+  GBP: { buckets: [1740, 2920, 4270], products: [1660, 1500, 1110] },
+  BRL: { buckets: [12100, 20350, 29700], products: [11550, 10450, 7700] },
 }
 
 export const SLOW_STOCK_COPY = {
