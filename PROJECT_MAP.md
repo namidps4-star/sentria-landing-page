@@ -65,6 +65,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Copy and translation: `content/fr.ts` maps English strings to French for the homepage. Every visible change must be made in both languages.
 - Article updates: `content/articles.ts` (`ARTICLE_UPDATES`, `liveUpdate`, `isLive`) decides which text and cards are visible by date (UTC).
 - SEO: `content/seo.ts` (titles, descriptions, hreflang), `app/(en)/sitemap.ts`, the `alternates` metadata on each Africa page.
+- Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
 
 ## Sensitive files and restricted areas
@@ -83,5 +84,5 @@ Changes here need explicit approval and a note in the commit message:
 ## Known open items
 
 - `AGENTS.md` still names Next.js 16.3.8; the lockfile is on 16.4.6. `AGENTS.md` is part of the harness, so the owner updates it.
-- The sector pages (`/sectors/*`, `/fr/secteurs/*`) are indexable but missing from the sitemap, and they inherit the home page's canonical and hreflang (`/en`, `/fr`). `/activities/*` pages have no canonical. `/privacy` and `/terms` list no hreflang while their French pages point to them. Open SEO decision.
+- `/en` names `/` as its canonical, and `/` redirects by browser language (`proxy.ts`). Open SEO decision; `tests/e2e/routes.js` exempts `/en` from its canonical check for this reason.
 - `tests/e2e/pricing.js` compares the price list with the app only when the app repo sits next to this one; on CI it prints that the comparison was skipped.
