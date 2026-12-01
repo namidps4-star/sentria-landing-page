@@ -151,6 +151,8 @@ Never use, from the design rules:
 
 Open conflicts, to decide:
 
+0. The demand-forecast view on the agriculture pages (`components/agri-planned-features.tsx`) uses two frosted-glass cards over a photo, at the founder's request, to match the weather-screen reference. It breaks the frosted-glass rule on purpose. Decide whether to keep it.
+
 1. The Flow section (12) shows four numbered circles, 01 to 04. Kept at the founder's request, which overrides the "01, 02, 03" never-use rule for this section.
 2. ~~`.btn-lime:hover` adds a lime shadow.~~ Resolved: `box-shadow: 0 10px 40px rgba(214,255,63,0.35)` is a tinted elevation shadow (Y-offset, directional). Not a halo. Keep it.
 3. ~~The compare headline "Not a dashboard. A decision layer." uses the contrast form.~~ Resolved: the rule bans *new* contrast copy; this one predates the rule. Keep it, add no more.
@@ -174,3 +176,13 @@ Open conflicts, to decide:
 7. ~~The compare table's dashboard cells were blocks with the words only for screen readers.~~ Resolved: each cell shows its word (Yes, Partially, No) as a chip, and a legend line sits under the table in EN and FR.
 8. ~~The decision queue showed "94%" with no label.~~ Resolved: each percentage reads "94% confidence" (EN) and "94 % de confiance" (FR).
 9. ~~The FAQ priced in euros while Tarifs showed the visitor's currency.~~ Resolved: the FAQ answer uses `{pro}` and `{business}` placeholders, filled from `SITE_PRICES` through `useSiteCurrency()` (`components/site-currency.ts`), the same hook Tarifs uses. Copy says "in your currency" in EN and FR.
+
+## 14. Agriculture pages: four feature blocks
+
+- Four blocks sit under the agriculture sector page, the Africa pages and the global activity pages for farm, cooperative and silo: shelf life, seasonal stock, demand forecast, depot transfers (`components/agri-planned-features.tsx`, copy in `content/agri-planned.ts`, photos in `public/agri/`).
+- Each block's small label names what the page is about (Agriculture on the sector page; Farm, Agricultural cooperative or Grain silo on the activity pages). The founder asked to drop the "Planned" label. None of the four features exists yet, so each view says "Illustration only" in its caption; the label rule in section 10 is waived here at the founder's request.
+- The views are illustrations with no figures. Each says so in its caption. Photos are credited in the captions, as "Photo: Name, Unsplash".
+- Motion: each figure plays once when it is seen (an observer sets `data-in`). The resting state is the finished picture, so reduced motion and no-JS show it still.
+- The depot view reuses the pharmacy branch transfer map (`NetworkMap`), worded for two depots.
+- No demo button inside these blocks: the header and the footer carry it.
+

@@ -16,7 +16,7 @@ Stack: Next.js 16.4.6, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 | `components/` | UI. One component per file; no data beyond props and the `content/` modules. |
 | `content/` | All copy and data as typed modules: `en-*.ts` and `fr.ts` (homepage copy), `articles.ts` + `article-pages/` (articles), `africa-*.ts` and `sector-*.ts` (Africa and sector pages), `prices.ts` (plan prices), `legal.ts`, `seo.ts`. Business rules for copy live here, not in components. |
 | `styles/`, `app/*.css` | Stylesheets. `app/globals.css` and `app/revamp.css` are the homepage's tokens and base styles; `styles/` holds the section partials imported by the layouts. |
-| `public/` | Static files served as-is (photos, icons, email logo). About 60 MB. |
+| `public/` | Static files served as-is (photos, icons, email logo). About 60 MB. `public/agri/` holds the photos of the agriculture planned blocks. |
 | `assets/` | Source images and credits (`assets/sectors/CREDITS.md`). Not served. |
 | `docs/` | `DESIGN.md` (design law for the homepage) and `mockups/` (design references). |
 | `email/` | Outreach email footer (`footer.html`, `footer.txt`). Not part of the build. |
@@ -66,6 +66,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Article updates: `content/articles.ts` (`ARTICLE_UPDATES`, `liveUpdate`, `isLive`) decides which text and cards are visible by date (UTC).
 - SEO: `content/seo.ts` (titles, descriptions, hreflang), `app/(en)/sitemap.ts`, the `alternates` metadata on each Africa page.
 - Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
+- Agriculture planned features: `content/agri-planned.ts` (copy EN/FR and which activities show them) feeds `components/agri-planned-features.tsx`, placed by the sector page and the four activity routes.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
 
 ## Sensitive files and restricted areas

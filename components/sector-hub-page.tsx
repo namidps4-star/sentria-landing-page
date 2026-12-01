@@ -7,6 +7,7 @@ import { SECTOR_DATA as SECTOR_TEXT } from "@/content/sectors"
 import { SECTOR_LIST } from "@/content/africa-activities"
 import { GENERAL_ACTIVITIES } from "@/content/general-activities"
 import "./sector-page.css"
+import { AgriPlannedFeatures } from "./agri-planned-features"
 
 /* A sector's own page: its activities in the ring (each one linking to its page), then the three heroes of the sector.
    Used for the sectors that have no page of their own yet. Healthcare keeps its own page. */
@@ -61,6 +62,7 @@ export function SectorHubPage({ sector, lang }: { sector: HubSectorKey; lang: "e
             <ActivityRing lang={lang} base="" cards={cards} text={ringText} />
           </section>
           <SectorHeroes hero={HUB[sector].heroes} lang={lang} />
+          {sector === "agriculture" && <AgriPlannedFeatures lang={lang} />}
         </>
       }
     />

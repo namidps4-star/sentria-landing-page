@@ -15,6 +15,8 @@ import { activityPhoto } from "@/content/africa-sector-catalog"
 import { designFor } from "@/content/africa-designs"
 import { SECTOR_PAGE } from "@/content/sector-pages"
 import { activityAlternates } from "@/content/africa-urls"
+import { AgriPlannedFeatures } from "@/components/agri-planned-features"
+import { isAgriActivity } from "@/content/agri-planned"
 
 type Params = Promise<{ lang: string; activity: string }>
 
@@ -49,7 +51,7 @@ export default async function Page({ params }: { params: Params }) {
       video
       copy={{ ...copy.fr, photoAlt: pic?.alt ?? copy.fr.photoAlt }}
       id={activity}
-      extra={<AfricaCapabilities slug={activity} lang="fr" beforeFaq={activity === "grossiste-pharma" ? <WholesaleFeatures lang="fr" /> : activity === "pharmacie" ? <PharmacyFeatures lang="fr" /> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="fr" /> : undefined} />}
+      extra={<AfricaCapabilities slug={activity} lang="fr" beforeFaq={activity === "grossiste-pharma" ? <WholesaleFeatures lang="fr" /> : activity === "pharmacie" ? <PharmacyFeatures lang="fr" /> : isAgriActivity(activity) ? <>{hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="fr" /> : null}<AgriPlannedFeatures lang="fr" topic={activity} /></> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="fr" /> : undefined} />}
       photo={pic ? { src: pic.src, credit: pic.credit } : undefined}
       compact
       tone={designFor(activity).tone}

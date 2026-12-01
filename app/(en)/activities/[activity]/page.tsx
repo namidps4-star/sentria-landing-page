@@ -8,6 +8,8 @@ import { GENERAL_ACTIVITIES, generalBySlug } from "@/content/general-activities"
 import { PLACEHOLDER_ACTIVITIES } from "@/content/health-sector"
 import { ActivityPlaceholder } from "@/components/activity-placeholder"
 import { share, headline } from "@/content/share"
+import { AgriPlannedFeatures } from "@/components/agri-planned-features"
+import { isAgriActivity } from "@/content/agri-planned"
 
 type Params = Promise<{ activity: string }>
 
@@ -31,7 +33,7 @@ export default async function Page({ params }: { params: Params }) {
   if (!a) notFound()
   return (
     <>
-      <AfricaHero video copy={a.copy.en} id={a.key} photo={a.photo} extra={<AfricaCapabilities slug={a.key} lang="en" beforeFaq={a.key === "grossiste-pharma" ? <WholesaleFeatures lang="en" /> : a.key === "pharmacie" ? <PharmacyFeatures lang="en" /> : undefined} />} />
+      <AfricaHero video copy={a.copy.en} id={a.key} photo={a.photo} extra={<AfricaCapabilities slug={a.key} lang="en" beforeFaq={a.key === "grossiste-pharma" ? <WholesaleFeatures lang="en" /> : a.key === "pharmacie" ? <PharmacyFeatures lang="en" /> : isAgriActivity(a.key) ? <AgriPlannedFeatures lang="en" topic={a.key} /> : undefined} />} />
     </>
   )
 }
