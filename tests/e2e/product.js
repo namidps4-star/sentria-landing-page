@@ -77,15 +77,22 @@ const { playwright, LAUNCH, APP_URL, pass, results, IGNORED_ERRORS, SHOTS } = re
     const side = await p.evaluate(() => {
       const W = innerWidth
       const sw = document.documentElement.scrollWidth
+      const clipped = (el) => {
+        for (let a = el.parentElement; a && a !== document.documentElement; a = a.parentElement) {
+          if (/hidden|clip/.test(getComputedStyle(a).overflowX) && a.getBoundingClientRect().right <= W + 1) return true
+        }
+        return false
+      }
       const wide = sw > W
         ? [...document.querySelectorAll('body *')]
-            .filter((el) => el.getBoundingClientRect().right > W + 1)
+            .filter((el) => el.getBoundingClientRect().right > W + 1 && !clipped(el))
             .slice(0, 5)
             .map((el) => `${el.tagName.toLowerCase()}.${String(el.className || '').split(' ')[0]} right=${Math.round(el.getBoundingClientRect().right)}`)
         : []
-      return { ok: sw <= W, over: sw - W, wide }
+      const sizes = `innerWidth=${W} clientWidth=${document.documentElement.clientWidth} bodyScroll=${document.body.scrollWidth}`
+      return { ok: sw <= W, over: sw - W, wide, sizes }
     })
-    pass(side.ok, `${tag}: no sideways scroll${side.ok ? '' : ` (${side.over}px over: ${side.wide.join(', ')})`}`)
+    pass(side.ok, `${tag}: no sideways scroll${side.ok ? '' : ` (${side.over}px over, ${side.sizes}, unclipped: ${side.wide.join(', ') || 'none'})`}`)
     pass(errs.length === 0, `${tag}: no page errors${errs.length ? ': ' + errs.join(' | ') : ''}`)
     await ctx.close()
   }
