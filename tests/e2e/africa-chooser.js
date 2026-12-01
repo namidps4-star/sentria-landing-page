@@ -1,11 +1,12 @@
 // Africa hub activity chooser: the photo ring (EN /africa, FR /afrique). Real mouse and wheel input, not synthetic events.
-const { chromium } = require('playwright')
-const base = process.env.APP_URL || 'http://localhost:3300'
+const { playwright, LAUNCH, APP_URL } = require('./env')
+const { chromium } = playwright()
+const base = APP_URL
 let bad = 0
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) bad++ }
 
 ;(async () => {
-  const b = await chromium.launch({ executablePath: process.env.CHROMIUM || '/opt/pw-browsers/chromium', args: ['--no-sandbox'] })
+  const b = await chromium.launch(LAUNCH)
   for (const [name, path, vp, hrefRe, reduced] of [
     ['en', '/africa', { width: 1440, height: 900 }, /\/africa\/en\/pharmacy$/, false],
     ['fr', '/afrique', { width: 1440, height: 900 }, /\/afrique\/fr\/pharmacie$/, false],

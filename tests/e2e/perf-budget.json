@@ -1,0 +1,16 @@
+{
+  "about": "Lab budgets for tests/e2e/perf.js. Each page is loaded as a first-time visitor (intro plays) in a fresh context; the median of the runs is compared with these limits. Set from what the site measured, with the margin below. Tighten freely; raising a limit needs a reason in the commit message.",
+  "pages": ["/", "/en", "/fr"],
+  "runs": 3,
+  "viewports": { "desktop": [1440, 900], "phone": [390, 844] },
+  "budgets": {
+    "lcp_ms": 4000,
+    "cls": 0.1,
+    "inp_ms": 200,
+    "load_ms": 4000
+  },
+  "baseline": {
+    "source": "provisional: local container, to be replaced by the CI runner's numbers",
+    "margin": "about 2x the slowest median"
+  }
+}

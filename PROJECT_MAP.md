@@ -6,7 +6,7 @@ Last checked against the repository: 2026-11-19 (branch `new_feat`). Update this
 
 `sentria-landing-page` is the public marketing site for SentrIA at sentriahq.dev. It is a static Next.js 16 App Router site: no database, no API routes, no server-side data fetching and no authentication. Every page is built from typed content modules in `content/` and the components in `components/`. The product app (`app.sentriahq.dev`) and the data backend are separate repositories and are not part of this one.
 
-Stack: Next.js 16.3.8, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-config-next`), pnpm (`pnpm-lock.yaml`), Playwright browser suites in `tests/e2e`, three.js 0.187 (Africa globe), deployed on Vercel (`vercel.json`, framework `nextjs`).
+Stack: Next.js 16.4.6, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-config-next`), pnpm (`pnpm-lock.yaml`), Playwright browser suites in `tests/e2e`, three.js 0.187 (Africa globe), deployed on Vercel (`vercel.json`, framework `nextjs`).
 
 ## Directories
 
@@ -21,7 +21,7 @@ Stack: Next.js 16.3.8, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 | `docs/` | `DESIGN.md` (design law for the homepage) and `mockups/` (design references). |
 | `email/` | Outreach email footer (`footer.html`, `footer.txt`). Not part of the build. |
 | `legacy/` | The previous single-page site (`legacy/index.html`). Excluded from lint and types; used as the reference for the content guard. |
-| `tests/e2e/` | Playwright browser suites, run by `scripts/verify.sh` against the production build. |
+| `tests/e2e/` | Playwright browser suites, run by `scripts/verify.sh` (through `run-all.js`) against the production build. `routes.js` reads every route from the build and the sitemap; `perf.js` checks LCP, CLS, INP and load time against `perf-budget.json`. |
 | `scripts/` | Verification: `verify.sh` (all checks) and `check_secrets.sh` (secret scan). |
 | `.githooks/` | Git hooks. `pre-commit` runs the secret scan. Enable once per clone: `git config core.hooksPath .githooks`. |
 | `.claude/` | Assistant configuration: `settings.json` (permission rules) and `skills/`. |
@@ -82,6 +82,6 @@ Changes here need explicit approval and a note in the commit message:
 
 ## Known open items
 
-- `next` 16.3.8 has open critical and high advisories (fixed in 16.4.5 and later). Upgrading changes the production runtime: needs approval.
-- `tests/e2e/content.js` fails on old strings missing from the new pages: a copy decision (restore the copy or update the reference).
-- `tests/e2e/layout.js` reports a `requestStorageAccess` page error from a third-party script in the test sandbox. The error is not in this repository's code.
+- `AGENTS.md` still names Next.js 16.3.8; the lockfile is on 16.4.6. `AGENTS.md` is part of the harness, so the owner updates it.
+- The sector pages (`/sectors/*`, `/fr/secteurs/*`) are indexable but missing from the sitemap, and they inherit the home page's canonical and hreflang (`/en`, `/fr`). `/activities/*` pages have no canonical. `/privacy` and `/terms` list no hreflang while their French pages point to them. Open SEO decision.
+- `tests/e2e/pricing.js` compares the price list with the app only when the app repo sits next to this one; on CI it prints that the comparison was skipped.
