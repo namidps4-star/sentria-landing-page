@@ -84,5 +84,4 @@ Changes here need explicit approval and a note in the commit message:
 ## Known open items
 
 - `AGENTS.md` still names Next.js 16.3.8; the lockfile is on 16.4.6. `AGENTS.md` is part of the harness, so the owner updates it.
-- `/en` names `/` as its canonical, and `/` redirects by browser language (`proxy.ts`). Open SEO decision; `tests/e2e/routes.js` exempts `/en` from its canonical check for this reason.
 - `tests/e2e/pricing.js` compares the price list with the app only when the app repo sits next to this one; on CI it prints that the comparison was skipped.

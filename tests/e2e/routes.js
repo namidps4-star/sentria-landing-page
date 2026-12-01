@@ -58,8 +58,7 @@ const grab = (h, re) => (h.match(re) || [])[1]
   bad('every sitemap page has exactly one h1', h1)
   bad('no sitemap page is marked noindex', noindexInMap)
   bad('every indexable page is in the sitemap', missing)
-  // /en points its canonical at /, which redirects by browser language (proxy.ts); the home pair is left as it is.
-  bad('every sitemap page names itself as canonical', [...sitemap].filter((r) => head[r] && r !== '/en' && head[r].canonical !== r).map((r) => `${r} -> ${head[r].canonical}`))
+  bad('every sitemap page names itself as canonical', [...sitemap].filter((r) => head[r] && head[r].canonical !== r).map((r) => `${r} -> ${head[r].canonical}`))
   const pairs = []
   for (const r of sitemap) {
     const a = head[r]?.alt
