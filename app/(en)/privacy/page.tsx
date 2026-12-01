@@ -4,7 +4,7 @@ import { LEGAL_TITLES } from "@/content/legal"
 
 export const metadata: Metadata = {
   title: `${LEGAL_TITLES.privacy[1]} | SentrIA`,
-  alternates: { canonical: "/privacy" },
+  alternates: { canonical: "/privacy", languages: { en: "/privacy", fr: "/fr/privacy" } },
   robots: { index: true, follow: true },
 }
 

@@ -31,7 +31,7 @@ const HUB: Record<HubSectorKey, { hub: HubSector; heroes: HubSector }> = {
   retail: { hub: "distribution", heroes: "distribution" },
 }
 
-function text(key: HubSectorKey, lang: "en" | "fr") {
+export function sectorText(key: HubSectorKey, lang: "en" | "fr") {
   if (key === "retail") {
     const s = SECTOR_LIST.find((x) => x.key === "retail")!
     return { title: s.name[lang], desc: s.direct[lang] }
@@ -42,7 +42,7 @@ function text(key: HubSectorKey, lang: "en" | "fr") {
 
 export function SectorHubPage({ sector, lang }: { sector: HubSectorKey; lang: "en" | "fr" }) {
   const en = lang === "en"
-  const t = text(sector, lang)
+  const t = sectorText(sector, lang)
   const cards = cardsFor(HUB[sector].hub)
   const general = GENERAL_ACTIVITIES.find((g) => g.key === GENERAL_KEY[sector])
   if (!general) return null

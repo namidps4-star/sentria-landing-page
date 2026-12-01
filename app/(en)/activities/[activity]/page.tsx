@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { activity } = await params
   const a = generalBySlug("en", activity)
   if (!a) return {}
-  const alternates = { languages: { en: `https://sentriahq.dev/activities/${a.en}`, fr: `https://sentriahq.dev/fr/activites/${a.fr}` } }
+  const alternates = { canonical: `/activities/${a.en}`, languages: { en: `/activities/${a.en}`, fr: `/fr/activites/${a.fr}` } }
   return { ...share(`${headline(a.copy.en.h1)} | SentrIA`, a.copy.en.lead), alternates }
 }
 

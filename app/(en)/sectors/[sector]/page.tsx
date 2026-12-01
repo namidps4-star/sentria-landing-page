@@ -1,9 +1,12 @@
 import { notFound } from "next/navigation"
 import { AfricaHero } from "@/components/africa-hero"
 import { ActivityRing } from "@/components/activity-ring"
-import { SectorHubPage, SectorHeroes, type HubSectorKey } from "@/components/sector-hub-page"
+import type { Metadata } from "next"
+import { SectorHubPage, SectorHeroes, sectorText, type HubSectorKey } from "@/components/sector-hub-page"
 import { HEALTH_SECTOR, HEALTH_PHOTO } from "@/content/health-sector"
 import { HEALTH_HUB_CARDS } from "@/content/health-hub-cards"
+import { sectorAlternates, sectorFromSlug } from "@/content/sector-urls"
+import { share } from "@/content/share"
 
 type Params = Promise<{ sector: string }>
 
@@ -17,6 +20,14 @@ const HUB_SLUGS: Record<string, HubSectorKey> = {
   logistics: "logistics",
   energy: "energy",
   retail: "retail",
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  const { sector } = await params
+  const key = sectorFromSlug("en", sector)
+  if (!key) return {}
+  const t = HUB_SLUGS[sector] ? sectorText(HUB_SLUGS[sector], "en") : { title: HEALTH_SECTOR.en.title, desc: HEALTH_SECTOR.en.lead }
+  return { ...share(`${t.title} | SentrIA`, t.desc), alternates: sectorAlternates("en", key) }
 }
 
 export function generateStaticParams() {
