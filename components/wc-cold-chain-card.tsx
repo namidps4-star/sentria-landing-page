@@ -41,8 +41,8 @@ export function WcColdChainCard({ lang }: { lang: "en" | "fr" }) {
       </div>
       <p className="wc-foot">
         {fr
-          ? "Les enregistreurs viennent d'un partenaire matériel. SentrIA lit leurs données. Écran d'exemple, chiffres fictifs."
-          : "The loggers come from a hardware partner. SentrIA reads their data. Example screen, numbers made up."}
+          ? "Les enregistreurs viennent d'un partenaire matériel. SentrIA lit leurs données."
+          : "The loggers come from a hardware partner. SentrIA reads their data."}
       </p>
     </div>
   )

@@ -20,7 +20,7 @@ export function WcHubsCard({ lang, currency = "USD" }: { lang: "en" | "fr"; curr
         <div className="wc-tile on"><b>{fr ? "Dépôt à 60 km" : "Hub at 60 km"}</b><small>{fr ? "suggestion" : "suggested"}</small></div>
       </div>
       <p className="wc-foot">
-        {fr ? "Le dépôt est une décision logistique. SentrIA montre les preuves. Écran d'exemple, chiffres fictifs." : "The hub is a logistics decision. SentrIA shows the evidence. Example screen, numbers made up."}
+        {fr ? "Le dépôt est une décision logistique. SentrIA montre les preuves." : "The hub is a logistics decision. SentrIA shows the evidence."}
       </p>
     </div>
   )

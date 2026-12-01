@@ -26,7 +26,7 @@ export const PHARMACY_BLOCKS: Block[] = [
       en: "When a delivery comes in, SentrIA checks each line of the delivery file: an expiry date that is missing or unreadable, a lot that is already expired, or two dates for the same lot. You set those boxes aside before they are shelved.",
       fr: "À chaque livraison, SentrIA contrôle chaque ligne du bon : une date de péremption absente ou illisible, un lot déjà périmé, ou deux dates pour le même lot. Vous mettez ces boîtes de côté avant de les ranger.",
     },
-    note: { en: "Example screen. The numbers are made up.", fr: "Écran d'exemple. Les chiffres sont fictifs." },
+    note: { en: "", fr: "" },
   },
   {
     key: "suppliers",
@@ -40,7 +40,7 @@ export const PHARMACY_BLOCKS: Block[] = [
       en: "SentrIA compares each supplier's promised delivery time with the time it really took, from your past orders. Your reorder alerts use the real time, so a late supplier stops causing stock-outs.",
       fr: "SentrIA compare le délai promis par chaque fournisseur au délai réel, à partir de vos commandes passées. Vos alertes de commande utilisent le délai réel : un fournisseur en retard ne provoque plus de ruptures.",
     },
-    note: { en: "Example screen. The numbers are made up.", fr: "Écran d'exemple. Les chiffres sont fictifs." },
+    note: { en: "", fr: "" },
   },
   {
     key: "branches",
@@ -55,8 +55,8 @@ export const PHARMACY_BLOCKS: Block[] = [
       fr: "Quand une pharmacie garde un lot qui expirera avant d'être vendu et qu'une autre vend ce produit, SentrIA propose le transfert : le produit, la quantité et la pharmacie. Vous décidez et l'envoyez au prochain trajet.",
     },
     note: {
-      en: "For groups with two branches or more, one stock file per branch. Example screen, numbers made up.",
-      fr: "Pour les groupes de deux pharmacies ou plus, un fichier de stock par pharmacie. Écran d'exemple, chiffres fictifs.",
+      en: "For groups with two branches or more, one stock file per branch.",
+      fr: "Pour les groupes de deux pharmacies ou plus, un fichier de stock par pharmacie.",
     },
   },
 ]
@@ -77,7 +77,7 @@ export const RECEIVING_CARD = {
     ],
     tiles: [["12", "lines checked"], ["4", "set aside"]],
     action: ["Shelve 8", "set aside 4"],
-    foot: "Example screen. The numbers are made up.",
+    foot: "",
   },
   fr: {
     kicker: "Contrôle à la réception",
@@ -93,7 +93,7 @@ export const RECEIVING_CARD = {
     ],
     tiles: [["12", "lignes contrôlées"], ["4", "mises de côté"]],
     action: ["Ranger 8", "mettre 4 de côté"],
-    foot: "Écran d'exemple. Les chiffres sont fictifs.",
+    foot: "",
   },
 } as const
 
@@ -116,7 +116,7 @@ export const SUPPLIER_CARD = {
     deliveries: "deliveries",
     tiles: [["+4 days", "late on average, B"], ["3 of 9", "on time, B"]],
     action: ["Order 4 days earlier", "from Supplier B"],
-    foot: "Example screen. The numbers are made up.",
+    foot: "",
   },
   fr: {
     kicker: "Délais des fournisseurs",
@@ -128,7 +128,7 @@ export const SUPPLIER_CARD = {
     deliveries: "livraisons",
     tiles: [["+4 jours", "de retard en moyenne, B"], ["3 sur 9", "à l'heure, B"]],
     action: ["Commander 4 jours plus tôt", "chez le fournisseur B"],
-    foot: "Écran d'exemple. Les chiffres sont fictifs.",
+    foot: "",
   },
 } as const
 

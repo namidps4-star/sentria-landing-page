@@ -19,7 +19,7 @@ export type ActivityFeature = {
   }>
 }
 
-const NOTE = { en: "Example screen. The numbers are made up.", fr: "Écran d'exemple. Les chiffres sont fictifs." }
+const NOTE = { en: "", fr: "" }
 const CTA = { en: "Book a demo →", fr: "Demander une démo →" }
 
 export const ACTIVITY_FEATURES: ActivityFeature[] = [
