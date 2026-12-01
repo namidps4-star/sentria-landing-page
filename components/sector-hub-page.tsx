@@ -84,6 +84,8 @@ export function SectorHeroes({ hero, lang, head = true }: { hero: HubSector; lan
           <article key={i} className="sp-hero" data-rv="rise" style={{ "--i": i * 4 } as CSSProperties}>
             <p className="sp-problem">{h.problem[lang]}</p>
             <h3>{h.title[lang]}</h3>
+            <p>{h.ex[lang]}</p>
+            <div className="sp-viz" dangerouslySetInnerHTML={{ __html: h.svg[lang] }} />
           </article>
         ))}
       </div>

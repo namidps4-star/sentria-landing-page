@@ -3,8 +3,11 @@ import { ACTIVITY_LIST, CAPABILITIES, SECTOR_ALERTS } from "@/content/africa-act
 import { SHARED } from "@/content/africa-activity-pages"
 import { designFor } from "@/content/africa-designs"
 import { SECTOR_PAGE } from "@/content/sector-pages"
+import { AfricaScenes } from "./africa-scenes"
+import { AfricaStage } from "./africa-stage"
 import { MapHero } from "./africa-network-map"
 import { AfricaStepsPanels } from "./africa-steps-panels"
+import { AfricaMorning } from "./africa-morning"
 import { AfricaFaqAccordion, type FaqTone } from "./africa-faq-accordion"
 import { AfricaQueuePreview } from "./africa-queue-preview"
 import { AfricaDecisionCard } from "./africa-decision-card"
@@ -57,9 +60,12 @@ export function AfricaCapabilities({ slug, lang, beforeFaq }: { slug: string; la
   const faqHeading = c.faqHeading ?? shared.faqHeading
   return (
     <>
+      {slug === "grossiste-pharma" && <AfricaStage lang={lang} />}
+      {slug !== "grossiste-pharma" && <AfricaScenes kicker={kicker} items={c.items} lang={lang} />}
       <section className="afr-caps afr-caps--rest">
         <AfricaStepsPanels heading={stepsHeading} steps={steps} kicker={kicker} lang={lang} />
         {c.example && slug === "grossiste-pharma" && <MapHero kicker={kicker} title={c.example.title} result={c.example.result} lang={lang} />}
+        {c.example && slug !== "grossiste-pharma" && <AfricaMorning kicker={kicker} title={c.example.title} lines={c.example.lines} result={c.example.result} lang={lang} />}
       </section>
       {alerts.length > 0 && (
         <section className={`afr-queue-sec afr-queue-sec--${bands.queue}`}>

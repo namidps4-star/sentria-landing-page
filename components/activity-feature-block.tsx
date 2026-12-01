@@ -3,6 +3,7 @@
 import { useEffect } from "react"
 import { ACTIVITY_FEATURES } from "@/content/activity-features"
 import { useSiteCurrency } from "./site-currency"
+import { WcFeatureCard } from "./wc-feature-card"
 import "./wc-cards.css"
 import "./wholesale-features.css"
 import { BookDemoButton } from "./book-demo-button"
@@ -46,6 +47,7 @@ export function ActivityFeatureBlock({ slug, lang }: { slug: string; lang: "en" 
             <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
           </div>
           <figure className="wsf-fig">
+            <WcFeatureCard feature={f} lang={lang} currency={currency} />
           </figure>
         </div>
       </article>

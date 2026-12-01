@@ -22,8 +22,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "SentrIA classe vos produits par valeur, en classe A, B ou C. La classe A est comptée chaque semaine, la classe C est commandée à la demande.",
     },
     note: {
-      en: "Example screen. The numbers are made up.",
-      fr: "Écran d’exemple. Les chiffres sont fictifs.",
+      en: "",
+      fr: "",
     },
   },
   {
@@ -39,8 +39,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "SentrIA projette les ventes de chaque produit, ajoute le délai de livraison réel du fournisseur et un stock de sécurité, puis propose la commande.",
     },
     note: {
-      en: "Example screen. The numbers are made up.",
-      fr: "Écran d’exemple. Les chiffres sont fictifs.",
+      en: "",
+      fr: "",
     },
   },
   {
@@ -56,8 +56,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "Chaque lot périmé est rapproché du relevé de retour du distributeur. SentrIA signale la date limite à temps : l’avoir est réclamé au lieu d’être passé en perte.",
     },
     note: {
-      en: "Example screen. The numbers are made up.",
-      fr: "Écran d’exemple. Les chiffres sont fictifs.",
+      en: "",
+      fr: "",
     },
   },
   {
@@ -73,8 +73,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "Un enregistreur sur chaque palette mesure sa température. SentrIA indique quand une palette est sortie de sa plage, pendant combien de temps et où, pour contrôler le bon stock.",
     },
     note: {
-      en: "The loggers come from a hardware partner. SentrIA reads their data. Example screen, numbers made up.",
-      fr: "Les enregistreurs viennent d’un partenaire matériel. SentrIA lit leurs données. Écran d’exemple, chiffres fictifs.",
+      en: "The loggers come from a hardware partner. SentrIA reads their data.",
+      fr: "Les enregistreurs viennent d’un partenaire matériel. SentrIA lit leurs données.",
     },
   },
   {
@@ -90,8 +90,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "SentrIA montre les ruptures selon la distance au point d’approvisionnement. Plus une pharmacie est loin, plus elle manque de stock : c’est la preuve pour un dépôt plus proche.",
     },
     note: {
-      en: "The hub is a logistics decision. SentrIA shows the evidence. Example screen, numbers made up.",
-      fr: "Le dépôt est une décision logistique. SentrIA montre les preuves. Écran d’exemple, chiffres fictifs.",
+      en: "The hub is a logistics decision. SentrIA shows the evidence.",
+      fr: "Le dépôt est une décision logistique. SentrIA montre les preuves.",
     },
   },
 ]

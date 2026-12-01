@@ -4,6 +4,10 @@ import { useEffect, type ReactNode } from "react"
 import { SLOW_STOCK_COPY } from "@/content/pharmacy-features"
 import { PHARMACY_BLOCKS } from "@/content/pharmacy-blocks"
 import { useSiteCurrency } from "./site-currency"
+import { WcSlowStockCard } from "./wc-slow-stock-card"
+import { WcReceivingCard } from "./wc-receiving-card"
+import { WcSupplierCard } from "./wc-supplier-card"
+import { PhBranchMap } from "./ph-branch-map"
 import "./wc-cards.css"
 import "./wholesale-features.css"
 import { BookDemoButton } from "./book-demo-button"
@@ -33,6 +37,11 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
     return () => io.disconnect()
   }, [])
 
+  const cards: Record<string, ReactNode> = {
+    receiving: <WcReceivingCard lang={lang} />,
+    suppliers: <WcSupplierCard lang={lang} />,
+    branches: <PhBranchMap lang={lang} />,
+  }
 
   return (
     <section className="wsf" aria-label={lang === "en" ? "Pharmacy features" : "Fonctions pour les pharmacies"}>
@@ -49,6 +58,9 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
             <p className="wsf-note">{c.note}</p>
             <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
           </div>
+          <figure className="wsf-fig">
+            <WcSlowStockCard lang={lang} currency={currency} />
+          </figure>
         </div>
       </article>
       {PHARMACY_BLOCKS.map((f) => (
@@ -65,6 +77,9 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
               <p className="wsf-note">{f.note[lang]}</p>
               <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
             </div>
+            <figure className="wsf-fig" aria-label={f.alt[lang]}>
+              {cards[f.key]}
+            </figure>
           </div>
         </article>
       ))}

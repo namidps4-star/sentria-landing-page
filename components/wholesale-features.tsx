@@ -3,6 +3,11 @@
 import { useEffect, type ReactNode } from "react"
 import { WHOLESALE_FEATURES } from "@/content/wholesale-features"
 import { useSiteCurrency } from "./site-currency"
+import { WcStockCard } from "./wc-stock-card"
+import { WcForecastCard } from "./wc-forecast-card"
+import { WcCreditsCard } from "./wc-credits-card"
+import { WcColdChainCard } from "./wc-cold-chain-card"
+import { WcHubsCard } from "./wc-hubs-card"
 import "./wc-cards.css"
 import "./wholesale-features.css"
 import { BookDemoButton } from "./book-demo-button"
@@ -30,6 +35,13 @@ export function WholesaleFeatures({ lang }: { lang: "en" | "fr" }) {
   }, [])
   const cta = lang === "en" ? "Book a demo →" : "Demander une démo →"
   const href = lang === "en" ? "/en#demo" : "/fr#demo"
+  const cards: Record<string, ReactNode> = {
+    abc: <WcStockCard lang={lang} currency={currency} />,
+    forecast: <WcForecastCard lang={lang} />,
+    credits: <WcCreditsCard lang={lang} currency={currency} />,
+    sensors: <WcColdChainCard lang={lang} />,
+    hubs: <WcHubsCard lang={lang} currency={currency} />,
+  }
   return (
     <section className="wsf" aria-label={lang === "en" ? "Wholesale features" : "Fonctions pour les grossistes"}>
       {WHOLESALE_FEATURES.map((f) => (
@@ -46,6 +58,9 @@ export function WholesaleFeatures({ lang }: { lang: "en" | "fr" }) {
               <p className="wsf-note">{f.note[lang]}</p>
               <BookDemoButton href={href} label={cta.replace(/\s*→$/, "")} />
             </div>
+            <figure className="wsf-fig" aria-label={f.alt[lang]}>
+              {cards[f.key]}
+            </figure>
           </div>
         </article>
       ))}

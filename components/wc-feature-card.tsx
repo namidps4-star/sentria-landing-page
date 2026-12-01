@@ -56,4 +56,4 @@ export function WcFeatureCard({ feature, lang, currency }: { feature: ActivityFe
   )
 }
 
-const NOTE = { en: "Example screen. The numbers are made up.", fr: "Écran d'exemple. Les chiffres sont fictifs." }
+const NOTE = { en: "", fr: "" }

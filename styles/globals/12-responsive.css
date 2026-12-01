@@ -106,7 +106,7 @@
     max-width: none;
     margin-left: -22%;
   }
-  .nav-cta,
+  .nav-actions .nav-cta,
   .nav-signin,
   .nav-actions .lang-switch {
     display: none;

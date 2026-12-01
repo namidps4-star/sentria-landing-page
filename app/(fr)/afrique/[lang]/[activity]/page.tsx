@@ -51,6 +51,7 @@ export default async function Page({ params }: { params: Params }) {
       video
       copy={{ ...copy.fr, photoAlt: pic?.alt ?? copy.fr.photoAlt }}
       id={activity}
+      panel={SECTOR_ALERTS[activity] ? <AfricaAlertPanel lang="fr" alerts={SECTOR_ALERTS[activity].fr} /> : undefined}
       extra={<AfricaCapabilities slug={activity} lang="fr" beforeFaq={activity === "grossiste-pharma" ? <WholesaleFeatures lang="fr" /> : activity === "pharmacie" ? <PharmacyFeatures lang="fr" /> : isAgriActivity(activity) ? <>{hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="fr" /> : null}<AgriPlannedFeatures lang="fr" topic={activity} /></> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="fr" /> : undefined} />}
       photo={pic ? { src: pic.src, credit: pic.credit } : undefined}
       compact

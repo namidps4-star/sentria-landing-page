@@ -1,6 +1,7 @@
 import { C } from "@/content/en"
 import { FR } from "@/content/fr"
 import { T, B } from "./t"
+import { ConnectStack } from "./connect-stack"
 import { FlowCircles } from "./flow-circles"
 import { ReasoningPlates } from "./reasoning-plates"
 import { PricingGrid } from "./pricing"
@@ -119,6 +120,7 @@ export function DataSec() {
       <p className="lead" data-rv="rise" style={iv(1)}>
         <T s={s.lead} />
       </p>
+      <ConnectStack />
     </Sec>
   )
 }
