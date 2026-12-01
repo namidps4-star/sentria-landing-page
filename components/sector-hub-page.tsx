@@ -68,14 +68,12 @@ export function SectorHubPage({ sector, lang }: { sector: HubSectorKey; lang: "e
 }
 
 /* The one next step under each hero, and the note that the numbers are examples. */
-const HERO_LINK = { en: { label: "Book a demo →", href: "/en#demo" }, fr: { label: "Demander une démo →", href: "/fr#demo" } }
 const HERO_NOTE = { en: "The numbers are examples.", fr: "Les chiffres sont des exemples." }
 
 /* The three heroes of a sector, on their own (used under the healthcare page's activities too).
-   Each hero: the problem today, the outcome, how it works with one example, one picture doing one job, one link. */
+   Each hero: the problem today, the outcome, how it works with one example, one picture doing one job. No button: the header and footer carry the demo link. */
 export function SectorHeroes({ hero, lang, head = true }: { hero: HubSector; lang: "en" | "fr"; head?: boolean }) {
   const data = HERO_DATA[hero]
-  const link = HERO_LINK[lang]
   return (
     <section className="sp-heroes" aria-labelledby="sp-head">
       {head && <h2 id="sp-head">{data.head[lang]}</h2>}
@@ -86,9 +84,6 @@ export function SectorHeroes({ hero, lang, head = true }: { hero: HubSector; lan
             <h3>{h.title[lang]}</h3>
             <p>{h.ex[lang]}</p>
             <div className="sp-viz" dangerouslySetInnerHTML={{ __html: h.svg[lang] }} />
-            <a className="sp-link" href={link.href}>
-              {link.label}
-            </a>
           </article>
         ))}
       </div>
