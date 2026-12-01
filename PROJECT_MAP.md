@@ -32,6 +32,7 @@ Stack: Next.js 16.3.8, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 - `app/(home)/layout.tsx` and `app/(home)/page.tsx`: the root page.
 - `app/(en)/layout.tsx`, `app/(fr)/layout.tsx`: the two language trees. Each sets `<html lang>` through `SiteShell`.
 - `next.config.mjs`: image formats and sizes; `poweredByHeader: false`.
+- `image-types.d.ts`: image import types. `next-env.d.ts` is generated and gitignored, so a fresh checkout (CI runs `tsc` before `next build`) needs this file.
 
 ## Routes
 
