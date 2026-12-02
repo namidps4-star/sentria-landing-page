@@ -184,7 +184,6 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     {page.figures.map((f) => (
                       <div key={f.src} className="blog-figure">
                         <Image src={f.src} alt={f.alt} width={1600} height={1067} sizes="(max-width: 960px) 100vw, 330px" />
-                        <figcaption>{f.caption}</figcaption>
                       </div>
                     ))}
                   </figure>

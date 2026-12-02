@@ -60,8 +60,8 @@ const keepWords = (s: string) => s.replace(/(\S)-(\S)/g, "$1‑$2")
 
 /* The regional hero: pharmacy first, for African pharmacies.
    Hub pages (those with the activities section) are static: no entrance motion, no headline effects. */
-export type HeroPhoto = { src: string; credit: string }
-const AFRICA_PHOTO: HeroPhoto = { src: "/africa/pharmacy-lagos.jpg", credit: "Photo: Angel Sinigersky, Unsplash" }
+export type HeroPhoto = { src: string }
+const AFRICA_PHOTO: HeroPhoto = { src: "/africa/pharmacy-lagos.jpg" }
 
 /* The one cinematic clip the site has. Activity pages reuse it in their first hero, with their own photo as the poster. */
 const HERO_VIDEO = "/videos/africa-hub-cinematic.mp4"
@@ -120,7 +120,6 @@ export function AfricaHero({ copy = AFRICA_EN, id = "afr", activities, extra, pa
             </div>
           </div>
           {panel}
-          <p className="afr-credit">{photo.credit}</p>
           <ul className="afr-stats" aria-label="SentrIA">
             {copy.stats.map(([num, label, desc], i) => (
               <li key={label} data-rv={rise} style={{ "--i": i } as React.CSSProperties}>

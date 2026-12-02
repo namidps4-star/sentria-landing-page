@@ -136,7 +136,7 @@ export type ArticlePage = {
   /** Show from this time (ISO, UTC). Missing: shown now. */
   publishAt?: string
   sources?: { label: string; url: string }[]
-  figures?: { src: string; alt: string; caption: string }[]
+  figures?: { src: string; alt: string }[]
 }
 
 

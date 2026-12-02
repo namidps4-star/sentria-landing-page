@@ -12,8 +12,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/pharmacy", fr: "/fr/activites/pharmacie" },
     photo: "/hub-photos/pharmacy.jpg",
     alt: { en: "Shelves of medicine bottles in a pharmacy", fr: "Rayons de flacons de médicaments dans une pharmacie" },
-    by: "Martina Jorden",
-    user: "martinaj",
   }),
   card({
     id: "wholesaler",
@@ -23,8 +21,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/wholesaler", fr: "/fr/activites/grossiste" },
     photo: "/hub-photos/wholesaler.jpg",
     alt: { en: "Boxes stacked high in a warehouse", fr: "Cartons empilés dans un entrepôt" },
-    by: "Árpád Czapp",
-    user: "czapp_arpad",
   }),
   card({
     id: "farm",
@@ -34,8 +30,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/farm", fr: "/fr/activites/exploitation-agricole" },
     photo: "/hub-photos/farm.jpg",
     alt: { en: "Green crop field under a blue sky", fr: "Champ de cultures sous un ciel bleu" },
-    by: "Fajruddin Mudzakkir",
-    user: "fnhaven",
   }),
   card({
     id: "retail",
@@ -45,8 +39,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/retail", fr: "/fr/activites/commerce" },
     photo: "/hub-photos/retail.jpg",
     alt: { en: "Fresh fruit on grocery store shelves", fr: "Fruits frais sur les rayons d’un supermarché" },
-    by: "Gemma C",
-    user: "_gemmajade",
   }),
   card({
     id: "logistics",
@@ -56,8 +48,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/logistics", fr: "/fr/activites/logistique" },
     photo: "/hub-photos/logistics.jpg",
     alt: { en: "Stacked orange shipping containers against a deep blue sky", fr: "Conteneurs orange empilés sous un ciel bleu profond" },
-    by: "Aron Yigin",
-    user: "aronyigin",
   }),
   card({
     id: "energy",
@@ -67,8 +57,6 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/energy", fr: "/fr/activites/energie" },
     photo: "/hub-photos/energy.jpg",
     alt: { en: "Close-up of a solar panel", fr: "Gros plan sur un panneau solaire" },
-    by: "Benjamin Jopen",
-    user: "benjopen",
   }),
   card({
     id: "transportation",
@@ -78,7 +66,5 @@ export const GLOBAL_HUB_CARDS: ActivityCard[] = [
     href: { en: "/activities/transportation", fr: "/fr/activites/transport" },
     photo: "/hub-photos/transport.jpg",
     alt: { en: "Cars driving on a highway at sunset", fr: "Voitures sur une autoroute au coucher du soleil" },
-    by: "Markus McKay",
-    user: "markusmckay",
   }),
 ]

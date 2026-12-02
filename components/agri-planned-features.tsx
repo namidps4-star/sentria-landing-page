@@ -44,7 +44,7 @@ function Shelf({ lang }: { lang: Lang }) {
         <div className="agp-lip" />
       </div>
       <p className="agp-note">
-        {s.note[lang]} {s.credit}
+        {s.note[lang]}
       </p>
     </div>
   )
@@ -91,7 +91,7 @@ function Season({ lang }: { lang: Lang }) {
         ))}
       </div>
       <p className="agp-note">
-        {s.note[lang]} {s.credit}
+        {s.note[lang]}
       </p>
     </div>
   )
@@ -150,7 +150,7 @@ function Demand({ lang }: { lang: Lang }) {
         ))}
       </div>
       <p className="agp-note">
-        {d.note[lang]} {d.credit}
+        {d.note[lang]}
       </p>
     </div>
   )
