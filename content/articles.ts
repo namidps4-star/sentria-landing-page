@@ -66,7 +66,7 @@ export const ARTICLES: Article[] = [
   },
   {
     id: "cold-chain-pharmacy",
-    publishAt: "2026-12-07T06:00:00Z",
+    publishAt: "2026-12-02T00:00:00Z",
     sector: "health",
     dept: "pharmacy",
     tag: { en: "Health › Pharmacy", fr: "Santé › Pharmacie" },
