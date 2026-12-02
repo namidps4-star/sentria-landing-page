@@ -40,7 +40,7 @@ export const HEALTH_SECTOR = {
   fr: { title: "Santé", lead: FR[LEAD_EN], slug: "sante", home: "/fr", choose: "Choisissez votre activité", demo: "Demander une démo →", placeholderTitle: "Page en préparation.", hero: HERO_FR },
 }
 
-export const HEALTH_PHOTO = { src: "/hub-photos/health-hero.jpg", credit: "Photo: Unsplash" }
+export const HEALTH_PHOTO = { src: "/hub-photos/health-hero.jpg" }
 
 export const HEALTH_ACTIVITIES = [
   { key: "pharmacie", en: "pharmacy", fr: "pharmacie", name: { en: "Pharmacy", fr: "Pharmacie" }, live: true },

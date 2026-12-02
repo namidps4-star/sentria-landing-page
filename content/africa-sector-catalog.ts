@@ -43,32 +43,32 @@ const SECTOR_LABEL: Record<HubSector, L> = {
   energy: { en: "Energy", fr: "Énergie" },
 }
 
-/* One picture per activity, and no picture used twice on the site. Photos from Unsplash (credit in `by`). */
-const PHOTO: Record<string, { photo: string; alt: L; by: string; user: string }> = {
-  "clinique-hopital": { photo: "/africa/hq/card-clinique.jpg", alt: { en: "Hospital corridor", fr: "Couloir d’hôpital" }, by: "Gonzalo Kenny", user: "gonzakenny" },
-  laboratoire: { photo: "/africa/hq/card-laboratoire.jpg", alt: { en: "Microscope in a laboratory", fr: "Microscope en laboratoire" }, by: "Logan Gutierrez", user: "photosoflogan" },
-  veterinaire: { photo: "/africa/hq/card-veterinaire.jpg", alt: { en: "Vet giving an injection to a dog", fr: "Vétérinaire qui pique un chien" }, by: "Alexander Mass", user: "alexandermassph" },
-  "cooperative-agricole": { photo: "/africa/hq/card-cooperative.jpg", alt: { en: "Metal grain silos under a clear sky", fr: "Silos à grain métalliques sous un ciel clair" }, by: "Alex Quezada", user: "alex_quezada" },
-  "silo-stockage": { photo: "/africa/hq/card-silo.jpg", alt: { en: "Tall metal silos with ladders", fr: "Grands silos métalliques avec échelles" }, by: "Grant Ritchie", user: "grantritchie" },
-  "grossiste-distributeur": { photo: "/africa/hq/card-grossiste-distributeur.jpg", alt: { en: "Cardboard boxes stacked in a warehouse", fr: "Cartons empilés dans un entrepôt" }, by: "Wonderlane", user: "wonderlane" },
-  "supermarche-hypermarche": { photo: "/africa/hq/card-supermarche.jpg", alt: { en: "Shopping cart in a grocery aisle", fr: "Chariot dans un rayon de supermarché" }, by: "Eduardo Soares", user: "eduschadesoares" },
-  "chaine-magasins": { photo: "/africa/hq/card-chaine-magasins.jpg", alt: { en: "Refrigerated display in a grocery store", fr: "Vitrine réfrigérée dans un magasin" }, by: "Eduardo Soares", user: "eduschadesoares" },
-  "epicerie-proximite": { photo: "/africa/hq/card-epicerie.jpg", alt: { en: "Products on shelves in a small store", fr: "Produits sur des étagères" }, by: "Eduardo Soares", user: "eduschadesoares" },
-  "port-conteneurs": { photo: "/africa/hq/card-port.jpg", alt: { en: "Crane loading containers onto a ship", fr: "Grue chargeant des conteneurs sur un navire" }, by: "Sorin Basangeac", user: "sorinbasangeac" },
-  "entrepot-manutention": { photo: "/africa/hq/card-entrepot.jpg", alt: { en: "Tall racks of boxes in a warehouse", fr: "Grands rayonnages de cartons dans un entrepôt" }, by: "Jacques Dillies", user: "jacques_dillies" },
-  "transport-distribution": { photo: "/africa/hq/card-transport-distribution.jpg", alt: { en: "Van driving down a street at night", fr: "Camionnette dans une rue la nuit" }, by: "Michal Lauko", user: "jingspiral" },
-  "preparation-expedition": { photo: "/africa/hq/card-preparation.jpg", alt: { en: "Pallets of boxes in a warehouse", fr: "Palettes de cartons dans un entrepôt" }, by: "Ali Mkumbwa", user: "mkumbwajr" },
-  "chaine-froid": { photo: "/africa/hq/card-chaine-froid.jpg", alt: { en: "Frozen fish stacked in cold storage", fr: "Poisson congelé en chambre froide" }, by: "Bastian Ragas", user: "baslightyearrr" },
-  "plusieurs-activites": { photo: "/africa/hq/card-plusieurs.jpg", alt: { en: "Aerial view of a warehouse with solar panels and trucks", fr: "Vue aérienne d’un entrepôt avec panneaux solaires et camions" }, by: "Bernd Dittrich", user: "hdbernd" },
-  "usine-production": { photo: "/africa/hq/card-usine-production.jpg", alt: { en: "Machines on a factory production line", fr: "Machines sur une chaîne de production" }, by: "Homa Appliances", user: "homaappliances" },
-  "atelier-soustraitance": { photo: "/africa/hq/card-atelier.jpg", alt: { en: "Machine cutting metal with sparks", fr: "Machine qui découpe du métal, étincelles" }, by: "Cemrecan Yurtman", user: "cmrcn_" },
-  "usine-agroalimentaire": { photo: "/africa/hq/card-usine-agroalimentaire.jpg", alt: { en: "Factory floor with production machines", fr: "Atelier de production avec machines" }, by: "Arno Senoner", user: "arnosenoner" },
-  "transporteur-routier": { photo: "/africa/hq/card-transporteur.jpg", alt: { en: "Freight truck on a bridge at dawn", fr: "Camion de fret sur un pont à l’aube" }, by: "Taylor", user: "xoutcastx" },
-  "flotte-entreprise": { photo: "/africa/hq/card-flotte.jpg", alt: { en: "Parking lot full of cars", fr: "Parking plein de voitures" }, by: "Laryssa Ares", user: "laryssaares" },
-  "location-vehicules": { photo: "/africa/hq/card-location.jpg", alt: { en: "Aerial view of a parking lot", fr: "Vue aérienne d’un parking" }, by: "Ryan Searle", user: "ryansearle" },
-  "centrale-production": { photo: "/africa/hq/card-centrale.jpg", alt: { en: "Cooling towers behind grass", fr: "Tours de refroidissement derrière des herbes" }, by: "Kris Tian", user: "kris_tian" },
-  "generateurs-secours": { photo: "/africa/hq/card-generateurs.jpg", alt: { en: "Factory with machinery", fr: "Usine avec machines" }, by: "Abhijeet Gaikwad", user: "abhijeetgaikwad10" },
-  "distribution-energetique": { photo: "/africa/hq/card-distribution-energetique.jpg", alt: { en: "Electrical transformer station", fr: "Poste de transformation électrique" }, by: "Gez Xavier Mansfield", user: "gezxaviermansfield" },
+/* One picture per activity, and no picture used twice on the site. */
+const PHOTO: Record<string, { photo: string; alt: L }> = {
+  "clinique-hopital": { photo: "/africa/hq/card-clinique.jpg", alt: { en: "Hospital corridor", fr: "Couloir d’hôpital" } },
+  laboratoire: { photo: "/africa/hq/card-laboratoire.jpg", alt: { en: "Microscope in a laboratory", fr: "Microscope en laboratoire" } },
+  veterinaire: { photo: "/africa/hq/card-veterinaire.jpg", alt: { en: "Vet giving an injection to a dog", fr: "Vétérinaire qui pique un chien" } },
+  "cooperative-agricole": { photo: "/africa/hq/card-cooperative.jpg", alt: { en: "Metal grain silos under a clear sky", fr: "Silos à grain métalliques sous un ciel clair" } },
+  "silo-stockage": { photo: "/africa/hq/card-silo.jpg", alt: { en: "Tall metal silos with ladders", fr: "Grands silos métalliques avec échelles" } },
+  "grossiste-distributeur": { photo: "/africa/hq/card-grossiste-distributeur.jpg", alt: { en: "Cardboard boxes stacked in a warehouse", fr: "Cartons empilés dans un entrepôt" } },
+  "supermarche-hypermarche": { photo: "/africa/hq/card-supermarche.jpg", alt: { en: "Shopping cart in a grocery aisle", fr: "Chariot dans un rayon de supermarché" } },
+  "chaine-magasins": { photo: "/africa/hq/card-chaine-magasins.jpg", alt: { en: "Refrigerated display in a grocery store", fr: "Vitrine réfrigérée dans un magasin" } },
+  "epicerie-proximite": { photo: "/africa/hq/card-epicerie.jpg", alt: { en: "Products on shelves in a small store", fr: "Produits sur des étagères" } },
+  "port-conteneurs": { photo: "/africa/hq/card-port.jpg", alt: { en: "Crane loading containers onto a ship", fr: "Grue chargeant des conteneurs sur un navire" } },
+  "entrepot-manutention": { photo: "/africa/hq/card-entrepot.jpg", alt: { en: "Tall racks of boxes in a warehouse", fr: "Grands rayonnages de cartons dans un entrepôt" } },
+  "transport-distribution": { photo: "/africa/hq/card-transport-distribution.jpg", alt: { en: "Van driving down a street at night", fr: "Camionnette dans une rue la nuit" } },
+  "preparation-expedition": { photo: "/africa/hq/card-preparation.jpg", alt: { en: "Pallets of boxes in a warehouse", fr: "Palettes de cartons dans un entrepôt" } },
+  "chaine-froid": { photo: "/africa/hq/card-chaine-froid.jpg", alt: { en: "Frozen fish stacked in cold storage", fr: "Poisson congelé en chambre froide" } },
+  "plusieurs-activites": { photo: "/africa/hq/card-plusieurs.jpg", alt: { en: "Aerial view of a warehouse with solar panels and trucks", fr: "Vue aérienne d’un entrepôt avec panneaux solaires et camions" } },
+  "usine-production": { photo: "/africa/hq/card-usine-production.jpg", alt: { en: "Machines on a factory production line", fr: "Machines sur une chaîne de production" } },
+  "atelier-soustraitance": { photo: "/africa/hq/card-atelier.jpg", alt: { en: "Machine cutting metal with sparks", fr: "Machine qui découpe du métal, étincelles" } },
+  "usine-agroalimentaire": { photo: "/africa/hq/card-usine-agroalimentaire.jpg", alt: { en: "Factory floor with production machines", fr: "Atelier de production avec machines" } },
+  "transporteur-routier": { photo: "/africa/hq/card-transporteur.jpg", alt: { en: "Freight truck on a bridge at dawn", fr: "Camion de fret sur un pont à l’aube" } },
+  "flotte-entreprise": { photo: "/africa/hq/card-flotte.jpg", alt: { en: "Parking lot full of cars", fr: "Parking plein de voitures" } },
+  "location-vehicules": { photo: "/africa/hq/card-location.jpg", alt: { en: "Aerial view of a parking lot", fr: "Vue aérienne d’un parking" } },
+  "centrale-production": { photo: "/africa/hq/card-centrale.jpg", alt: { en: "Cooling towers behind grass", fr: "Tours de refroidissement derrière des herbes" } },
+  "generateurs-secours": { photo: "/africa/hq/card-generateurs.jpg", alt: { en: "Factory with machinery", fr: "Usine avec machines" } },
+  "distribution-energetique": { photo: "/africa/hq/card-distribution-energetique.jpg", alt: { en: "Electrical transformer station", fr: "Poste de transformation électrique" } },
 }
 
 /* Activities that have a page of their own. */
@@ -114,7 +114,7 @@ function build(sector: HubSector, id: string): ActivityCard {
   const p = PHOTO[id]
   // An activity with a page of its own in the Africa section links there; the others have their page now too.
   const own: L | undefined = SECTOR_PAGE[id] && ACTIVITY_COPY[id] ? { en: activityPath("en", id), fr: activityPath("fr", id) } : undefined
-  return { id, href: own ?? OWN_PAGE[id] ?? s.page, sector: SECTOR_LABEL[sector], name: a.name, line: a.line, photo: p.photo, alt: p.alt, by: p.by, user: p.user }
+  return { id, href: own ?? OWN_PAGE[id] ?? s.page, sector: SECTOR_LABEL[sector], name: a.name, line: a.line, photo: p.photo, alt: p.alt }
 }
 
 /* The same card for the global pages: an activity with a global page links there, the others to their sector's page. */
@@ -129,9 +129,9 @@ export function cardsFor(sector: HubSector, global = false): ActivityCard[] {
 }
 
 /* The picture of an activity page: its catalogue card, in the language of the page. */
-export function activityPhoto(id: string, lang: "en" | "fr"): { src: string; credit: string; alt: string } | undefined {
+export function activityPhoto(id: string, lang: "en" | "fr"): { src: string; alt: string } | undefined {
   const sector = SECTOR_PAGE[id]?.sector
   if (!sector) return undefined
   const card = build(sector as HubSector, id)
-  return { src: card.photo, credit: `Photo: ${card.by}, Unsplash`, alt: card.alt[lang] }
+  return { src: card.photo, alt: card.alt[lang] }
 }

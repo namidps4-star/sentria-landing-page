@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import HomePage from "@/components/home-page"
+import { HomeStructuredData } from "@/components/home-structured-data"
 import { HREFLANG, SEO } from "@/content/seo"
 
 export const metadata: Metadata = {
@@ -20,5 +21,10 @@ export const metadata: Metadata = {
 }
 
 export default function Page() {
-  return <HomePage />
+  return (
+    <>
+      <HomeStructuredData lang="fr" />
+      <HomePage />
+    </>
+  )
 }

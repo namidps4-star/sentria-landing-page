@@ -102,11 +102,11 @@ const CORE_ACTIVITY_COPY: Record<string, Record<"en" | "fr", Copy>> = {
 }
 
 /* One picture per activity page, none shared with another page. Both languages use the same picture. */
-export const AFRICA_PHOTOS: Record<string, { src: string; credit: string }> = {
-  pharmacie: { src: "/africa/hq/africa-pharmacie.jpg", credit: "Photo: Yikai Sun, Unsplash" },
-  "grossiste-pharma": { src: "/africa/hq/africa-grossiste.jpg", credit: "Photo: Salah Ait Mokhtar, Unsplash" },
-  "exploitation-agricole": { src: "/africa/hq/africa-farm.jpg", credit: "Photo: Yulian Alexeyev, Unsplash" },
-  "grossiste-distributeur": { src: "/africa/hq/hero-wholesaler.jpg", credit: "Photo: Unsplash" },
+export const AFRICA_PHOTOS: Record<string, { src: string }> = {
+  pharmacie: { src: "/africa/hq/africa-pharmacie.jpg" },
+  "grossiste-pharma": { src: "/africa/hq/africa-grossiste.jpg" },
+  "exploitation-agricole": { src: "/africa/hq/africa-farm.jpg" },
+  "grossiste-distributeur": { src: "/africa/hq/hero-wholesaler.jpg" },
 }
 
 export type Drawing = { kind: "bars" | "timeline" | "pair" | "compare" | "transfer" | "ranked"; labels: string[] }

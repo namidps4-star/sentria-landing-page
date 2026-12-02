@@ -13,34 +13,24 @@ export type ActivityCard = {
   line: L
   photo: string
   alt: L
-  by: string
-  user: string
 }
 
-const LIVE_PHOTOS: Record<string, Pick<ActivityCard, "photo" | "alt" | "by" | "user">> = {
+const LIVE_PHOTOS: Record<string, Pick<ActivityCard, "photo" | "alt">> = {
   pharmacie: {
     photo: "/africa/hq/card-pharmacie.jpg",
     alt: { en: "Medicine bottles on pharmacy shelves", fr: "Flacons de médicaments sur des étagères" },
-    by: "THLT LCX",
-    user: "thlt_lcx",
   },
   "grossiste-pharma": {
     photo: "/africa/hq/card-grossiste-pharma.jpg",
     alt: { en: "Brown boxes with labels", fr: "Cartons bruns étiquetés" },
-    by: "Curology",
-    user: "curology",
   },
   "exploitation-agricole": {
     photo: "/africa/hq/card-exploitation.jpg",
     alt: { en: "Farmer ploughing a field with oxen", fr: "Agriculteur qui laboure avec des bœufs" },
-    by: "Saikiran Kesari",
-    user: "saikirankesari",
   },
   "grossiste-distributeur": {
     photo: "/africa/hq/card-grossiste-distributeur.jpg",
     alt: { en: "Cardboard boxes stacked in a warehouse", fr: "Cartons empilés dans un entrepôt" },
-    by: "Wonderlane",
-    user: "wonderlane",
   },
 }
 
@@ -65,8 +55,6 @@ const SECTOR_CARDS: ActivityCard[] = [
     line: fit("Retail"),
     photo: "/africa/hq/row-distribution.jpg",
     alt: { en: "Forklift parked in a warehouse", fr: "Chariot élévateur dans un entrepôt" },
-    by: "Jhonatan Londono",
-    user: "jhonjhon1995",
   },
   {
     id: "logistics",
@@ -75,8 +63,6 @@ const SECTOR_CARDS: ActivityCard[] = [
     line: fit("Logistics"),
     photo: "/africa/hq/row-logistics.jpg",
     alt: { en: "Stacked orange shipping containers against a deep blue sky", fr: "Conteneurs orange empilés sous un ciel bleu profond" },
-    by: "Aron Yigin",
-    user: "aronyigin",
   },
   {
     id: "energy",
@@ -85,8 +71,6 @@ const SECTOR_CARDS: ActivityCard[] = [
     line: fit("Energy"),
     photo: "/africa/hq/row-energy.jpg",
     alt: { en: "Close-up of a solar panel", fr: "Gros plan sur un panneau solaire" },
-    by: "Benjamin Jopen",
-    user: "benjopen",
   },
   {
     id: "transportation",
@@ -95,8 +79,6 @@ const SECTOR_CARDS: ActivityCard[] = [
     line: fit("Transportation"),
     photo: "/africa/hq/row-transportation.jpg",
     alt: { en: "Cars driving on a highway at sunset", fr: "Voitures sur une autoroute au coucher du soleil" },
-    by: "Markus McKay",
-    user: "markusmckay",
   },
 ]
 

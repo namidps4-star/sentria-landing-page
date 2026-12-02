@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 /* The picture of an activity page: the live pages have their own; the others use their catalogue card. */
 function picture(activity: string, lang: "en" | "fr") {
   const own = AFRICA_PHOTOS[activity]
-  if (own) return { src: own.src, credit: own.credit, alt: undefined }
+  if (own) return { src: own.src, alt: undefined }
   return activityPhoto(activity, lang)
 }
 
@@ -54,7 +54,7 @@ export default async function Page({ params }: { params: Params }) {
       id={activity}
       panel={SECTOR_ALERTS[activity] ? <AfricaAlertPanel lang="en" alerts={SECTOR_ALERTS[activity].en} /> : undefined}
       extra={<AfricaCapabilities slug={activity} lang="en" beforeFaq={activity === "grossiste-pharma" ? <WholesaleFeatures lang="en" /> : activity === "pharmacie" ? <PharmacyFeatures lang="en" /> : isAgriActivity(activity) ? <>{hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : null}<AgriPlannedFeatures lang="en" topic={activity} /></> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : undefined} />}
-      photo={pic ? { src: pic.src, credit: pic.credit } : undefined}
+      photo={pic ? { src: pic.src } : undefined}
       compact
       tone={designFor(activity).tone}
     />

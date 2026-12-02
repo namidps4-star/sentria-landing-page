@@ -1,5 +1,5 @@
 /* The four features of the agriculture pages: shelf life, seasonal stock, demand forecast and depot transfers.
-   The views are illustrations, so they carry no figures and say so in their captions. */
+   The views carry no figures, and each caption says the feature is not live yet. */
 
 type L = { en: string; fr: string }
 
@@ -24,7 +24,6 @@ export const AGRI_PLANNED = {
       near: { en: "Near expiry", fr: "Bientôt périmé" },
     } as Record<"good" | "soon" | "near", L>,
     note: { en: "Flagged before it sells.", fr: "Signalé avant la vente." } as L,
-    credit: "Photos: Nhat Ha, Shelley Pauls, Adrian Gomez, Annie Spratt, mathieu gauzy, Unsplash.",
   },
 
   season: {
@@ -45,8 +44,7 @@ export const AGRI_PLANNED = {
       busy: { en: "Busy season", fr: "Haute saison" },
       slow: { en: "Slow months", fr: "Mois calmes" },
     } as Record<"order" | "busy" | "slow", L>,
-    note: { en: "Illustration only: real months depend on your crop and your area.", fr: "Illustration : les vrais mois dépendent de la culture et de la région." } as L,
-    credit: "Photo: Barney Goodman, Unsplash.",
+    note: { en: "Not live yet: real months depend on your crop and your area.", fr: "Pas encore disponible : les vrais mois dépendent de la culture et de la région." } as L,
   },
 
   demand: {
@@ -72,14 +70,13 @@ export const AGRI_PLANNED = {
       { key: "rice", name: { en: "Rice", fr: "Riz" }, fill: 0.5, tone: "warn", width: 78, to: { en: "Sat", fr: "Sam" } },
       { key: "seeds", name: { en: "Seed", fr: "Semences" }, fill: 0.4, tone: "warn", width: 40, to: { en: "Thu", fr: "Jeu" } },
     ] as { key: AgriItem["key"]; name: L; fill: number; tone: "good" | "warn" | "bad"; width: number; to: L }[],
-    note: { en: "Illustration only. Built from your sales and your supplier's delivery time.", fr: "Illustration. Calculé à partir de vos ventes et du délai de livraison de votre fournisseur." } as L,
-    credit: "Photos: Barney Goodman, Nhat Ha, Shelley Pauls, Adrian Gomez, Annie Spratt, Unsplash.",
+    note: { en: "Not live yet. Built from your sales and your supplier's delivery time.", fr: "Pas encore disponible. Calculé à partir de vos ventes et du délai de livraison de votre fournisseur." } as L,
   },
 
   depot: {
     title: { en: "Depot transfers", fr: "Transferts entre dépôts" } as L,
     lead: { en: "Move extra stock to the depot that needs it, if you have more than one.", fr: "Déplacez le surplus vers le dépôt qui en a besoin, si vous en avez plusieurs." } as L,
-    note: { en: "Illustration only. For farms with more than one depot.", fr: "Illustration. Pour les exploitations qui ont plusieurs dépôts." } as L,
+    note: { en: "Not live yet. For farms with more than one depot.", fr: "Pas encore disponible. Pour les exploitations qui ont plusieurs dépôts." } as L,
     map: {
       en: {
         alt: "Map of two depots: extra stock moves to the depot that needs it",

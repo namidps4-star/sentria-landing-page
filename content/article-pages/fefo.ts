@@ -73,7 +73,6 @@ export const FEFO_PAGES: ArticlePage[] = [
       {
         src: "/articles/fefo-shelf-medicine.jpg",
         alt: "A shelf holding many different types of medicine boxes",
-        caption: "Photo: David Trinks, Unsplash.",
       },
     ],
     sources: [
@@ -163,7 +162,6 @@ export const FEFO_PAGES: ArticlePage[] = [
       {
         src: "/articles/fefo-shelf-medicine.jpg",
         alt: "Une étagère garnie de nombreux types de boîtes de médicaments",
-        caption: "Photo : David Trinks, Unsplash.",
       },
     ],
     sources: [

@@ -118,7 +118,7 @@ Pattern on the page: the grounds alternate between light, dark and lime, with sa
 
 - Hero photos: one per sector, real photographs of that sector's sites. Industry shows factory stacks and cooling towers.
 - Pictures come from Unsplash or another licensed high-quality source. No AI-generated images. No recognisable faces. Each picture must match its sector.
-- Credit each Unsplash photo as "Photo: Name, Unsplash".
+- No photo credit or photographer name appears on the site, in captions, alt text or data. The images are free to use.
 - Drawings in the sections (the product window, the queue, the plans, the dial) are inline SVG or CSS. Each drawing does one job.
 
 ## 10. Copy
@@ -127,6 +127,7 @@ Pattern on the page: the grounds alternate between light, dark and lime, with sa
 - Headlines are short sentences, often in threes, with full stops.
 - Example numbers are labelled as examples.
 - A planned feature is labelled planned. A working feature is written as working.
+- Never write "illustration", "illustrative" or "illustré" in copy, in either language, including captions and alt text. A view of a feature that is not live says "Not live yet." (EN) or "Pas encore disponible." (FR).
 - No em dashes. No hype words. No "Introducing" badge. The word "supercharge" is out.
 - New copy avoids the "not X, it's Y" contrast. The homepage already has one: "Not a dashboard. A decision layer." (section 11).
 - Chat replies may use the caveman style. Page copy does not.
@@ -180,8 +181,8 @@ Open conflicts, to decide:
 ## 14. Agriculture pages: four feature blocks
 
 - Four blocks sit under the agriculture sector page, the Africa pages and the global activity pages for farm, cooperative and silo: shelf life, seasonal stock, demand forecast, depot transfers (`components/agri-planned-features.tsx`, copy in `content/agri-planned.ts`, photos in `public/agri/`).
-- Each block's small label names what the page is about (Agriculture on the sector page; Farm, Agricultural cooperative or Grain silo on the activity pages). The founder asked to drop the "Planned" label. None of the four features exists yet, so each view says "Illustration only" in its caption; the label rule in section 10 is waived here at the founder's request.
-- The views are illustrations with no figures. Each says so in its caption. Photos are credited in the captions, as "Photo: Name, Unsplash".
+- Each block's small label names what the page is about (Agriculture on the sector page; Farm, Agricultural cooperative or Grain silo on the activity pages). The founder asked to drop the "Planned" label. None of the four features exists yet, so each caption says "Not live yet." (EN) or "Pas encore disponible." (FR). Do not use the word "illustration" (section 10).
+- The views carry no figures. Photos carry no credit line (section 9).
 - Motion: each figure plays once when it is seen (an observer sets `data-in`). The resting state is the finished picture, so reduced motion and no-JS show it still.
 - The depot view reuses the pharmacy branch transfer map (`NetworkMap`), worded for two depots.
 - No demo button inside these blocks: the header and the footer carry it.

@@ -75,7 +75,6 @@ export const EXPIRY_WASTE_PAGES: ArticlePage[] = [
       {
         src: "/articles/expiry-waste-pills.jpg",
         alt: "Packets of pills in different colours laid out on a table",
-        caption: "Photo: Roberto Sorin, Unsplash.",
       },
     ],
     sources: [
@@ -175,7 +174,6 @@ export const EXPIRY_WASTE_PAGES: ArticlePage[] = [
       {
         src: "/articles/expiry-waste-pills.jpg",
         alt: "Des plaquettes de médicaments de différentes couleurs disposées sur une table",
-        caption: "Photo : Roberto Sorin, Unsplash.",
       },
     ],
     sources: [
