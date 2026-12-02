@@ -50,6 +50,7 @@ const grab = (h, re) => (h.match(re) || [])[1]
       alt: Object.fromEntries([...h.matchAll(/<link rel="alternate" hrefLang="(en|fr)" href="([^"]+)"/g)].map((m) => [m[1], rel(m[2])])),
       lang: grab(h, /<html[^>]*\slang="([^"]+)"/),
       title: grab(h, /<title>([^<]*)<\/title>/),
+      description: grab(h, /<meta name="description" content="([^"]*)"/),
     }
   }
   bad('every route answers 200 (the root 307)', status)
@@ -71,6 +72,23 @@ const grab = (h, re) => (h.match(re) || [])[1]
     }
   }
   bad('hreflang pairs point at each other', pairs)
+  // What a search result shows: a title that fits (60 characters with the site name) and a description of
+  // 70 to 160 characters, each of the page's own. One page, one main phrase; the pharmacy pages carry theirs.
+  const dec = (t) => (t || '').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&')
+  const longTitle = [], badDesc = []
+  for (const r of sitemap) {
+    if (!head[r]) continue
+    const t = dec(head[r].title), d = dec(head[r].description)
+    if (t.length > 60) longTitle.push(`${r} (${t.length})`)
+    if (d.length < 70 || d.length > 160) badDesc.push(`${r} (${d.length})`)
+  }
+  bad('every sitemap title fits a search result (60 characters or fewer)', longTitle)
+  bad('every sitemap description is 70 to 160 characters', badDesc)
+  const byDesc = {}
+  for (const r of sitemap) if (head[r]) (byDesc[`${head[r].lang} ${dec(head[r].description)}`] ||= []).push(r)
+  bad('no two sitemap pages in one language share a description', Object.values(byDesc).filter((rs) => rs.length > 1).map((rs) => rs.join(' ')))
+  const phrase = [['/activities/pharmacy', /pharmacy stock management software/i], ['/fr/activites/pharmacie', /gestion de stock pharmacie/i]]
+  bad('the pharmacy pages carry their search phrase in the title and the description', phrase.filter(([r, re]) => !(head[r] && re.test(dec(head[r].title)) && re.test(dec(head[r].description)))).map(([r]) => r))
   const seen = {}
   // A word can be the same in both languages (Agriculture), so titles are compared within one language.
   for (const r of sitemap) if (head[r]) (seen[`${head[r].lang} ${head[r].title}`] ||= []).push(r)

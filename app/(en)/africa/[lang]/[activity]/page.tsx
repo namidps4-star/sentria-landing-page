@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { seoDescription } from "@/content/seo-pages"
 import { notFound, permanentRedirect } from "next/navigation"
 import { AfricaHero } from "@/components/africa-hero"
 import { AfricaCapabilities } from "@/components/africa-capabilities"
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const { lang, activity: slug } = await params
   const activity = activityKeyFromEnSlug(slug) ?? ""
   const sp = SECTOR_PAGE[activity]
-  if (lang === "en" && sp) return { title: `${sp.name.en} | SentrIA`, description: sp.desc.en, alternates: activityAlternates("en", activity) }
+  if (lang === "en" && sp) return { title: `${sp.name.en} | SentrIA`, description: seoDescription(sp.desc.en, "en"), alternates: activityAlternates("en", activity) }
   if (lang !== "en" || !ACTIVITY_COPY[activity]) return {}
   return { robots: { index: false, follow: false } }
 }

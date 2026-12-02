@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 import { AFRIQUE_FR, AfricaHero } from "@/components/africa-hero"
 
-const TITLE = "Stock de pharmacie et jours de stock pour les pharmacies d'Afrique | SentrIA"
-const DESC = "SentrIA calcule les jours de stock restants de votre pharmacie à partir de vos comptages et de vos ventes, et vous prévient avant qu'une livraison soit en retard."
+const TITLE = "Logiciel de stock pour pharmacies d'Afrique | SentrIA"
+const DESC = "SentrIA calcule les jours de stock de votre pharmacie d'après vos comptages et ventes, avec alertes de péremption et avis avant tout retard de livraison."
 
 export const metadata: Metadata = {
   title: TITLE,
