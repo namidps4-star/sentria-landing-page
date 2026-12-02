@@ -65,6 +65,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Copy and translation: `content/fr.ts` maps English strings to French for the homepage. Every visible change must be made in both languages.
 - Article updates: `content/articles.ts` (`ARTICLE_UPDATES`, `liveUpdate`, `isLive`) decides which text and cards are visible by date (UTC).
 - SEO: `content/seo.ts` (titles, descriptions, hreflang), `app/(en)/sitemap.ts`, the `alternates` metadata on each Africa page.
+- Home structured data: `components/home-structured-data.tsx` writes the `SoftwareApplication` (prices from `SITE_PRICES`) and `FAQPage` (the visible FAQ's own data) blocks on `/en` and `/fr` only; the organization and site blocks are in `app/_shell/shell.tsx`. `tests/e2e/structured-data.js` guards it.
 - Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
 - Agriculture planned features: `content/agri-planned.ts` (copy EN/FR and which activities show them) feeds `components/agri-planned-features.tsx`, placed by the sector page and the four activity routes.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
