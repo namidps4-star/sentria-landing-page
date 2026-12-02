@@ -124,3 +124,68 @@
 
 /* A note or footer whose text is empty takes no space. */
 .wsf-note:empty, .wc-foot:empty { display: none; }
+
+/* Premium card look. A large soft squircle, a quiet grey type scale, small grey chips, hairline dividers and
+   one glossy black pressed button for the action. This is the look of every card on the site. */
+.wc-card {
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 48px;
+  padding: clamp(24px, 3.2vw, 40px);
+  background: #fff;
+  color: #4a4a4a;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.025), 0 2px 3px rgba(0, 0, 0, 0.04), 0 28px 50px -14px rgba(0, 0, 0, 0.16), 0 70px 100px -40px rgba(0, 0, 0, 0.24);
+}
+.wc-card .wc-kicker { font-size: 18px; letter-spacing: -0.01em; text-transform: none; color: #5b5b5b; font-weight: 500; }
+.wc-card .wc-title { font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; letter-spacing: -0.035em; color: #4a4a4a; line-height: 1.1; }
+.wc-card .wc-lbl { letter-spacing: 0.02em; text-transform: none; font-size: 14px; color: #9a9a9a; font-weight: 500; }
+.wc-card .wc-sub,
+.wc-card .wc-foot,
+.wc-card .wc-small,
+.wc-card .wc-share-lab,
+.wc-card .wc-legend { color: #9a9a9a; }
+.wc-card .wc-big { font-weight: 500; color: #555; font-size: clamp(44px, 5vw, 68px); }
+.wc-card .wc-big.sm { font-size: clamp(34px, 4vw, 44px); }
+.wc-card .wc-big-row { flex-wrap: wrap; }
+.wc-card .wc-side { min-width: 0; }
+.wc-card .wc-table td { border-top: 1px solid #ececec; color: #555; }
+.wc-card .wc-table th { color: #a5a5a5; }
+.wc-card .wc-grid { stroke: #ececec; }
+.wc-card .wc-pill-track { background: #f1f1f1; box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.07); }
+.wc-card .wc-pill-track i { background: linear-gradient(180deg, #3b3b3b, #151515); box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.18); }
+.wc-card .wc-pill-col.hi .wc-pill-track i { background: linear-gradient(180deg, #e6ff7a, #c8f12a); box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.55); }
+.wc-card .wc-bar { background: #f1f1f1; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.07); }
+.wc-card .wc-bar i { background: linear-gradient(180deg, #3b3b3b, #151515); }
+.wc-card .wc-status { background: #f0f0f0; color: #777; }
+.wc-card .wc-status.ok { background: #1b1b1b; color: #d6ff3f; }
+
+/* Chips fit their text, and the action sits under them as one full-width glossy button. */
+.wc-card .wc-tiles { display: flex; flex-wrap: wrap; gap: 10px; }
+.wc-card .wc-tile { background: #f0f0f0; border-radius: 12px; padding: 10px 16px; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; flex: 0 0 auto; }
+.wc-card .wc-tile b { font-size: 20px; font-weight: 500; color: #555; letter-spacing: -0.02em; }
+.wc-card .wc-tile small { color: #a0a0a0; }
+.wc-card .wc-tile.on {
+  display: block;
+  flex: 1 1 100%;
+  order: 3;
+  margin-top: 8px;
+  padding: 20px 24px;
+  border-radius: 26px;
+  text-align: center;
+  white-space: normal;
+  background: linear-gradient(180deg, #4a4a4a 0%, #242424 10%, #161616 55%, #0f0f0f 100%);
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.2), inset 0 -4px 8px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 16px 26px -6px rgba(0, 0, 0, 0.4), 0 0 0 1px #000;
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.25s;
+}
+.wc-card .wc-tile.on b { display: block; font-size: 22px; color: #d6ff3f; text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6); }
+.wc-card .wc-tile.on small { display: block; margin-top: 2px; color: #8c8c8c; }
+.wc-card .wc-tile.on:hover {
+  transform: translateY(1px);
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.16), inset 0 -2px 6px rgba(0, 0, 0, 0.7), 0 8px 16px -6px rgba(0, 0, 0, 0.4), 0 0 0 1px #000;
+}
+
+@media (max-width: 760px) {
+  .wc-card { border-radius: 36px; }
+  .wc-card .wc-tile { white-space: normal; }
+}

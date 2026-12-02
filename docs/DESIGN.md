@@ -186,3 +186,11 @@ Open conflicts, to decide:
 - The depot view reuses the pharmacy branch transfer map (`NetworkMap`), worded for two depots.
 - No demo button inside these blocks: the header and the footer carry it.
 
+## 15. Cards: the premium look
+
+- Every white card on the site (`.wc-card`, in `components/wc-cards.css`) has one look. It is the founder's standing decision: apply it to every card on every page, and do not ask again.
+- A large soft squircle (48 px radius) with a deep, diffuse shadow. A quiet grey type scale: weight 500, tight tracking, grey labels in sentence case. Small grey chips that fit their text. Hairline dividers.
+- The action is one full-width glossy black pressed button under the chips, with a lime label on the dark pages. It is a style, not a link: the header and footer carry the demo button.
+- Bars use soft gradients (glossy black, lime for the highlight).
+- Applies to the pharmacy, wholesaler and activity pages, in EN and FR. New cards inherit it by using `.wc-card`.
+
