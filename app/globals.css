@@ -773,18 +773,57 @@ html.op-run .op {
   transition: transform 0.4s var(--ease);
 }
 .strip-a {
-  background: var(--lime);
+  background: var(--ink);
+  overflow: visible;
 }
 .strip-a::before {
+  display: none;
+}
+/* The hero demo button: the same glossy lime key as the header, sitting on the dark strip. */
+.hero-strip .strip-a > span:not(.sr-only) {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  height: 72px;
+  margin-left: var(--pad);
+  padding: 0 36px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #f3ff9a 0%, #e0ff5c 18%, #d6ff3f 55%, #bfe92c 100%);
+  box-shadow: inset 0 3px 4px rgba(255, 255, 255, 0.7), inset 0 -4px 8px rgba(120, 150, 0, 0.55), 0 14px 26px -6px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(60, 80, 0, 0.6);
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  font-weight: 500;
+  transition: transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.hero-strip .strip-a > span:not(.sr-only)::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: var(--lime-deep);
-  transform: translateX(-101%);
-  transition: transform 0.5s var(--ease);
+  background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.75) 50%, transparent 62%);
+  transform: translateX(-130%);
+  pointer-events: none;
+  animation: bd-sweep 6s ease-in-out 2s infinite;
 }
-.strip-a:hover::before {
-  transform: none;
+.strip-a:hover > span:not(.sr-only) {
+  transform: translateY(-1px);
+}
+.strip-a:active > span:not(.sr-only) {
+  transform: translateY(2px);
+  box-shadow: inset 0 3px 6px rgba(120, 150, 0, 0.6), inset 0 -2px 0 rgba(255, 255, 255, 0.4), 0 4px 8px -4px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(60, 80, 0, 0.6);
+}
+@keyframes bd-sweep {
+  0% {
+    transform: translateX(-130%);
+  }
+  22%,
+  100% {
+    transform: translateX(130%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-strip .strip-a > span::after {
+    animation: none;
+  }
 }
 .strip-b {
   background: var(--cream);
@@ -807,8 +846,7 @@ html.op-run .op {
 .strip-c:hover {
   background: var(--cream);
 }
-.strip-c:hover > span,
-.strip-a:hover > span {
+.strip-c:hover > span {
   transform: translateX(8px);
 }
 
@@ -2461,6 +2499,11 @@ html.op-run .op {
   }
   .hero-strip a > span:not(.sr-only) {
     padding-inline: 14px;
+  }
+  .hero-strip .strip-a > span:not(.sr-only) {
+    height: 48px;
+    margin-left: 12px;
+    padding: 0 16px;
   }
   .mock {
     grid-template-columns: 1fr;
