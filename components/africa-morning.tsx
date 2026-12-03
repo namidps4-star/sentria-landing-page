@@ -11,8 +11,8 @@ const SLOTS = [
 ]
 const HOURS = [8, 9, 10, 11, 12, 13, 14, 15]
 const T = {
-  en: { hour: (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "PM" : "AM"}`, note: "The numbers are examples." },
-  fr: { hour: (h: number) => `${h} h`, note: "Les chiffres sont des exemples." },
+  en: { hour: (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "PM" : "AM"}`, note: "" },
+  fr: { hour: (h: number) => `${h} h`, note: "" },
 }
 const clock = (h: number, lang: "en" | "fr") => {
   const hh = Math.floor(h)
@@ -31,7 +31,7 @@ export function AfricaMorning({ kicker, title, lines, result, lang }: { kicker?:
           {kicker && <p className="eyebrow">{kicker}</p>}
           <h3>{title}</h3>
           <p className="afr-mo-res">{result}</p>
-          <p className="afr-mo-note">{t.note}</p>
+          {t.note ? <p className="afr-mo-note">{t.note}</p> : null}
         </div>
         <ol className="afr-mo-board" style={{ "--row": `${ROW}px`, height: `${HOURS.length * ROW}px` } as React.CSSProperties}>
           {HOURS.map((h, i) => (

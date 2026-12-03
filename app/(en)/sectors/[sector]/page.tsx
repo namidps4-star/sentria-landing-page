@@ -7,6 +7,7 @@ import { HEALTH_SECTOR, HEALTH_PHOTO } from "@/content/health-sector"
 import { HEALTH_HUB_CARDS } from "@/content/health-hub-cards"
 import { sectorAlternates, sectorFromSlug } from "@/content/sector-urls"
 import { share } from "@/content/share"
+import { seoDescription } from "@/content/seo-pages"
 
 type Params = Promise<{ sector: string }>
 
@@ -27,7 +28,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const key = sectorFromSlug("en", sector)
   if (!key) return {}
   const t = HUB_SLUGS[sector] ? sectorText(HUB_SLUGS[sector], "en") : { title: HEALTH_SECTOR.en.title, desc: HEALTH_SECTOR.en.lead }
-  return { ...share(`${t.title} | SentrIA`, t.desc), alternates: sectorAlternates("en", key) }
+  return { ...share(`${t.title} | SentrIA`, seoDescription(t.desc, "en")), alternates: sectorAlternates("en", key) }
 }
 
 export function generateStaticParams() {

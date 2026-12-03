@@ -10,7 +10,7 @@ export const COLD_CHAIN_PAGES: ArticlePage[] = [
     title: "How to keep fridge medicines between 2 and 8\u00a0°C",
     description: "Many medicines must stay between 2 and 8\u00a0°C. Here is where to put the thermometer, how to record the reading, and what to do when a fridge goes out of range.",
     date: "2026-12-02",
-    dateLabel: "Dec 7, 2026",
+    dateLabel: "Dec 2, 2026",
     minutes: 5,
     publishAt: PUBLISH_AT,
     intro:
@@ -89,7 +89,7 @@ export const COLD_CHAIN_PAGES: ArticlePage[] = [
     title: "Comment garder les médicaments au froid entre 2 et 8\u00a0°C",
     description: "Beaucoup de médicaments doivent rester entre 2 et 8\u00a0°C. Où placer le thermomètre, comment noter la lecture, et quoi faire quand un frigo sort de la plage.",
     date: "2026-12-02",
-    dateLabel: "7 déc. 2026",
+    dateLabel: "2 déc. 2026",
     minutes: 5,
     publishAt: PUBLISH_AT,
     intro:

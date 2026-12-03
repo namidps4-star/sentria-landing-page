@@ -14,6 +14,8 @@ import { Motion } from "@/components/motion"
 
 import "@/components/articles.css"
 
+import { ARTICLE_SEO } from "@/content/seo-pages"
+
 const BASE = "https://sentriahq.dev"
 
 /* Pages are rebuilt at most once an hour, so a dated text change shows up on its day. */
@@ -59,8 +61,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const page = findPage(slug)
   if (!page) return {}
   return {
-    title: `${page.title} | SentrIA`,
-    description: page.description,
+    title: `${ARTICLE_SEO[page.slug]?.title ?? page.title} | SentrIA`,
+    description: ARTICLE_SEO[page.slug]?.description ?? page.description,
     alternates: { canonical: `/articles/${page.slug}`, languages: pairOf(page) },
     openGraph: {
       title: page.title,

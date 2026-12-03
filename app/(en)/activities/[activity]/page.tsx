@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import { ACTIVITY_DESCRIPTION, ACTIVITY_TITLE, SEO_SUFFIX } from "@/content/seo-pages"
 import { notFound } from "next/navigation"
 import { AfricaHero } from "@/components/africa-hero"
 import { AfricaCapabilities } from "@/components/africa-capabilities"
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const a = generalBySlug("en", activity)
   if (!a) return {}
   const alternates = { canonical: `/activities/${a.en}`, languages: { en: `/activities/${a.en}`, fr: `/fr/activites/${a.fr}` } }
-  return { ...share(`${headline(a.copy.en.h1)} | SentrIA`, a.copy.en.lead), alternates }
+  return { ...share(`${ACTIVITY_TITLE[a.key]?.en ?? headline(a.copy.en.h1)}${SEO_SUFFIX}`, ACTIVITY_DESCRIPTION[a.key]?.en ?? a.copy.en.lead), alternates }
 }
 
 export default async function Page({ params }: { params: Params }) {

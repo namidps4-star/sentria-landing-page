@@ -182,7 +182,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
           "Next delivery promised: in 7 days",
           "Supplier real average: 11 days",
         ],
-        result: "32 boxes last 4 days. The supplier delivers in 11 on average. SentrIA flags it today. You order now. The patient gets their antibiotic. The numbers are an example.",
+        result: "32 boxes last 4 days. The supplier delivers in 11 on average. SentrIA flags it today. You order now. The patient gets their antibiotic.",
       },
       faqHeading: "What pharmacists ask before they start",
       faq: [
@@ -250,7 +250,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
           "Prochaine livraison promise : dans 7 jours",
           "Délai réel moyen du fournisseur : 11 jours",
         ],
-        result: "32 boîtes tiennent 4 jours. Le fournisseur livre en 11 jours en moyenne. SentrIA le signale aujourd'hui. Vous commandez maintenant. Le patient obtient son antibiotique. Les chiffres sont un exemple.",
+        result: "32 boîtes tiennent 4 jours. Le fournisseur livre en 11 jours en moyenne. SentrIA le signale aujourd'hui. Vous commandez maintenant. Le patient obtient son antibiotique.",
       },
       faqHeading: "Ce que les pharmaciens demandent avant de commencer",
       faq: [

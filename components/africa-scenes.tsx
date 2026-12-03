@@ -20,7 +20,7 @@ const T = {
     count: ["", "", "Two", "Three", "Four", "Five", "Six"],
     title: (n: string) => `${n} numbers SentrIA finds for you.`,
     example: "Example",
-    note: "The numbers are examples.",
+    note: "",
     action: "Action required",
     alert: "Alert",
     today: "Today",
@@ -32,7 +32,7 @@ const T = {
     count: ["", "", "Deux", "Trois", "Quatre", "Cinq", "Six"],
     title: (n: string) => `${n} chiffres que SentrIA trouve pour vous.`,
     example: "Exemple",
-    note: "Les chiffres sont des exemples.",
+    note: "",
     action: "Action requise",
     alert: "Alerte",
     today: "Aujourd'hui",
@@ -296,7 +296,7 @@ export function AfricaScenes({ kicker, items, lang }: { kicker?: string; items: 
               </button>
             ))}
           </div>
-          <p className="afr-st-note">{t.note}</p>
+          {t.note ? <p className="afr-st-note">{t.note}</p> : null}
         </div>
         <div className="afr-st-panel" key={`p${i}`} data-scene={`k-${it.drawing.kind}`}>
           {seen && <Viz item={it} t={t} />}

@@ -14,7 +14,7 @@ const TEXT = {
   en: {
     kicker: "Wholesaler",
     title: "Four numbers SentrIA finds in your network.",
-    note: "The numbers are examples.",
+    note: "",
     scenes: [
       { n: "30", tab: "30 units", unit: "units to resupply", text: "Central Pharmacy holds 34 units of Metformin 500mg unsold. North Clinic is reordering 30. SentrIA proposes the resupply from your warehouse." },
       { n: "180", k: "k", tab: "180k FCFA", unit: "FCFA at stake", text: "Resupplies are ranked by the value at stake. Metformin 500mg comes first." },
@@ -29,7 +29,7 @@ const TEXT = {
   fr: {
     kicker: "Grossiste",
     title: "Quatre chiffres que SentrIA trouve dans votre réseau.",
-    note: "Les chiffres sont des exemples.",
+    note: "",
     scenes: [
       { n: "30", tab: "30 unités", unit: "unités à réapprovisionner", text: "La Pharmacie Centrale garde 34 unités de Metformine 500mg invendues. La Clinique du Nord en recommande 30. SentrIA propose le réapprovisionnement depuis votre entrepôt." },
       { n: "180", k: "k", tab: "180k FCFA", unit: "FCFA en jeu", text: "Les réapprovisionnements sont classés par valeur en jeu. Metformine 500mg passe en premier." },
@@ -228,7 +228,7 @@ export function AfricaStage({ lang }: { lang: Lang }) {
               </button>
             ))}
           </div>
-          <p className="afr-st-note">{t.note}</p>
+          {t.note ? <p className="afr-st-note">{t.note}</p> : null}
         </div>
         <div className="afr-st-panel" key={`p${i}`} data-scene={i}>
           {seen && i === 0 && <Cards t={t.cards} />}
