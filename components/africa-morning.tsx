@@ -11,7 +11,7 @@ const SLOTS = [
 ]
 const HOURS = [8, 9, 10, 11, 12, 13, 14, 15]
 const T = {
-  en: { hour: (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "PM" : "AM"}`, note: "The numbers are examples." },
+  en: { hour: (h: number) => `${h > 12 ? h - 12 : h} ${h >= 12 ? "PM" : "AM"}`, note: "" },
   fr: { hour: (h: number) => `${h} h`, note: "" },
 }
 const clock = (h: number, lang: "en" | "fr") => {

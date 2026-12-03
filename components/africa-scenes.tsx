@@ -20,7 +20,7 @@ const T = {
     count: ["", "", "Two", "Three", "Four", "Five", "Six"],
     title: (n: string) => `${n} numbers SentrIA finds for you.`,
     example: "Example",
-    note: "The numbers are examples.",
+    note: "",
     action: "Action required",
     alert: "Alert",
     today: "Today",

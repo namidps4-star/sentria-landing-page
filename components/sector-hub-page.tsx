@@ -70,7 +70,7 @@ export function SectorHubPage({ sector, lang }: { sector: HubSectorKey; lang: "e
 }
 
 /* The one next step under each hero, and the note that the numbers are examples. */
-const HERO_NOTE = { en: "The numbers are examples.", fr: "" }
+const HERO_NOTE = { en: "", fr: "" }
 
 /* The three heroes of a sector, on their own (used under the healthcare page's activities too).
    Each hero: the problem today, the outcome, how it works with one example, one picture doing one job. No button: the header and footer carry the demo link. */

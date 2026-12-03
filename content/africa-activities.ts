@@ -182,7 +182,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
           "Next delivery promised: in 7 days",
           "Supplier real average: 11 days",
         ],
-        result: "32 boxes last 4 days. The supplier delivers in 11 on average. SentrIA flags it today. You order now. The patient gets their antibiotic. The numbers are an example.",
+        result: "32 boxes last 4 days. The supplier delivers in 11 on average. SentrIA flags it today. You order now. The patient gets their antibiotic.",
       },
       faqHeading: "What pharmacists ask before they start",
       faq: [

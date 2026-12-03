@@ -14,7 +14,7 @@ const TEXT = {
   en: {
     kicker: "Wholesaler",
     title: "Four numbers SentrIA finds in your network.",
-    note: "The numbers are examples.",
+    note: "",
     scenes: [
       { n: "30", tab: "30 units", unit: "units to resupply", text: "Central Pharmacy holds 34 units of Metformin 500mg unsold. North Clinic is reordering 30. SentrIA proposes the resupply from your warehouse." },
       { n: "180", k: "k", tab: "180k FCFA", unit: "FCFA at stake", text: "Resupplies are ranked by the value at stake. Metformin 500mg comes first." },
