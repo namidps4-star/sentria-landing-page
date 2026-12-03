@@ -250,7 +250,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
           "Prochaine livraison promise : dans 7 jours",
           "Délai réel moyen du fournisseur : 11 jours",
         ],
-        result: "32 boîtes tiennent 4 jours. Le fournisseur livre en 11 jours en moyenne. SentrIA le signale aujourd'hui. Vous commandez maintenant. Le patient obtient son antibiotique. Les chiffres sont un exemple.",
+        result: "32 boîtes tiennent 4 jours. Le fournisseur livre en 11 jours en moyenne. SentrIA le signale aujourd'hui. Vous commandez maintenant. Le patient obtient son antibiotique.",
       },
       faqHeading: "Ce que les pharmaciens demandent avant de commencer",
       faq: [
