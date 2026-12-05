@@ -86,8 +86,8 @@ Pattern on the page: the grounds alternate between light, dark and lime, with sa
 - `.btn`: inline flex, minimum height 46px, padding 0 24px, radius 999px, 15px, weight 600, gap 10px.
 - `.btn-lime`: lime with ink text. On hover it turns #e6ff7a and gains a soft lime shadow (see section 11).
 - `.btn-ink`, `.btn-line`, `.btn-xl` (larger) are the other variants.
-- Hero call to action strip: three equal blocks. Lime "Book a demo →", a cream play button for the product tour, and a sand "See how it works".
-- Header: "Book a demo" is the reference-style capsule (`components/book-demo-button.tsx`): ink capsule, raised lime pill with the label, arrow in the capsule. Used in the desktop nav and the mobile menu.
+- Hero call to action strip: three blocks. A dark block with the glossy "Book a demo" key, a cream block "See the sectors" and a sand "See how it works".
+- Every "Book a demo" button (`components/book-demo-button.tsx`, and the hero strip block in `app/globals.css`) is one glossy lime key, like a physical pressed button: a bright rim at the top, a deep inner shadow at the bottom, a soft drop shadow, the label in dark ink and the arrow in a chip. Motion: it rises in, a shine sweeps across it (every few seconds on the header, hero and closing buttons), the arrow nudges on hover, and it sinks on press. Off under reduced motion. The hero strip block is a dark ground that carries the button.
 - A section that asks for action ends in one "Book a demo" button. Other actions are text links.
 
 ## 6. Header and footer

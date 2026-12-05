@@ -82,18 +82,10 @@
   transition: transform 0.4s var(--ease);
 }
 .strip-a {
-  background: var(--lime);
+  background: var(--ink);
 }
 .strip-a::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--lime-deep);
-  transform: translateX(-101%);
-  transition: transform 0.5s var(--ease);
-}
-.strip-a:hover::before {
-  transform: none;
+  display: none;
 }
 .strip-b {
   background: var(--cream);
@@ -116,8 +108,7 @@
 .strip-c:hover {
   background: var(--cream);
 }
-.strip-c:hover > span,
-.strip-a:hover > span {
+.strip-c:hover > span {
   transform: translateX(8px);
 }
 
