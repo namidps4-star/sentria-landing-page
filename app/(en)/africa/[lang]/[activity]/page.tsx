@@ -6,6 +6,7 @@ import { AfricaCapabilities } from "@/components/africa-capabilities"
 import { ActivityFeatureBlock } from "@/components/activity-feature-block"
 import { WholesaleFeatures } from "@/components/wholesale-features"
 import { PharmacyFeatures } from "@/components/pharmacy-features"
+import { PortFeatures } from "@/components/port-features"
 import { ACTIVITY_FEATURES } from "@/content/activity-features"
 
 const hasFeature = (slug: string) => ACTIVITY_FEATURES.some((f) => f.slug === slug)
@@ -54,7 +55,7 @@ export default async function Page({ params }: { params: Params }) {
       copy={{ ...copy.en, photoAlt: pic?.alt ?? copy.en.photoAlt }}
       id={activity}
       panel={SECTOR_ALERTS[activity] ? <AfricaAlertPanel lang="en" alerts={SECTOR_ALERTS[activity].en} /> : undefined}
-      extra={<AfricaCapabilities slug={activity} lang="en" beforeFaq={activity === "grossiste-pharma" ? <WholesaleFeatures lang="en" /> : activity === "pharmacie" ? <PharmacyFeatures lang="en" /> : isAgriActivity(activity) ? <>{hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : null}<AgriPlannedFeatures lang="en" topic={activity} /></> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : undefined} />}
+      extra={<AfricaCapabilities slug={activity} lang="en" beforeFaq={activity === "port-conteneurs" ? <PortFeatures lang="en" /> : activity === "grossiste-pharma" ? <WholesaleFeatures lang="en" /> : activity === "pharmacie" ? <PharmacyFeatures lang="en" /> : isAgriActivity(activity) ? <>{hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : null}<AgriPlannedFeatures lang="en" topic={activity} /></> : hasFeature(activity) ? <ActivityFeatureBlock slug={activity} lang="en" /> : undefined} />}
       photo={pic ? { src: pic.src } : undefined}
       compact
       tone={designFor(activity).tone}
