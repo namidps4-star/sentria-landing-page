@@ -9,6 +9,7 @@ import { GENERAL_ACTIVITIES, generalBySlug } from "@/content/general-activities"
 import { PLACEHOLDER_ACTIVITIES } from "@/content/health-sector"
 import { ActivityPlaceholder } from "@/components/activity-placeholder"
 import { share, headline } from "@/content/share"
+import { GeneralActivityList, hasActivityList } from "@/components/general-activity-list"
 import { AgriPlannedFeatures } from "@/components/agri-planned-features"
 import { isAgriActivity } from "@/content/agri-planned"
 
@@ -36,7 +37,7 @@ export default async function Page({ params }: { params: Params }) {
   if (!a) notFound()
   return (
     <>
-      <AfricaHero video copy={a.copy.fr} id={a.key} photo={a.photo} extra={<AfricaCapabilities slug={a.key} lang="fr" beforeFaq={a.key === "grossiste-pharma" ? <WholesaleFeatures lang="fr" /> : a.key === "pharmacie" ? <PharmacyFeatures lang="fr" /> : isAgriActivity(a.key) ? <AgriPlannedFeatures lang="fr" topic={a.key} /> : undefined} />} />
+      <AfricaHero video copy={a.copy.fr} id={a.key} photo={a.photo} extra={hasActivityList(a.key) ? <GeneralActivityList activityKey={a.key} lang="fr" /> : <AfricaCapabilities slug={a.key} lang="fr" beforeFaq={a.key === "grossiste-pharma" ? <WholesaleFeatures lang="fr" /> : a.key === "pharmacie" ? <PharmacyFeatures lang="fr" /> : isAgriActivity(a.key) ? <AgriPlannedFeatures lang="fr" topic={a.key} /> : undefined} />} />
     </>
   )
 }
