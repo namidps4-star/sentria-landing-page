@@ -58,6 +58,8 @@ export function Footer() {
                 {link("#methode", "Method")}
                 {link("#tarifs", "Pricing")}
                 {link("#fit", "Sectors")}
+                {link("/activities", "Activities")}
+                {link("/sectors/healthcare", "Healthcare")}
                 {link("/africa", "Africa")}
               </ul>
             </div>
@@ -66,6 +68,7 @@ export function Footer() {
                 <T s={f.resources} />
               </h4>
               <ul>
+                {link("/articles", "Articles")}
                 {link("#faq", "FAQ")}
                 {link("#demo", "Demo")}
                 {link("#demo", "Contact")}

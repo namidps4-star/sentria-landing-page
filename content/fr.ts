@@ -8,6 +8,8 @@ export const FR: Record<string, string> = {
  "Decision queue": "File de décisions",
  "Pricing": "Tarifs",
  "Africa": "Afrique",
+ "Activities": "Activités",
+ "Articles": "Articles",
  "Sectors": "Secteurs",
  "Book a demo →": "Réserver une démo →",
  "Book a demo": "Réserver une démo",

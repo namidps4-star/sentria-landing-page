@@ -22,6 +22,8 @@ export function useText() {
 export function localHref(href: string, lang: Lang): string {
   if (href === "/#top" || href.startsWith("/#")) return lang === "fr" ? `/fr${href.slice(1)}` : href
   if (href === "/articles") return lang === "fr" ? "/fr/articles" : href
+  if (href === "/activities") return lang === "fr" ? "/fr/activites" : href
+  if (href === "/sectors/healthcare") return lang === "fr" ? "/fr/secteurs/sante" : href
   if (href === "/africa") return lang === "fr" ? "/afrique" : href
   if (href === "/privacy" || href === "/terms") return lang === "fr" ? `/fr${href}` : href
   return href
