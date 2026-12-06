@@ -16,6 +16,7 @@ export const metadata: Metadata = {
     alternateLocale: ["en_US"],
     title: TITLE,
     description: DESC,
+    images: ["/opengraph-image.png"],
   },
 }
 

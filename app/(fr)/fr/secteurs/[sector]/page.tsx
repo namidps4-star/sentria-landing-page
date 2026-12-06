@@ -28,7 +28,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const key = sectorFromSlug("fr", sector)
   if (!key) return {}
   const t = HUB_SLUGS[sector] ? sectorText(HUB_SLUGS[sector], "fr") : { title: HEALTH_SECTOR.fr.title, desc: HEALTH_SECTOR.fr.lead }
-  return { ...share(`${t.title} | SentrIA`, seoDescription(t.desc, "fr")), alternates: sectorAlternates("fr", key) }
+  const title = key === "agriculture" ? "Agriculture : suivi des stocks et des récoltes" : t.title
+  return { ...share(`${title} | SentrIA`, seoDescription(t.desc, "fr")), alternates: sectorAlternates("fr", key) }
 }
 
 export function generateStaticParams() {

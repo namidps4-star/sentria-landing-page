@@ -28,7 +28,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const key = sectorFromSlug("en", sector)
   if (!key) return {}
   const t = HUB_SLUGS[sector] ? sectorText(HUB_SLUGS[sector], "en") : { title: HEALTH_SECTOR.en.title, desc: HEALTH_SECTOR.en.lead }
-  return { ...share(`${t.title} | SentrIA`, seoDescription(t.desc, "en")), alternates: sectorAlternates("en", key) }
+  return { ...share(`${t.title} | SentrIA`, seoDescription(t.desc, "en"), "en"), alternates: sectorAlternates("en", key) }
 }
 
 export function generateStaticParams() {

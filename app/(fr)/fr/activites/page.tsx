@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: "Trouvez votre activité | SentrIA",
   description: "Choisissez l'activité qui correspond à votre entreprise et découvrez comment SentrIA la suit.",
   alternates: { canonical: "/fr/activites", languages: { en: "/activities", fr: "/fr/activites" } },
-  openGraph: { title: "Trouvez votre activité | SentrIA", description: "Choisissez l'activité qui correspond à votre entreprise et découvrez comment SentrIA la suit.", type: "website" },
+  openGraph: { title: "Trouvez votre activité | SentrIA", description: "Choisissez l'activité qui correspond à votre entreprise et découvrez comment SentrIA la suit.", type: "website", images: ["/opengraph-image.png"] },
   twitter: { card: "summary_large_image", title: "Trouvez votre activité | SentrIA", description: "Choisissez l'activité qui correspond à votre entreprise et découvrez comment SentrIA la suit." },
 }
 

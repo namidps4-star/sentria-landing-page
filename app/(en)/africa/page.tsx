@@ -12,6 +12,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Pharmacy stock software for African pharmacies | SentrIA",
     description: "SentrIA works out the days of stock left in your pharmacy from your counts and sales, with expiry alerts and a warning before a delivery is late.",
+    images: ["/opengraph-image.png"],
   },
 }
 

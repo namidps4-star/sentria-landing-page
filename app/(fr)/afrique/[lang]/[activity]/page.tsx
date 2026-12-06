@@ -29,7 +29,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { lang, activity } = await params
   const sp = SECTOR_PAGE[activity]
-  if (lang === "fr" && sp) return { title: `${sp.name.fr} | SentrIA`, description: seoDescription(sp.desc.fr, "fr"), alternates: activityAlternates("fr", activity) }
+  if (lang === "fr" && sp) return { title: `${sp.name.fr.replace(" & ", " et ")} | SentrIA`, description: seoDescription(sp.desc.fr, "fr"), alternates: activityAlternates("fr", activity) }
   const copy = ACTIVITY_COPY[activity]
   if (lang !== "fr" || !copy) return {}
   return { ...share(`${headline(copy.fr.h1)} | SentrIA`, copy.fr.lead), robots: { index: false, follow: false } }
