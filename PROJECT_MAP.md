@@ -37,7 +37,7 @@ Stack: Next.js 16.4.6, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 ## Routes
 
 - English (`app/(en)`): `/en`, `/activities`, `/activities/[activity]`, `/africa`, `/africa/hub`, `/africa/en/[activity]` (English slugs; French slugs redirect here), `/articles`, `/articles/[slug]`, `/sectors/[sector]`, `/privacy`, `/terms`, `/motion`, `/sitemap.xml`, `/robots.txt`.
-- French (`app/(fr)`): `/fr`, `/fr/activites`, `/fr/activites/[activity]`, `/afrique`, `/afrique/hub`, `/afrique/fr/[activity]`, `/fr/articles`, `/fr/secteurs/[sector]`, `/fr/privacy`, `/fr/terms`, and four article pages under `/articles/`.
+- French (`app/(fr)`): `/fr`, `/fr/activites`, `/fr/activites/[activity]`, `/afrique`, `/afrique/hub`, `/afrique/fr/[activity]`, `/fr/articles`, `/fr/secteurs/[sector]`, `/fr/privacy`, `/fr/terms`, and the French article pages under `/articles/` (one route file per slug).
 - There are no `route.ts` handlers. Nothing is served under `/api`.
 
 ## Data flow
