@@ -17,7 +17,7 @@ Stack: Next.js 16.4.6, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 | `content/` | All copy and data as typed modules: `en-*.ts` and `fr.ts` (homepage copy), `articles.ts` + `article-pages/` (articles), `africa-*.ts` and `sector-*.ts` (Africa and sector pages), `prices.ts` (plan prices), `legal.ts`, `seo.ts`. Business rules for copy live here, not in components. |
 | `styles/`, `app/*.css` | Stylesheets. `app/globals.css` and `app/revamp.css` are the homepage's tokens and base styles; `styles/` holds the section partials imported by the layouts. |
 | `public/` | Static files served as-is (photos, icons, email logo). About 60 MB. `public/agri/` holds the photos of the agriculture planned blocks. |
-| `assets/` | Source images and credits (`assets/sectors/CREDITS.md`). Not served. |
+| `assets/` | Source images. Not served. |
 | `docs/` | `DESIGN.md` (design law for the homepage) and `mockups/` (design references). |
 | `email/` | Outreach email footer (`footer.html`, `footer.txt`). Not part of the build. |
 | `legacy/` | The previous single-page site (`legacy/index.html`). Excluded from lint and types; used as the reference for the content guard. |
@@ -57,7 +57,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Google Preferred Sources: a plain footer link to `https://google.com/preferences/source?q=sentriahq.dev` (`components/footer.tsx`). It is an anchor, not a script, stylesheet or iframe. The embed button needs a script from `news.google.com`, which is not allowed here without approval.
 - Sign-in target: `app.sentriahq.dev` (`components/header.tsx`).
 - Source links: the articles and Africa pages link out to published reports (PubMed, Springer, NHS Wales, WHO and others). Links are checked by hand, not by the build.
-- Photos: static files in `public/`, credited in their captions (Unsplash).
+- Photos: static files in `public/`. No credit line anywhere (see `docs/DESIGN.md` section 9).
 
 ## Critical business logic
 

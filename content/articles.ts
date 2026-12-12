@@ -3,6 +3,7 @@ import { PHARMACY_STOCK_OUTS } from "./article-pages/pharmacy-stock-outs"
 import { FEFO_PAGES } from "./article-pages/fefo"
 import { EXPIRY_WASTE_PAGES } from "./article-pages/expiry-waste"
 import { COLD_CHAIN_PAGES } from "./article-pages/cold-chain"
+import { WHOLESALE_SHORT_DATED_PAGES } from "./article-pages/wholesale-short-dated"
 
 // Articles page content: the listing (ARTICLES) and the article pages (ARTICLE_PAGES).
 
@@ -36,6 +37,7 @@ export const DEPARTMENTS: Record<Article["sector"], { key: string; label: Bi }[]
     { key: "all", label: { en: "All health", fr: "Toute la santé" } },
     { key: "pharmacy", label: { en: "Pharmacy", fr: "Pharmacie" } },
     { key: "cold", label: { en: "Cold chain", fr: "Chaîne du froid" } },
+    { key: "wholesale", label: { en: "Wholesaler", fr: "Grossiste" } },
   ],
   industry: [
     { key: "all", label: { en: "All industry", fr: "Toute l’industrie" } },
@@ -76,6 +78,19 @@ export const ARTICLES: Article[] = [
     },
     minutes: 5,
     image: "/articles/cold-chain-insulin-pens.jpg",
+  },
+  {
+    id: "short-dated-wholesaler",
+    publishAt: "2026-12-12T00:00:00Z",
+    sector: "health",
+    dept: "wholesale",
+    tag: { en: "Health › Wholesaler", fr: "Santé › Grossiste" },
+    title: {
+      en: "Short-dated stock at a pharmaceutical wholesaler: sell it first or send it back?",
+      fr: "Stock à date courte chez un grossiste-répartiteur : le vendre d’abord ou le retourner ?",
+    },
+    minutes: 5,
+    image: "/articles/wholesale-pallet-racks.jpg",
   },
   {
     id: "fefo-first-expired-first-out",
@@ -140,7 +155,7 @@ export type ArticlePage = {
 }
 
 
-export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES, ...COLD_CHAIN_PAGES]
+export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES, ...COLD_CHAIN_PAGES, ...WHOLESALE_SHORT_DATED_PAGES]
 
 
 /* Text changes that go live on a set date, without a new deploy. Until `from`

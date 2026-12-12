@@ -56,6 +56,8 @@ export const ARTICLE_SEO: Record<string, { title?: string; description?: string 
     description: "Many medicines must stay between 2 and 8 °C. Where to put the thermometer, how to record the reading, and what to do when a fridge drifts.",
   },
   "garder-medicaments-au-froid": { title: "Garder les médicaments au froid, entre 2 et 8 °C" },
+  "short-dated-stock-pharmaceutical-wholesaler": { title: "Short-dated stock at a pharma wholesaler" },
+  "stock-date-courte-grossiste-repartiteur": { title: "Stock à date courte chez un grossiste" },
 }
 
 /* The two legal pages: metadata only, the text of the documents is in content/legal.ts. */
