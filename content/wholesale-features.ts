@@ -39,8 +39,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "SentrIA projette les ventes de chaque produit, ajoute le délai de livraison réel du fournisseur et un stock de sécurité, puis propose la commande.",
     },
     note: {
-      en: "",
-      fr: "",
+      en: "Not live yet.",
+      fr: "Pas encore disponible.",
     },
   },
   {
