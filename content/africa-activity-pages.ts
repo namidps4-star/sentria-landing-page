@@ -90,7 +90,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Lot 4 (Diallo): 9 days in storage. Buyer delivery in 7 days. Contract volume: 2.4 t.",
         confidence: "91% — based on 14 seasons of harvest and delivery records.",
-        impact: "2.4 t at risk of contract penalty = 180,000 XOF.",
+        impact: "2.4 t at risk of contract penalty = {m:300}.",
         outcome: "Assign harvest team to Lot 4 today. Decision logged.",
       },
     },
@@ -111,7 +111,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Lot 4 (Diallo) : 9 jours en stock. Livraison acheteur dans 7 jours. Volume contractuel : 2,4 t.",
         confidence: "91 % — basé sur 14 saisons de récolte et de livraison.",
-        impact: "2,4 t à risque de pénalité contractuelle = 180 000 XOF.",
+        impact: "2,4 t à risque de pénalité contractuelle = {m:300}.",
         outcome: "Affecter l'équipe de récolte au lot 4 aujourd'hui. Décision enregistrée.",
       },
     },
@@ -134,7 +134,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Bin 4 moisture: 15.2%. Safe limit: 14%. Measured 3 consecutive days.",
         confidence: "94% — cross-checked with backup sensor and 3-year baseline.",
-        impact: "12 t at spoilage risk = 420,000 XOF.",
+        impact: "12 t at spoilage risk = {m:700}.",
         outcome: "Run dryer unit 2 for 8 hours. Decision logged.",
       },
     },
@@ -155,7 +155,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Cellule 4 humidité : 15,2 %. Limite sûre : 14 %. Mesuré 3 jours consécutifs.",
         confidence: "94 % — recoupé avec le capteur secondaire et la base de 3 ans.",
-        impact: "12 t à risque de détérioration = 420 000 XOF.",
+        impact: "12 t à risque de détérioration = {m:700}.",
         outcome: "Faire tourner le séchoir 2 pendant 8 heures. Décision enregistrée.",
       },
     },
@@ -178,7 +178,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Rice 25 kg: 2 days of stock. Supplier lead time: 5 days (from 18 months of orders).",
         confidence: "88% — based on point-of-sale velocity and supplier delivery record.",
-        impact: "3 days of stockout on top SKU = 650,000 XOF lost margin.",
+        impact: "3 days of stockout on top SKU = {m:1083} lost margin.",
         outcome: "Send reorder to Supplier A today. Decision logged.",
       },
     },
@@ -199,7 +199,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Riz 25 kg : 2 jours de stock. Délai fournisseur : 5 jours (sur 18 mois de commandes).",
         confidence: "88 % — basé sur la vitesse de vente et l'historique fournisseur.",
-        impact: "3 jours de rupture sur le premier SKU = 650 000 XOF de marge perdue.",
+        impact: "3 jours de rupture sur le premier SKU = {m:1083} de marge perdue.",
         outcome: "Envoyer la commande au Fournisseur A aujourd'hui. Décision enregistrée.",
       },
     },
@@ -222,7 +222,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Yoghurt lot L221: best-before in 3 days. 48 units on shelf. Reorder arrives in 5 days.",
         confidence: "89% — based on 6 months of daily sell-through for this SKU.",
-        impact: "48 units unsold = markdown loss of 14,400 XOF.",
+        impact: "48 units unsold = markdown loss of {m:24}.",
         outcome: "Move lot L221 to front of shelf and reduce price by 15%. Decision logged.",
       },
     },
@@ -243,7 +243,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Yaourt lot L221 : DLC dans 3 jours. 48 unités en rayon. Réapprovisionnement dans 5 jours.",
         confidence: "89 % — basé sur 6 mois d'écoulement quotidien de ce SKU.",
-        impact: "48 unités invendues = perte de démarque de 14 400 XOF.",
+        impact: "48 unités invendues = perte de démarque de {m:24}.",
         outcome: "Mettre le lot L221 en avant de rayon et baisser le prix de 15 %. Décision enregistrée.",
       },
     },
@@ -266,7 +266,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Branch Dakar-Centre: pasta SKU, 7 days of stock vs 3-day network average. Reorder not placed.",
         confidence: "86% — based on network-wide sell-through comparison.",
-        impact: "Potential 4-day stockout at peak week = 95,000 XOF lost sales per branch.",
+        impact: "Potential 4-day stockout at peak week = {m:158} lost sales per branch.",
         outcome: "Approve intra-network transfer from Dakar-Nord. Decision logged.",
       },
     },
@@ -287,7 +287,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Agence Dakar-Centre : SKU pâtes, 7 jours de stock vs moyenne réseau 3 jours. Réapprovisionnement non passé.",
         confidence: "86 % — basé sur la comparaison des ventes sur tout le réseau.",
-        impact: "4 jours de rupture potentielle en semaine de pointe = 95 000 XOF de ventes perdues.",
+        impact: "4 jours de rupture potentielle en semaine de pointe = {m:158} de ventes perdues.",
         outcome: "Approuver le transfert intra-réseau depuis Dakar-Nord. Décision enregistrée.",
       },
     },
@@ -310,7 +310,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Tomato paste: last unit sold. Supplier minimum order: 24 units. 1 day until market day.",
         confidence: "95% — based on daily sell-through and market-day pattern.",
-        impact: "1 missed market day = 22,000 XOF.",
+        impact: "1 missed market day = {m:37}.",
         outcome: "Call supplier before 10 am for same-day delivery. Decision logged.",
       },
     },
@@ -331,7 +331,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Concentré de tomates : dernière unité vendue. Commande minimum fournisseur : 24 unités. 1 jour avant le marché.",
         confidence: "95 % — basé sur l'écoulement quotidien et le schéma des jours de marché.",
-        impact: "1 jour de marché manqué = 22 000 XOF.",
+        impact: "1 jour de marché manqué = {m:37}.",
         outcome: "Appeler le fournisseur avant 10 h pour livraison le jour même. Décision enregistrée.",
       },
     },
@@ -354,7 +354,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Container MRKU1234567: 4 days in yard. Free time: 3 days. Demurrage starts today.",
         confidence: "97% — based on port authority records and vessel schedule.",
-        impact: "3 days demurrage at current rate = 840 USD.",
+        impact: "3 days demurrage at current rate = {m:840}.",
         outcome: "Notify consignee and customs broker before noon. Decision logged.",
       },
     },
@@ -375,7 +375,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Conteneur MRKU1234567 : 4 jours au terminal. Franchise : 3 jours. Surestaries commencent aujourd'hui.",
         confidence: "97 % — basé sur les registres portuaires et le calendrier des navires.",
-        impact: "3 jours de surestaries au tarif actuel = 840 USD.",
+        impact: "3 jours de surestaries au tarif actuel = {m:840}.",
         outcome: "Notifier le destinataire et le transitaire avant midi. Décision enregistrée.",
       },
     },
@@ -398,7 +398,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Zone B pick accuracy: 94.2% over 3 days vs 98.5% baseline. 12 mis-picks flagged.",
         confidence: "91% — based on scanner logs and QA check results.",
-        impact: "Return processing cost on 12 orders = 48,000 XOF plus 2 delayed shipments.",
+        impact: "Return processing cost on 12 orders = {m:80} plus 2 delayed shipments.",
         outcome: "Assign QA check to Zone B shift lead today. Decision logged.",
       },
     },
@@ -419,7 +419,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Zone B précision de picking : 94,2 % sur 3 jours vs base de 98,5 %. 12 erreurs signalées.",
         confidence: "91 % — basé sur les journaux scanner et les contrôles qualité.",
-        impact: "Coût de traitement des retours sur 12 commandes = 48 000 XOF + 2 expéditions retardées.",
+        impact: "Coût de traitement des retours sur 12 commandes = {m:80} + 2 expéditions retardées.",
         outcome: "Affecter un contrôle qualité au chef d'équipe de la Zone B. Décision enregistrée.",
       },
     },
@@ -442,7 +442,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Route Abidjan–Bouaké: vehicle 7 delayed 2.5 hours. 3 deliveries at risk of missing window.",
         confidence: "88% — based on GPS track and historical traffic on this corridor.",
-        impact: "3 missed delivery windows = penalty clauses totalling 120,000 XOF.",
+        impact: "3 missed delivery windows = penalty clauses totalling {m:200}.",
         outcome: "Reroute via N3 and notify clients of revised ETA. Decision logged.",
       },
     },
@@ -463,7 +463,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Route Abidjan–Bouaké : véhicule 7 retardé de 2,5 heures. 3 livraisons risquent de manquer la fenêtre.",
         confidence: "88 % — basé sur le suivi GPS et le trafic historique sur ce corridor.",
-        impact: "3 fenêtres de livraison manquées = pénalités contractuelles de 120 000 XOF.",
+        impact: "3 fenêtres de livraison manquées = pénalités contractuelles de {m:200}.",
         outcome: "Réacheminer via la N3 et notifier les clients de l'ETA révisée. Décision enregistrée.",
       },
     },
@@ -486,7 +486,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Order #4471: 14 units to pack. Cut-off in 2 hours. Current throughput: 6 units/hour.",
         confidence: "93% — based on current line speed and order manifest.",
-        impact: "Missed carrier slot = 1-day delay and penalty of 35,000 XOF.",
+        impact: "Missed carrier slot = 1-day delay and penalty of {m:58}.",
         outcome: "Assign 2nd operator to packing line now. Decision logged.",
       },
     },
@@ -507,7 +507,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Commande #4471 : 14 unités à emballer. Délai limite dans 2 heures. Cadence actuelle : 6 unités/heure.",
         confidence: "93 % — basé sur la vitesse de ligne et le manifeste de commande.",
-        impact: "Créneau transporteur manqué = 1 jour de retard et pénalité de 35 000 XOF.",
+        impact: "Créneau transporteur manqué = 1 jour de retard et pénalité de {m:58}.",
         outcome: "Affecter un 2e opérateur à la ligne d'emballage maintenant. Décision enregistrée.",
       },
     },
@@ -530,7 +530,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Reefer unit RF-07: 6.8 °C for 90 minutes. Safe range: 2–4 °C. Lot L440 inside.",
         confidence: "96% — cross-checked with backup probe.",
-        impact: "240 kg of product at risk. Replacement cost: 480,000 XOF.",
+        impact: "240 kg of product at risk. Replacement cost: {m:800}.",
         outcome: "Isolate RF-07 and transfer lot L440 to RF-02. Decision logged.",
       },
     },
@@ -551,7 +551,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Cellule RF-07 : 6,8 °C depuis 90 minutes. Plage sûre : 2–4 °C. Lot L440 à l'intérieur.",
         confidence: "96 % — recoupé avec la sonde de secours.",
-        impact: "240 kg de produit à risque. Coût de remplacement : 480 000 XOF.",
+        impact: "240 kg de produit à risque. Coût de remplacement : {m:800}.",
         outcome: "Isoler RF-07 et transférer le lot L440 vers RF-02. Décision enregistrée.",
       },
     },
@@ -574,7 +574,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Across 3 operations: 1 critical (reefer deviation), 2 high (lot expiry + route delay), 1 medium (pick accuracy).",
         confidence: "Scores range 86–96% depending on data source per alert.",
-        impact: "Combined exposure this week: 1.2 M XOF across operations.",
+        impact: "Combined exposure this week: {m:2000} across operations.",
         outcome: "Address reefer deviation first. Route delay second. Decision logged.",
       },
     },
@@ -595,7 +595,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Sur 3 activités : 1 critique (écart température chambre froide), 2 élevés (expiration lot + retard route), 1 moyen (précision picking).",
         confidence: "Scores entre 86 et 96 % selon la source de données par alerte.",
-        impact: "Exposition combinée cette semaine : 1,2 M XOF sur toutes les activités.",
+        impact: "Exposition combinée cette semaine : {m:2000} sur toutes les activités.",
         outcome: "Traiter l'écart chambre froide en premier. Retard de route en second. Décision enregistrée.",
       },
     },
@@ -618,7 +618,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Line 2 OEE: 71% over 8 hours vs 85% target. Root cause: micro-stoppages on sealer unit.",
         confidence: "89% — based on SCADA event log and shift report.",
-        impact: "14% OEE loss on 1 shift = 320 units short = 192,000 XOF.",
+        impact: "14% OEE loss on 1 shift = 320 units short = {m:320}.",
         outcome: "Schedule sealer maintenance at next planned break. Decision logged.",
       },
     },
@@ -639,7 +639,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Ligne 2 TRS : 71 % sur 8 heures vs objectif 85 %. Cause : micro-arrêts sur l'unité de scellage.",
         confidence: "89 % — basé sur le journal SCADA et le rapport de quart.",
-        impact: "14 % de perte de TRS sur 1 quart = 320 unités manquantes = 192 000 XOF.",
+        impact: "14 % de perte de TRS sur 1 quart = 320 unités manquantes = {m:320}.",
         outcome: "Planifier la maintenance du scellage au prochain arrêt prévu. Décision enregistrée.",
       },
     },
@@ -662,7 +662,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Order #PRJ-88: 3 of 12 components failed QC. Rework takes 4 hours. Customer deadline: tomorrow 8 am.",
         confidence: "91% — based on QC log and production schedule.",
-        impact: "Missed deadline = contract penalty of 85,000 XOF.",
+        impact: "Missed deadline = contract penalty of {m:142}.",
         outcome: "Start rework on the 3 failed components now. Decision logged.",
       },
     },
@@ -683,7 +683,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Commande #PRJ-88 : 3 des 12 pièces refusées au contrôle qualité. Retouche : 4 heures. Délai client : demain 8 h.",
         confidence: "91 % — basé sur le journal qualité et le planning de production.",
-        impact: "Délai manqué = pénalité contractuelle de 85 000 XOF.",
+        impact: "Délai manqué = pénalité contractuelle de {m:142}.",
         outcome: "Commencer la retouche des 3 pièces défectueuses maintenant. Décision enregistrée.",
       },
     },
@@ -706,7 +706,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Batch B-2241: pH 4.3 vs 4.0–4.2 target. Measured 3 times in 2 hours. Lot L880 (expiry −4 days).",
         confidence: "94% — based on inline sensor and QC sample.",
-        impact: "Batch recall cost if released: 1.4 M XOF.",
+        impact: "Batch recall cost if released: {m:2333}.",
         outcome: "Pull batch B-2241 for lab review before packaging. Decision logged.",
       },
     },
@@ -727,7 +727,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Lot B-2241 : pH 4,3 vs cible 4,0–4,2. Mesuré 3 fois en 2 heures. Lot L880 (expiration −4 jours).",
         confidence: "94 % — basé sur le capteur en ligne et l'échantillon qualité.",
-        impact: "Coût de rappel si le lot est libéré : 1,4 M XOF.",
+        impact: "Coût de rappel si le lot est libéré : {m:2333}.",
         outcome: "Mettre le lot B-2241 en quarantaine pour révision laboratoire avant emballage. Décision enregistrée.",
       },
     },
@@ -750,7 +750,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Route KLA–MSA: fuel burn 18% above baseline. Driver hours: 8.5 of 9 allowed. 2 stops remaining.",
         confidence: "87% — based on GPS fuel log and tachograph.",
-        impact: "2 missed deliveries = 1 day delay + 60,000 XOF exposure.",
+        impact: "2 missed deliveries = 1 day delay + {m:100} exposure.",
         outcome: "Dispatch relief driver from Kampala depot. Decision logged.",
       },
     },
@@ -771,7 +771,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Route KLA–MSA : consommation carburant 18 % au-dessus de la base. Heures conducteur : 8,5 sur 9 autorisées. 2 arrêts restants.",
         confidence: "87 % — basé sur le journal GPS et le tachygraphe.",
-        impact: "2 livraisons manquées = 1 jour de retard + 60 000 XOF d'exposition.",
+        impact: "2 livraisons manquées = 1 jour de retard + {m:100} d'exposition.",
         outcome: "Envoyer un conducteur relais depuis le dépôt de Kampala. Décision enregistrée.",
       },
     },
@@ -794,7 +794,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Vehicle TRK-14: 1,200 km overdue for service. Oil pressure reading borderline for 48 hours.",
         confidence: "93% — based on OBD-II read and service log.",
-        impact: "Unplanned breakdown on a revenue route = 1-day loss of 95,000 XOF.",
+        impact: "Unplanned breakdown on a revenue route = 1-day loss of {m:158}.",
         outcome: "Book TRK-14 for service tomorrow. Remove from long-haul roster today. Decision logged.",
       },
     },
@@ -815,7 +815,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Véhicule TRK-14 : 1 200 km au-delà de l'entretien prévu. Pression d'huile en limite depuis 48 heures.",
         confidence: "93 % — basé sur la lecture OBD-II et le carnet d'entretien.",
-        impact: "Panne imprévue sur une route de revenus = 1 jour de perte de 95 000 XOF.",
+        impact: "Panne imprévue sur une route de revenus = 1 jour de perte de {m:158}.",
         outcome: "Réserver TRK-14 pour l'entretien demain. Retirer de la liste longue distance aujourd'hui. Décision enregistrée.",
       },
     },
@@ -838,7 +838,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Vehicle REG-ABJ-7721: due back at 14:00. No GPS movement since 11:30. Client unresponsive.",
         confidence: "88% — based on GPS track and rental contract.",
-        impact: "1 day late return = lost rental revenue 45,000 XOF + potential damage exposure.",
+        impact: "1 day late return = lost rental revenue {m:75} + potential damage exposure.",
         outcome: "Call client and log status update. Decision logged.",
       },
     },
@@ -859,7 +859,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Véhicule REG-ABJ-7721 : retour prévu à 14 h. Aucun mouvement GPS depuis 11 h 30. Client injoignable.",
         confidence: "88 % — basé sur le suivi GPS et le contrat de location.",
-        impact: "1 jour de retard = 45 000 XOF de revenus perdus + exposition dommages potentiels.",
+        impact: "1 jour de retard = {m:75} de revenus perdus + exposition dommages potentiels.",
         outcome: "Appeler le client et enregistrer la mise à jour. Décision enregistrée.",
       },
     },
@@ -882,7 +882,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Unit G3: heat rate 2.4% above target for 6 hours. Vibration trending up on bearing 7B.",
         confidence: "92% — based on SCADA historian and maintenance record.",
-        impact: "2.4% efficiency loss at current load = 180,000 XOF/day in extra fuel.",
+        impact: "2.4% efficiency loss at current load = {m:300}/day in extra fuel.",
         outcome: "Schedule bearing inspection at next planned outage. Decision logged.",
       },
     },
@@ -903,7 +903,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Unité G3 : taux de chaleur 2,4 % au-dessus de la cible depuis 6 heures. Vibration en hausse sur le palier 7B.",
         confidence: "92 % — basé sur l'historien SCADA et le registre de maintenance.",
-        impact: "Perte d'efficacité de 2,4 % à la charge actuelle = 180 000 XOF/jour en carburant supplémentaire.",
+        impact: "Perte d'efficacité de 2,4 % à la charge actuelle = {m:300}/jour en carburant supplémentaire.",
         outcome: "Planifier l'inspection du palier au prochain arrêt programmé. Décision enregistrée.",
       },
     },
@@ -970,7 +970,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Zone 4 transformer: 94% capacity for 3 days. Forecast load: 97% tomorrow peak. Historical failure at 98%+.",
         confidence: "89% — based on load sensor and 5-year outage record.",
-        impact: "Zone 4 unplanned outage: estimated 420,000 XOF in SLA exposure.",
+        impact: "Zone 4 unplanned outage: estimated {m:700} in SLA exposure.",
         outcome: "Shed non-critical load in Zone 4 before tomorrow peak. Decision logged.",
       },
     },
@@ -991,7 +991,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Transformateur Zone 4 : 94 % de capacité depuis 3 jours. Charge prévue : 97 % demain en pointe. Pannes historiques à 98 %+.",
         confidence: "89 % — basé sur le capteur de charge et les 5 ans de registres de pannes.",
-        impact: "Panne imprévue Zone 4 : 420 000 XOF d'exposition SLA estimée.",
+        impact: "Panne imprévue Zone 4 : {m:700} d'exposition SLA estimée.",
         outcome: "Délester la charge non critique en Zone 4 avant la pointe de demain. Décision enregistrée.",
       },
     },
@@ -1102,7 +1102,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Herd GRP-7: 3 animals with fever above 39.5 °C for 2 days. 2 adjacent animals borderline.",
         confidence: "88% — based on temperature log and clinical protocol.",
-        impact: "Potential spread to 12-animal group = treatment cost 95,000 XOF.",
+        impact: "Potential spread to 12-animal group = treatment cost {m:158}.",
         outcome: "Isolate 3 animals and begin treatment protocol today. Decision logged.",
       },
     },
@@ -1123,7 +1123,7 @@ const RAW: Record<string, Record<Lang, Raw>> = {
       decisionCard: {
         evidence: "Troupeau GRP-7 : 3 animaux avec fièvre au-dessus de 39,5 °C depuis 2 jours. 2 animaux adjacents en limite.",
         confidence: "88 % — basé sur le journal de température et le protocole clinique.",
-        impact: "Propagation potentielle à un groupe de 12 animaux = coût de traitement 95 000 XOF.",
+        impact: "Propagation potentielle à un groupe de 12 animaux = coût de traitement {m:158}.",
         outcome: "Isoler 3 animaux et commencer le protocole de traitement aujourd'hui. Décision enregistrée.",
       },
     },

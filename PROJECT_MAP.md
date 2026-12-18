@@ -62,6 +62,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 ## Critical business logic
 
 - Plan prices: `content/prices.ts` mirrors the billing list the app uses. Changing a price here without changing the app creates a mismatch the visitor will see.
+- Money in the visitor's currency, everywhere: every money figure on the site is held as a USD example figure and shown in the currency of the visitor's country. `components/wc-format.ts` holds the example rates (`RATE`, not live rates) and the formatters: `exMoney` (full), `exMoneyShort` (compact, for a stat or chart label), `exCount` (the count-up figure and its suffix) and `fillMoney`, which fills the `{m:<usd>}` and `{ms:<usd>}` tokens that copy carries. `components/money-text.tsx` (`M`) prints a token string from a server component. Plan prices are set per market in `content/prices.ts` and are not converted; `content/pharmacy-features.ts` and `content/wholesale-cards.ts` are also set per market. A new money figure goes in as a token or a USD number, never as a currency string.
 - Copy and translation: `content/fr.ts` maps English strings to French for the homepage. Every visible change must be made in both languages.
 - Article updates: `content/articles.ts` (`ARTICLE_UPDATES`, `liveUpdate`, `isLive`) decides which text and cards are visible by date (UTC).
 - SEO: `content/seo.ts` (titles, descriptions, hreflang), `app/(en)/sitemap.ts`, the `alternates` metadata on each Africa page.
@@ -70,7 +71,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
 - Agriculture planned features: `content/agri-planned.ts` (copy EN/FR and which activities show them) feeds `components/agri-planned-features.tsx`, placed by the sector page and the four activity routes.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
-- Stock check on the homepage: `content/stock-check.ts` holds the copy and the example rows, each tagged with the alert key it stands for; `components/stock-check.tsx` renders it between Cockpit and Pricing. None of the five checks is live, so both cards say so.
+- Stock check on the homepage: `content/stock-check.ts` holds the copy and the example rows, each tagged with the alert key it stands for; `components/stock-check.tsx` renders it between Cockpit and Pricing. None of the five checks is live, so both cards say so. Money is held as a USD example figure (`usd`) and shown in the visitor's currency.
 
 ## Sensitive files and restricted areas
 

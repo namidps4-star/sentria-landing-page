@@ -50,7 +50,7 @@ const CORE_ACTIVITY_COPY: Record<string, Record<"en" | "fr", Copy>> = {
       photoAlt: PHARMACY_PHOTO_EN,
       stats: [
         ["30", "Units to resupply / days of stock", "North Clinic reordered Metformin 500mg. Central Pharmacy holds 34 unsold."],
-        ["180k", "FCFA at stake", "Largest resupply opportunity ranked first. Handle the one that matters most."],
+        ["{ms:300}", "at stake", "Largest resupply opportunity ranked first. Handle the one that matters most."],
         ["0", "Auto moves", "SentrIA proposes. You approve. Nothing is moved or invoiced automatically."],
       ],
     },
@@ -64,7 +64,7 @@ const CORE_ACTIVITY_COPY: Record<string, Record<"en" | "fr", Copy>> = {
       photoAlt: PHARMACY_PHOTO_FR,
       stats: [
         ["30", "Unités à réapprovisionner / jours de stock", "Clinique du Nord a recommandé la Metformine 500mg. Pharmacie Centrale en a 34 invendues."],
-        ["180k", "FCFA en jeu", "Le plus gros réapprovisionnement classé en premier. Traitez d'abord ce qui compte le plus."],
+        ["{ms:300}", "en jeu", "Le plus gros réapprovisionnement classé en premier. Traitez d'abord ce qui compte le plus."],
         ["0", "Mouvements auto", "SentrIA propose. Vous approuvez. Aucun stock ne se déplace automatiquement."],
       ],
     },
@@ -144,7 +144,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
         {
           title: "Which batches expire first, and what that costs you",
           does: "Every batch is checked against its expiry date. SentrIA shows you the ones to sell first, the ones to return, and the value at risk if you do nothing today.",
-          example: "Paracetamol 500mg (Lot A47): expires in 18 days, 24 boxes, 96,000 FCFA at risk. Sell first or return.",
+          example: "Paracetamol 500mg (Lot A47): expires in 18 days, 24 boxes, {m:160} at risk. Sell first or return.",
           imports: "Expiry date and lot number per product line",
           figure: "18",
           drawing: { kind: "timeline", labels: ["18 days","today","30 days"] },
@@ -194,7 +194,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
       decisionCard: {
         evidence: "Amoxicillin 500 mg: 4 days of stock. Reorder lead: 7 days (from 18 months of supplier records). Lot L-224 expires in 3 days.",
         confidence: "87% — based on 24 months of sales data for this molecule.",
-        impact: "3 days of stockout = 180,000 XOF lost revenue.",
+        impact: "3 days of stockout = {m:300} lost revenue.",
         outcome: "Order 200 units today. Decision logged.",
       },
     },
@@ -212,7 +212,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
         {
           title: "Quels lots expirent en premier, et ce que ça vous coûte",
           does: "Chaque lot est comparé à sa date de péremption. SentrIA vous montre ceux à écouler en premier, ceux à retourner, et la valeur à risque si vous ne faites rien aujourd'hui.",
-          example: "Paracétamol 500mg (Lot A47) : expire dans 18 jours, 24 boîtes, 96 000 FCFA à risque. Écoulez ou retournez.",
+          example: "Paracétamol 500mg (Lot A47) : expire dans 18 jours, 24 boîtes, {m:160} à risque. Écoulez ou retournez.",
           imports: "Date de péremption et numéro de lot par ligne produit",
           figure: "18",
           drawing: { kind: "timeline", labels: ["18 jours","aujourd'hui","30 jours"] },
@@ -262,7 +262,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
       decisionCard: {
         evidence: "Amoxicilline 500 mg : 4 jours de stock. Délai réapprovisionnement : 7 jours (sur 18 mois d'historique fournisseur). Lot L-224 expire dans 3 jours.",
         confidence: "87 % — basé sur 24 mois de données de vente pour cette molécule.",
-        impact: "3 jours de rupture = 180 000 XOF de revenus perdus.",
+        impact: "3 jours de rupture = {m:300} de revenus perdus.",
         outcome: "Commander 200 unités aujourd'hui. Décision enregistrée.",
       },
     },
@@ -282,7 +282,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
         {
           title: "The resupply worth the most money, first",
           does: "Resupplies are ranked by the value at stake, so you handle the one that costs the network most if left unresolved. If you have a unit cost, SentrIA uses it. If not, it ranks by quantity.",
-          example: "Metformin 500mg: 30 units, 180,000 FCFA. Amoxicillin 500mg: 12 units, 72,000 FCFA. Paracetamol 1g: 8 units, 24,000 FCFA.",
+          example: "Metformin 500mg: 30 units, {m:300}. Amoxicillin 500mg: 12 units, {m:120}. Paracetamol 1g: 8 units, {m:40}.",
           imports: "Unit cost per product (optional, SentrIA ranks by quantity if not provided)",
           figure: "180k",
           drawing: { kind: "ranked", labels: ["Paracetamol","24k","Amoxicillin","72k","Metformin","180k"] },
@@ -331,7 +331,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
       decisionCard: {
         evidence: "Client Market Pharmacy: fill rate 83% over 7 days vs 97% target. 4 SKUs below minimum.",
         confidence: "90% — based on order history and delivery scan log.",
-        impact: "17% fill gap on key client = potential contract review + 420,000 XOF exposure.",
+        impact: "17% fill gap on key client = potential contract review + {m:700} exposure.",
         outcome: "Prioritise 4 SKUs for today's dispatch. Investigate cold-chain on delivery 1142. Decision logged.",
       },
     },
@@ -349,7 +349,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
         {
           title: "Le réapprovisionnement qui vaut le plus d'argent, en premier",
           does: "Les réapprovisionnements sont classés par valeur en jeu, pour traiter d'abord celui qui coûte le plus au réseau s'il reste sans suite. Si vous avez un coût unitaire, SentrIA l'utilise. Sinon, il classe par quantité.",
-          example: "Metformine 500mg : 30 unités, 180 000 FCFA. Amoxicilline 500mg : 12 unités, 72 000 FCFA. Paracétamol 1g : 8 unités, 24 000 FCFA.",
+          example: "Metformine 500mg : 30 unités, {m:300}. Amoxicilline 500mg : 12 unités, {m:120}. Paracétamol 1g : 8 unités, {m:40}.",
           imports: "Coût unitaire par produit (optionnel, SentrIA classe par quantité si absent)",
           figure: "180k",
           drawing: { kind: "ranked", labels: ["Paracétamol","24k","Amoxicilline","72k","Metformine","180k"] },
@@ -398,7 +398,7 @@ const CORE_CAPABILITIES: Record<string, Record<"en" | "fr", Capabilities>> = {
       decisionCard: {
         evidence: "Client Pharmacie du Marché : taux de service 83 % sur 7 jours vs cible 97 %. 4 SKU sous le minimum.",
         confidence: "90 % — basé sur l'historique des commandes et le journal de livraison.",
-        impact: "Déficit de 17 % sur un client clé = révision contrat potentielle + 420 000 XOF d'exposition.",
+        impact: "Déficit de 17 % sur un client clé = révision contrat potentielle + {m:700} d'exposition.",
         outcome: "Prioriser 4 SKU pour l'expédition d'aujourd'hui. Enquêter sur la chaîne du froid livraison 1142. Décision enregistrée.",
       },
     },
@@ -622,13 +622,13 @@ const CORE_SECTOR_ALERTS: Record<string, Record<"en" | "fr", { level: "critical"
   "grossiste-pharma": {
     en: [
       { level: "warning", text: "North Clinic: reordering 30 units of Metformin 500mg. Central Pharmacy: 34 units unsold. Supply North Clinic from your warehouse (30 units). Ask Central Pharmacy to return at-risk stock for a credit." },
-      { level: "warning", text: "Metformin 500mg: 30 units, 180,000 FCFA. Amoxicillin 500mg: 12 units, 72,000 FCFA." },
-      { level: "critical", text: "Amoxicillin 500mg: 12 units, 72,000 FCFA at risk. Ask for a return before it expires." },
+      { level: "warning", text: "Metformin 500mg: 30 units, {m:300}. Amoxicillin 500mg: 12 units, {m:120}." },
+      { level: "critical", text: "Amoxicillin 500mg: 12 units, {m:120} at risk. Ask for a return before it expires." },
     ],
     fr: [
       { level: "warning", text: "Clinique du Nord : a recommandé 30 unités de Metformine 500mg ce mois-ci. Pharmacie Centrale : 34 unités invendues. Approvisionnez la Clinique du Nord depuis votre entrepôt (30 unités). Demandez à la Pharmacie Centrale de retourner le stock à risque pour un avoir." },
-      { level: "warning", text: "Metformine 500mg : 30 unités, 180 000 FCFA. Amoxicilline 500mg : 12 unités, 72 000 FCFA." },
-      { level: "critical", text: "Amoxicilline 500mg : 12 unités, 72 000 FCFA à risque. Demandez le retour avant péremption." },
+      { level: "warning", text: "Metformine 500mg : 30 unités, {m:300}. Amoxicilline 500mg : 12 unités, {m:120}." },
+      { level: "critical", text: "Amoxicilline 500mg : 12 unités, {m:120} à risque. Demandez le retour avant péremption." },
     ],
   },
   "exploitation-agricole": {

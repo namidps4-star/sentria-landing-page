@@ -1,6 +1,8 @@
 "use client"
 
 import { ALERT_PREVIEW } from "@/content/africa-activities"
+import { useSiteCurrency } from "./site-currency"
+import { fillMoney } from "./wc-format"
 import "./africa-alert-panel.css"
 
 type Alert = { level: "critical" | "warning"; text: string }
@@ -18,7 +20,7 @@ const LIT: Record<Alert["level"], number> = { critical: 60, warning: 36 }
 function split(text: string) {
   const [name, ...rest] = text.split(":")
   const detail = rest.join(":").trim()
-  const figure = detail.match(/\d[\d.,]*\s?(?:%|°C|days?|jours?|units?|unités?|boxes?|boîtes?|hours?|h|FCFA|kW)?/)?.[0] ?? ""
+  const figure = detail.match(/\d[\d.,]*\s?(?:%|°C|days?|jours?|units?|unités?|boxes?|boîtes?|hours?|h|[A-Z]{3}|kW)?/)?.[0] ?? ""
   const sentences = detail.split(/(?<=\.)\s+/)
   const action = sentences[sentences.length - 1] ?? ""
   return { name: name.trim(), figure: figure.trim(), detail, action: action.trim() }
@@ -26,7 +28,8 @@ function split(text: string) {
 
 export function AfricaAlertPanel({ lang, alerts: custom }: { lang: "en" | "fr"; auto?: boolean; alerts?: Alert[] }) {
   const l = LABEL[lang]
-  const alerts = custom ?? ALERT_PREVIEW[lang]
+  const currency = useSiteCurrency()
+  const alerts = (custom ?? ALERT_PREVIEW[lang]).map((a) => ({ ...a, text: fillMoney(a.text, currency, lang) }))
   return (
     <aside className="afr-panel alp" aria-label={l.title}>
       <div className="alp-top">

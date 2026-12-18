@@ -1,6 +1,9 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import type { SiteCurrency } from "@/content/prices"
+import { useSiteCurrency } from "./site-currency"
+import { exCount, exMoneyShort, fillMoney } from "./wc-format"
 import "./africa-stage.css"
 
 /* The wholesaler's opening stage. One big number changes through 30, 180k, 2 and 21, and the panel beside it
@@ -17,12 +20,12 @@ const TEXT = {
     note: "",
     scenes: [
       { n: "30", tab: "30 units", unit: "units to resupply", text: "Central Pharmacy holds 34 units of Metformin 500mg unsold. North Clinic is reordering 30. SentrIA proposes the resupply from your warehouse." },
-      { n: "180", k: "k", tab: "180k FCFA", unit: "FCFA at stake", text: "Resupplies are ranked by the value at stake. Metformin 500mg comes first." },
+      { usd: 300, tab: "{ms:300}", unit: "at stake", text: "Resupplies are ranked by the value at stake. Metformin 500mg comes first." },
       { n: "2", tab: "2 days", unit: "days until a stock-out", text: "Port Pharmacy has 2 days of paracetamol 1g left. Your next delivery is in 5 days." },
       { n: "21", tab: "21 days", unit: "days without an order", text: "North Pharmacy usually orders every 7 days. It has not ordered in 21 days. Call this week." },
     ],
     cards: { a: ["Central", "Unsold", "30 units", "Resupply", "units"], b: ["North", "Reordering", "Metformin", "500mg", "units"] },
-    money: [["Amoxicillin 500mg", "72k", "Mid value"], ["Paracetamol 1g", "24k", "Lowest value"], ["Metformin 500mg", "180k", "Highest value"]],
+    money: [["Amoxicillin 500mg", 120, "Mid value"], ["Paracetamol 1g", 40, "Lowest value"], ["Metformin 500mg", 300, "Highest value"]],
     gap: { shop: "Port Pharmacy: stock gap", stock: "Stock: 2 days", out: "No stock: 3 days", del: "Next delivery arrives on Day 5", today: "Today", end: "Day 5", act: "Action required" },
     cal: { shop: "North Pharmacy", usual: "Usual gap: 7 days", over: "No order: 14 more days", today: "Today", alert: "Alert", normal: "Usual week", days: ["M", "T", "W", "T", "F", "S", "S"] },
   },
@@ -32,12 +35,12 @@ const TEXT = {
     note: "",
     scenes: [
       { n: "30", tab: "30 unités", unit: "unités à réapprovisionner", text: "La Pharmacie Centrale garde 34 unités de Metformine 500mg invendues. La Clinique du Nord en recommande 30. SentrIA propose le réapprovisionnement depuis votre entrepôt." },
-      { n: "180", k: "k", tab: "180k FCFA", unit: "FCFA en jeu", text: "Les réapprovisionnements sont classés par valeur en jeu. Metformine 500mg passe en premier." },
+      { usd: 300, tab: "{ms:300}", unit: "en jeu", text: "Les réapprovisionnements sont classés par valeur en jeu. Metformine 500mg passe en premier." },
       { n: "2", tab: "2 jours", unit: "jours avant une rupture", text: "La Pharmacie du Port a encore 2 jours de paracétamol 1g. Votre prochaine livraison est dans 5 jours." },
       { n: "21", tab: "21 jours", unit: "jours sans commande", text: "La Pharmacie Nord commande d'habitude tous les 7 jours. Elle n'a rien commandé depuis 21 jours. Appelez cette semaine." },
     ],
     cards: { a: ["Centrale", "Invendues", "30 unités", "Réappro.", "unités"], b: ["Nord", "Recommandées", "Metformine", "500mg", "unités"] },
-    money: [["Amoxicilline 500mg", "72k", "Valeur moyenne"], ["Paracétamol 1g", "24k", "Valeur la plus basse"], ["Metformine 500mg", "180k", "Valeur la plus haute"]],
+    money: [["Amoxicilline 500mg", 120, "Valeur moyenne"], ["Paracétamol 1g", 40, "Valeur la plus basse"], ["Metformine 500mg", 300, "Valeur la plus haute"]],
     gap: { shop: "Pharmacie du Port : écart de stock", stock: "Stock : 2 jours", out: "Rupture : 3 jours", del: "La prochaine livraison arrive le jour 5", today: "Aujourd'hui", end: "Jour 5", act: "Action requise" },
     cal: { shop: "Pharmacie Nord", usual: "Écart habituel : 7 jours", over: "Sans commande : 14 jours de plus", today: "Aujourd'hui", alert: "Alerte", normal: "Semaine habituelle", days: ["L", "M", "M", "J", "V", "S", "D"] },
   },
@@ -100,7 +103,7 @@ function Cards({ t }: { t: (typeof TEXT)["en"]["cards"] }) {
 }
 
 /* A flat start, a rise, a peak. Pills on top, names underneath, the line draws left to right. */
-function Money({ pts }: { pts: string[][] }) {
+function Money({ pts, currency, lang }: { pts: [string, number, string][]; currency: SiteCurrency; lang: "en" | "fr" }) {
   const X = [120, 330, 540]
   return (
     <svg className="afr-st-money" viewBox="0 0 660 430" aria-hidden="true">
@@ -116,10 +119,10 @@ function Money({ pts }: { pts: string[][] }) {
         <circle className="ring" cx="540" cy="124" r="14" />
         <circle className="core" cx="540" cy="124" r="14" />
       </g>
-      {pts.map(([name, value, kind], i) => (
+      {pts.map(([name, usd, kind], i) => (
         <g key={name} className={`pt${i === 2 ? " top" : ""}`} style={{ "--p": i } as React.CSSProperties}>
           <rect x={X[i] - 56} y="40" width="112" height="40" rx="20" />
-          <text x={X[i]} y="66" className="v">{value}</text>
+          <text x={X[i]} y="66" className="v">{exMoneyShort(usd, currency, lang)}</text>
           {i < 2 && <circle className="dotn" cx={X[i]} cy={i === 0 ? 230 : 332} r="8" />}
           <text x={X[i]} y="376" className="kd">{kind}</text>
           <text x={X[i]} y="402" className="ax">{name}</text>
@@ -177,6 +180,7 @@ function Calendar({ t }: { t: (typeof TEXT)["en"]["cal"] }) {
 
 export function AfricaStage({ lang }: { lang: Lang }) {
   const t = TEXT[lang]
+  const currency = useSiteCurrency()
   const [i, setI] = useState(0)
   const [seen, setSeen] = useState(false)
   const [hold, setHold] = useState(false)
@@ -199,6 +203,7 @@ export function AfricaStage({ lang }: { lang: Lang }) {
   }, [seen, hold, calm, i])
 
   const s = t.scenes[i]
+  const count = "usd" in s && s.usd !== undefined ? exCount(s.usd, currency) : { n: ("n" in s && s.n) || "0", k: "" }
   return (
     <section
       ref={root}
@@ -214,16 +219,16 @@ export function AfricaStage({ lang }: { lang: Lang }) {
           <p className="eyebrow">{t.kicker}</p>
           <h2>{t.title}</h2>
           <div className="afr-st-now" key={`n${i}`} aria-live="polite">
-            <p className="num" style={{ "--c": s.n } as React.CSSProperties} aria-label={`${s.n}${s.k ?? ""}`}>
-              <span aria-hidden="true" className="c" data-k={s.k ?? ""} />
+            <p className="num" style={{ "--c": count.n } as React.CSSProperties} aria-label={`${count.n}${count.k}`}>
+              <span aria-hidden="true" className="c" data-k={count.k} />
             </p>
-            <p className="unit">{s.unit}</p>
+            <p className="unit">{"usd" in s && s.usd !== undefined ? `${currency} ${s.unit}` : s.unit}</p>
             <p className="text">{s.text}</p>
           </div>
           <div className="afr-st-tabs" role="tablist">
             {t.scenes.map((sc, k) => (
               <button key={sc.tab} role="tab" aria-selected={k === i} className={k === i ? "on" : ""} onClick={() => setI(k)}>
-                {sc.tab}
+                {fillMoney(sc.tab, currency, lang)}
                 <i className={k === i && seen && !calm ? "run" : ""} style={{ animationPlayState: hold ? "paused" : "running" }} key={`${k}-${i}`} />
               </button>
             ))}
@@ -232,7 +237,7 @@ export function AfricaStage({ lang }: { lang: Lang }) {
         </div>
         <div className="afr-st-panel" key={`p${i}`} data-scene={i}>
           {seen && i === 0 && <Cards t={t.cards} />}
-          {seen && i === 1 && <Money pts={t.money} />}
+          {seen && i === 1 && <Money pts={t.money as [string, number, string][]} currency={currency} lang={lang} />}
           {seen && i === 2 && <Gap t={t.gap} />}
           {seen && i === 3 && <Calendar t={t.cal} />}
         </div>

@@ -1,3 +1,7 @@
+"use client"
+
+import { useSiteCurrency } from "./site-currency"
+import { exMoneyShort } from "./wc-format"
 import "./africa-example-curve.css"
 
 type Props = {
@@ -10,17 +14,17 @@ type Props = {
 const DATA = {
   en: {
     nodes: [
-      { x: 152, y: 262, label: "Paracetamol", sub: "24k FCFA", active: false },
-      { x: 330, y: 175, label: "Amoxicillin", sub: "72k FCFA", active: false },
-      { x: 508, y: 88,  label: "Metformin",   sub: "180k FCFA", active: true  },
+      { x: 152, y: 262, label: "Paracetamol", usd: 40, active: false },
+      { x: 330, y: 175, label: "Amoxicillin", usd: 120, active: false },
+      { x: 508, y: 88,  label: "Metformin",   usd: 300, active: true  },
     ],
     axis: ["Initial stock", "Low priority", "Highest value"],
   },
   fr: {
     nodes: [
-      { x: 152, y: 262, label: "Paracétamol",  sub: "24k FCFA",  active: false },
-      { x: 330, y: 175, label: "Amoxicilline", sub: "72k FCFA",  active: false },
-      { x: 508, y: 88,  label: "Metformine",   sub: "180k FCFA", active: true  },
+      { x: 152, y: 262, label: "Paracétamol",  usd: 40, active: false },
+      { x: 330, y: 175, label: "Amoxicilline", usd: 120, active: false },
+      { x: 508, y: 88,  label: "Metformine",   usd: 300, active: true  },
     ],
     axis: ["Stock initial", "Faible priorité", "Valeur maximale"],
   },
@@ -30,6 +34,7 @@ const PILL_W = [150, 150, 174] // px, centered on node x
 
 export function AfricaExampleCurve({ kicker, title, result, lang }: Props) {
   const { nodes, axis } = DATA[lang]
+  const currency = useSiteCurrency()
   return (
     <div className="afr-ex-band afr-ec" data-rv="rise">
       {kicker && <p className="eyebrow">{kicker}</p>}
@@ -114,7 +119,7 @@ export function AfricaExampleCurve({ kicker, title, result, lang }: Props) {
                   {/* Pill */}
                   <rect x={px} y={py} width={pw} height={24} rx="12" fill="rgba(232,255,80,0.14)" stroke="#E8FF50" strokeWidth="1" />
                   <text x={n.x} y={py + 15.5} textAnchor="middle" fontSize="10.5" fill="#E8FF50" fontWeight="600" fontFamily="var(--f-body, sans-serif)">
-                    {n.label} · {n.sub}
+                    {n.label} · {exMoneyShort(n.usd, currency, lang)}
                   </text>
                 </g>
               )
@@ -126,7 +131,7 @@ export function AfricaExampleCurve({ kicker, title, result, lang }: Props) {
                 {/* Pill */}
                 <rect x={px} y={py} width={pw} height={22} rx="11" fill="rgba(90,96,255,0.18)" stroke="#5A60FF" strokeWidth="0.7" />
                 <text x={n.x} y={py + 14} textAnchor="middle" fontSize="10" fill="#8891FF" fontFamily="var(--f-body, sans-serif)">
-                  {n.label} · {n.sub}
+                  {n.label} · {exMoneyShort(n.usd, currency, lang)}
                 </text>
               </g>
             )

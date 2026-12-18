@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react"
 import type { Capabilities } from "@/content/africa-activities"
+import { useSiteCurrency } from "./site-currency"
+import { fillMoney } from "./wc-format"
 import "./africa-stage.css"
 import "./africa-scenes.css"
 
@@ -235,8 +237,10 @@ function Viz({ item, t }: { item: Item; t: (typeof T)["en"] }) {
   return <Bars item={item} t={t} />
 }
 
-export function AfricaScenes({ kicker, items, lang }: { kicker?: string; items: Item[]; lang: Lang }) {
+export function AfricaScenes({ kicker, items: raw, lang }: { kicker?: string; items: Item[]; lang: Lang }) {
   const t = T[lang]
+  const currency = useSiteCurrency()
+  const items = raw.map((it) => (it.example ? { ...it, example: fillMoney(it.example, currency, lang) } : it))
   const list = items.filter((it) => it.drawing && it.figure)
   const count = list.length
   const [i, setI] = useState(0)

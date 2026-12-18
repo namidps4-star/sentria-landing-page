@@ -1,4 +1,5 @@
 import type { ReactNode } from "react"
+import { M } from "./money-text"
 import Image from "next/image"
 import { Header } from "./header"
 import { Footer, Proof } from "./sections"
@@ -123,7 +124,7 @@ export function AfricaHero({ copy = AFRICA_EN, id = "afr", activities, extra, pa
           <ul className="afr-stats" aria-label="SentrIA">
             {copy.stats.map(([num, label, desc], i) => (
               <li key={label} data-rv={rise} style={{ "--i": i } as React.CSSProperties}>
-                <b>{num}</b>
+                <b><M t={num} /></b>
                 <span className="afr-stat-label">{label}</span>
                 <span className="afr-stat-desc">{desc}</span>
               </li>

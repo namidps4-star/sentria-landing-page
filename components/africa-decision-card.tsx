@@ -1,5 +1,7 @@
 "use client"
 import { useEffect, useRef, useState, type CSSProperties } from "react"
+import { useSiteCurrency } from "./site-currency"
+import { fillMoney } from "./wc-format"
 
 export type DecisionCardData = {
   evidence: string
@@ -41,12 +43,14 @@ export function AfricaDecisionCard({ card, lang }: { card: DecisionCardData; lan
 
   const [l0, l1, l2, l3] = LABELS[lang]
   const conf = parseConf(card.confidence)
+  const currency = useSiteCurrency()
+  const m = (t: string) => fillMoney(t, currency, lang)
 
   const fields = [
-    { label: l0, value: card.evidence,    mod: "ev", stat: null,                        size: "md" },
-    { label: l1, value: card.confidence,  mod: "cf", stat: conf ? conf.num + conf.unit : null, size: "lg" },
-    { label: l2, value: card.impact,      mod: "im", stat: null,                        size: "md" },
-    { label: l3, value: card.outcome,     mod: "oc", stat: null,                        size: "sm" },
+    { label: l0, value: m(card.evidence),    mod: "ev", stat: null,                        size: "md" },
+    { label: l1, value: m(card.confidence),  mod: "cf", stat: conf ? conf.num + conf.unit : null, size: "lg" },
+    { label: l2, value: m(card.impact),      mod: "im", stat: null,                        size: "md" },
+    { label: l3, value: m(card.outcome),     mod: "oc", stat: null,                        size: "sm" },
   ] as const
 
   return (

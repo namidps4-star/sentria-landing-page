@@ -1,4 +1,9 @@
+"use client"
+
 import { STOCK_CHECK as S } from "@/content/stock-check"
+import { useLang } from "./lang"
+import { useSiteCurrency } from "./site-currency"
+import { exMoney } from "./wc-format"
 import { B } from "./t"
 import { Eyebrow, iv } from "./ui"
 import "./wc-cards.css"
@@ -7,6 +12,9 @@ import "./stock-check.css"
 export function StockCheck() {
   const list = S.list
   const detail = S.detail
+  const lang = useLang()
+  const currency = useSiteCurrency()
+  const fmt = (usd: number) => exMoney(usd, currency, lang)
   return (
     <section id="stock" className="rv-sec">
       <div className="wrap">
@@ -50,7 +58,7 @@ export function StockCheck() {
                     <p className="sk-units">
                       <B en={r.units.en} fr={r.units.fr} />
                     </p>
-                    <p className="sk-money">{r.money}</p>
+                    <p className="sk-money">{fmt(r.usd)}</p>
                   </div>
                 </li>
               ))}
@@ -59,7 +67,7 @@ export function StockCheck() {
             <div className="wc-tiles">
               {list.chips.map((c) => (
                 <span key={c.t.en} className="wc-tile">
-                  <b>{c.n}</b>
+                  <b>{c.usd !== undefined ? fmt(c.usd) : c.n}</b>
                   <small>
                     <B en={c.t.en} fr={c.t.fr} />
                   </small>
@@ -108,7 +116,10 @@ export function StockCheck() {
                     <B en={b.label.en} fr={b.label.fr} />
                   </p>
                   <p className="sk-v">
-                    <B en={b.body.en} fr={b.body.fr} />
+                    <B
+                      en={b.body.en.replace("{money}", fmt(detail.usd))}
+                      fr={b.body.fr.replace("{money}", fmt(detail.usd))}
+                    />
                   </p>
                 </li>
               ))}

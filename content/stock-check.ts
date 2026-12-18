@@ -1,6 +1,8 @@
 /* The stock-check section of the homepage: the products whose recorded stock does not
    agree with their own sales and deliveries, and one of them opened in full.
-   None of the five checks is live, so both cards say so. Figures are examples. */
+   None of the five checks is live, so both cards say so. Figures are examples.
+   Money is held as a USD example figure and shown in the visitor's currency
+   (components/wc-format.ts, exMoney), like every other money figure on the site. */
 
 type L = { en: string; fr: string }
 
@@ -11,7 +13,8 @@ export type StockRow = {
   name: L
   meta: L
   units: L
-  money: string
+  /** The gap's value as a USD example figure. Shown in the visitor's currency. */
+  usd: number
   /** Share of the widest bar, 0 to 100. Ranked by the value of the gap. */
   bar: number
   lead?: boolean
@@ -52,7 +55,7 @@ export const STOCK_CHECK = {
           fr: "Stock enregistré 48, attendu 14 après ventes et livraisons",
         },
         units: { en: "34 units", fr: "34 unités" },
-        money: "61 200 XOF",
+        usd: 102,
         bar: 92,
         lead: true,
       },
@@ -65,7 +68,7 @@ export const STOCK_CHECK = {
           fr: "22 unités vendues sans mouvement de stock correspondant",
         },
         units: { en: "22 units", fr: "22 unités" },
-        money: "13 200 XOF",
+        usd: 22,
         bar: 64,
       },
       {
@@ -77,7 +80,7 @@ export const STOCK_CHECK = {
           fr: "Stock enregistré négatif sur 2 des 6 derniers imports",
         },
         units: { en: "9 units", fr: "9 unités" },
-        money: "8 550 XOF",
+        usd: 14.25,
         bar: 41,
       },
       {
@@ -86,7 +89,7 @@ export const STOCK_CHECK = {
         name: { en: "Oral rehydration salts, sachet", fr: "Sels de réhydratation orale, sachet" },
         meta: { en: "Drifts down about 4% each month, steadily", fr: "Baisse régulière d’environ 4 % par mois" },
         units: { en: "31 units", fr: "31 unités" },
-        money: "6 200 XOF",
+        usd: 10.33,
         bar: 27,
       },
       {
@@ -95,16 +98,16 @@ export const STOCK_CHECK = {
         name: { en: "Ibuprofen 400 mg, box of 20", fr: "Ibuprofène 400 mg, boîte de 20" },
         meta: { en: "Counted 60, the record says 74", fr: "Compté 60, le fichier enregistre 74" },
         units: { en: "14 units", fr: "14 unités" },
-        money: "4 200 XOF",
+        usd: 7,
         bar: 18,
       },
     ] as StockRow[],
     chips: [
       { n: "12", t: { en: "products", fr: "produits" } },
-      { n: "89 350", t: { en: "XOF in question", fr: "XOF en jeu" } },
+      { usd: 148.9, t: { en: "in question", fr: "en jeu" } },
       { n: "6", t: { en: "uploads compared", fr: "imports comparés" } },
       { n: "3 018", t: { en: "products clean", fr: "produits sans écart" } },
-    ] as { n: string; t: L }[],
+    ] as { n?: string; usd?: number; t: L }[],
     action: { en: "Count these 12 products", fr: "Compter ces 12 produits" } as L,
   },
 
@@ -116,6 +119,8 @@ export const STOCK_CHECK = {
       fr: "Amoxicilline 500 mg : le stock enregistré ne concorde pas avec le rayon",
     } as L,
     alert: "health.stock.frozen",
+    /** The value this risk puts in question, as a USD example figure. */
+    usd: 102,
     confidence: { en: "78%", fr: "78 %" } as L,
     confidenceLabel: { en: "confidence", fr: "de confiance" } as L,
     confidenceBody: {
@@ -138,10 +143,10 @@ export const STOCK_CHECK = {
         label: { en: "Impact", fr: "Impact" },
         body: {
           en:
-            "61 200 XOF of stock may not be on the shelf. Reorder, cover and expiry alerts for this product " +
+            "{money} of stock may not be on the shelf. Reorder, cover and expiry alerts for this product " +
             "are calculated from the recorded figure, so each of them is currently unreliable.",
           fr:
-            "61 200 XOF de stock ne sont peut-être pas en rayon. Les alertes de réapprovisionnement, de " +
+            "{money} de stock ne sont peut-être pas en rayon. Les alertes de réapprovisionnement, de " +
             "couverture et de péremption de ce produit sont calculées à partir du chiffre enregistré, donc " +
             "aucune n’est fiable aujourd’hui.",
         },
