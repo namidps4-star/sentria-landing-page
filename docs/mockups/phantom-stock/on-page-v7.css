@@ -19,30 +19,39 @@
   letter-spacing:-.03em;color:#1f1f1f;line-height:1.12}
 
 /* the ribbon runs to the card's edges, as the reference's does */
-.c7-fig{position:relative;margin:22px calc(-1 * clamp(26px,2.6vw,34px)) 6px}
+.c7-fig{margin:22px calc(-1 * clamp(26px,2.6vw,34px)) 6px}
+.c7-chart{position:relative}
 .c7-fig svg{width:100%;height:auto;display:block}
 .c7-grid{stroke:#fff;stroke-width:1.6;stroke-opacity:.85}
 .c7-rec{fill:none;stroke:#2e2e2e;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round;opacity:.55}
 .c7-exp{fill:none;stroke:#93c214;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* the pills: the reference's chrome, and its figures */
-.c7-pill{position:absolute;transform:translate(-50%,-50%);
-  background:#fff;border-radius:999px;padding:7px 15px;
-  font-size:13px;font-weight:600;letter-spacing:-.015em;color:#1f1f1f;white-space:nowrap;
-  box-shadow:0 0 0 1px rgba(16,18,22,.03),0 1px 2px rgba(16,18,22,.08),
-             0 6px 16px -4px rgba(16,18,22,.2)}
-.c7-pill b{font-family:var(--f-num);font-weight:600;font-size:13.5px;
-  letter-spacing:-.04em;font-variant-numeric:tabular-nums}
-.c7-pill em{font-style:normal;font-weight:600;color:#1f1f1f;margin-left:6px}
-.c7-pill i{font-style:normal;font-weight:500;color:#9a9a9a;margin-left:7px}
-.c7-pill.rec{left:65%;top:26%}
-.c7-pill.exp{left:62%;top:72%}
-.c7-pill.gap{left:31%;top:37%;background:var(--lime);color:var(--paper);
-  box-shadow:0 1px 2px rgba(16,18,22,.12),0 8px 20px -4px rgba(140,170,20,.5)}
-.c7-pill.gap i{color:#4e5a1c}
+/* The annotation on the graph is the reference's, and only that: a small
+   white pill holding a number, standing on a thin white gridline. No words
+   inside it. The file's own figure runs along the top, what the product's
+   sales and deliveries give runs along the bottom. */
+.c7-n{position:absolute;transform:translate(-50%,-50%);
+  background:#fff;border-radius:999px;padding:6px 13px;
+  font-family:var(--f-num);font-weight:500;font-size:13.5px;letter-spacing:-.03em;
+  color:#1f2430;font-variant-numeric:tabular-nums;
+  box-shadow:0 1px 2px rgba(16,18,22,.09),0 5px 14px -3px rgba(16,18,22,.18)}
+.c7-n.rec{top:13%}
+.c7-n.exp{top:89%}
 
 .c7-ax{display:flex;justify-content:space-between;font-size:12px;color:#a8a8a8;
-  margin-top:12px;padding:0 clamp(26px,2.6vw,34px)}
+  margin-top:16px;padding:0 clamp(26px,2.6vw,34px)}
+
+/* the words sit under the graph, not in it */
+.c7-reads{display:flex;flex-direction:column;gap:8px;
+  margin:16px clamp(26px,2.6vw,34px) 0;font-size:13.5px;color:#8f8f8f}
+.c7-reads>span{display:flex;align-items:baseline}
+.c7-reads>span::before{content:"";flex:0 0 20px;height:8px;border-radius:3px;
+  margin:5px 11px 0 0;background:#dcdcdc}
+.c7-reads>span.rec::before{background:#2e2e2e}
+.c7-reads>span.exp::before{background:#93c214}
+.c7-reads>span.gap::before{background:var(--lime)}
+.c7-reads b{font-family:var(--f-num);font-weight:600;letter-spacing:-.04em;
+  color:#1f2430;font-variant-numeric:tabular-nums;margin-right:6px}
 
 /* the two figures, with more weight than variant 4 gave them */
 .c4-big{font-weight:700;letter-spacing:-.035em;color:#1a1a1a;
@@ -54,21 +63,9 @@
 @media (max-width:900px){ .card4{border-radius:34px} }
 
 @media (max-width:620px){
-  /* the pills no longer clear each other over a narrow ribbon: they become
-     three readings under it, each with the colour it names, and the axis
-     stays with the graph */
-  .c7-pill{position:static;transform:none;display:flex;align-items:baseline;
-    box-shadow:none;background:none;padding:0;font-size:13.5px}
-  .c7-pill.gap{background:none;color:#1f1f1f;box-shadow:none}
-  .c7-pill.gap i{color:#9a9a9a}
-  .c7-fig{display:flex;flex-direction:column}
-  .c7-fig svg{order:1}
-  .c7-ax{order:2;margin-top:10px}
-  .c7-reads{order:3;display:flex;flex-direction:column;gap:9px;
-    margin:14px clamp(26px,2.6vw,34px) 0}
-  .c7-reads>span::before{content:"";flex:0 0 20px;height:8px;border-radius:3px;
-    margin:5px 10px 0 0;background:#dcdcdc}
-  .c7-reads>span.rec::before{background:#2e2e2e}
-  .c7-reads>span.exp::before{background:#93c214}
-  .c7-reads>span.gap::before{background:var(--lime)}
+  /* the six numbers no longer clear each other over a narrow ribbon, so the
+     middle pair goes and the ends stay */
+  .c7-n[style*="60.00"]{display:none}
+  .c7-n{padding:5px 10px;font-size:12.5px}
+  .c7-reads{font-size:12.5px}
 }
