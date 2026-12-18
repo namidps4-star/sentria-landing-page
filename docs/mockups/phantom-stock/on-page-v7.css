@@ -1,0 +1,83 @@
+/* Variant 7: the premium treatment, built on the founder's sales-report
+   reference. One flowing ribbon instead of a plotted line: the top edge is
+   what the file records, the falling edge is what the product's own sales and
+   deliveries give, and the body between them is the stock nobody can account
+   for. White pills float on the ribbon carrying the three numbers, thin white
+   gridlines cut through it, and a soft lime wash runs under it to the card's
+   edges. No sub-bands: the fill is one shape with a gradient, so the picture
+   invents no data. */
+@import url("on-page-v4.css");
+
+/* Figures are set in a mono face with tabular, comma-grouped numerals, as the
+   reference sets them. Words stay in Poppins. French keeps its space as the
+   thousands mark: a comma is a decimal mark there. */
+:root{--f-num:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.nm,.c4-big,.c4-row b,.c7-pill b{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+/* French marks its thousands with a space; a mono space is a full advance and
+   reads as a break, so the gap is set instead */
+.sp{display:inline-block;width:.34em}
+
+.card4{border-radius:44px;overflow:hidden;
+  box-shadow:0 0 0 1px rgba(16,18,22,.03),0 2px 4px rgba(16,18,22,.04),
+             0 10px 26px -10px rgba(16,18,22,.12),0 56px 90px -34px rgba(16,18,22,.3)}
+.c7-h{font-family:var(--f-display);font-weight:700;font-size:clamp(21px,2vw,27px);
+  letter-spacing:-.03em;color:#1f1f1f;line-height:1.12}
+
+/* the ribbon runs to the card's edges, as the reference's does */
+.c7-fig{position:relative;margin:22px calc(-1 * clamp(26px,2.6vw,34px)) 6px}
+.c7-fig svg{width:100%;height:auto;display:block}
+
+.c7-grid{stroke:#fff;stroke-width:1.6;stroke-opacity:.8}
+.c7-rec{fill:none;stroke:#2e2e2e;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round;opacity:.55}
+.c7-exp{fill:none;stroke:#93c214;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+
+.c7-pill{position:absolute;transform:translate(-50%,-50%);
+  background:#fff;border-radius:999px;padding:7px 14px;
+  font-size:13px;font-weight:600;letter-spacing:-.015em;color:#1f1f1f;
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(16,18,22,.1),0 6px 18px -4px rgba(16,18,22,.22)}
+.c7-pill b{font-weight:600;letter-spacing:-.04em}
+.c7-pill em{font-style:normal;font-weight:600;color:#1f1f1f;margin-left:5px}
+.c7-pill i{font-style:normal;font-weight:500;color:#9a9a9a;margin-left:7px}
+.c7-pill.rec{left:65%;top:26%}
+.c7-pill.exp{left:62%;top:72%}
+.c7-pill.gap{left:31%;top:37%;background:var(--lime);color:var(--paper);
+  box-shadow:0 1px 2px rgba(16,18,22,.12),0 8px 20px -4px rgba(140,170,20,.5)}
+.c7-pill.gap i{color:#4e5a1c}
+
+.c7-ax{display:flex;justify-content:space-between;font-size:12px;color:#a8a8a8;
+  margin-top:12px;padding:0 clamp(26px,2.6vw,34px)}
+
+/* the two figures, with more weight than variant 4 gave them */
+.c4-big{font-weight:700;letter-spacing:-.05em;color:#1a1a1a;
+  font-size:clamp(25px,2.7vw,33px)}
+.c4-lbl{color:#2e2e2e}
+.c4-row{font-size:15px;color:#3f3f3f}
+.c4-row b{font-weight:600;color:#1f1f1f;letter-spacing:-.04em}
+.c4-sub .nm{font-weight:500;letter-spacing:-.03em}
+
+@media (max-width:900px){ .card4{border-radius:34px} }
+
+@media (max-width:620px){
+  /* the pills no longer clear each other over a narrow ribbon: they become
+     three readings under it, each with the colour it names */
+  .c7-pill{position:static;transform:none;display:inline-flex;align-items:baseline;
+    box-shadow:none;background:#f4f4f2;padding:0;font-size:13.5px}
+  .c7-pill i{margin-left:6px}
+  .c7-pill.gap{background:none;color:#1f1f1f;box-shadow:none}
+  .c7-pill.gap i{color:#9a9a9a}
+  /* the axis belongs to the graph, so it stays with it */
+  .c7-fig{display:flex;flex-direction:column}
+  .c7-fig svg{order:1}
+  .c7-ax{order:2;margin-top:10px}
+  .c7-reads{order:3;display:flex;flex-direction:column;gap:9px;
+    margin:14px clamp(26px,2.6vw,34px) 0}
+  .c7-reads>span{background:none;display:flex;align-items:baseline;gap:0}
+  .c7-reads>span::before{content:"";flex:0 0 20px;height:8px;border-radius:3px;
+    margin:5px 10px 0 0;background:#dcdcdc}
+  .c7-reads>span.rec::before{background:#2e2e2e}
+  .c7-reads>span.exp::before{background:#93c214}
+  .c7-reads>span.gap::before{background:var(--lime)}
+  /* the amount must not break across two lines in a narrow column */
+  .c4-big{font-size:clamp(17px,5.1vw,26px);white-space:nowrap}
+}

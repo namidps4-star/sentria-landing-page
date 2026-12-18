@@ -107,3 +107,49 @@ carrying "34 boxes missing". No legend to decode.
 Below 560 px the two end labels become legend rows under the graph, each
 showing the line it names, and the graph widens into the space they leave.
 Checked at 1440 and 390 in both languages: no sideways scroll.
+
+## Variant 7: the premium treatment
+
+`on-page-v7-*.html`, `on-page-v7.css` (which imports variant 4's). Built after
+the founder said the card read like a plain report next to the sales-report
+reference. What the reference has and variant 6 did not:
+
+- a soft tinted wash under the figure, running to the card's edges;
+- one flowing ribbon instead of a plotted line, with a vertical gradient from
+  pale to deep lime and a blurred copy beneath it for falloff;
+- thin white gridlines cutting through the ribbon;
+- white pills floating on the figure carrying the numbers, in tabular figures,
+  a bold number and a grey word;
+- heavier figures below (weight 700, tighter tracking) against the grey rows.
+
+The ribbon is one shape, not stacked bands. The reference's bands are separate
+series; ours would be decoration, so the depth comes from a gradient instead
+and the picture invents no data. The flat top edge is what the file records,
+the falling edge is what the product's own sales and deliveries give, and the
+body between them is the gap.
+
+**Two rules to weigh.** `docs/DESIGN.md` section 11 bans a glowing halo behind
+an element: the wash is a tinted ground under a figure rather than a halo
+around an object, but it is close enough that it belongs in section 11's open
+conflicts if this variant ships. The card also keeps the layered shadow of
+variant 4, which section 11 item 2 already settled as elevation, not a halo.
+
+Below 620 px the three pills become three legend rows under the graph, each
+with the colour it names, and the axis stays with the graph.
+
+### Variant 7's figures
+
+The numbers are set the way the reference sets them: a mono face
+(JetBrains Mono, added to the Google Fonts request the mockups already make)
+with tabular figures and a slashed zero, on the figures, the pill numbers, the
+row amounts and the numbers inside the small grey lines. Words stay in
+Poppins. The round placeholders are gone: 89 350 became 96,884 XOF, 3 030
+became 3,047 products, and the three rows read 61,302 / 13,248 / 8,573 XOF.
+
+English groups thousands with a comma, as the reference does. French keeps a
+space, because a comma is the decimal mark there; a mono space is a full
+character advance and reads as a break, so the gap is set in CSS (`.sp`)
+instead of a space character.
+
+Shipping this means a fifth type family on the site. `docs/DESIGN.md`
+section 4 lists four; it would need the mono added, with what it is for.
