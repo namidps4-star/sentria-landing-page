@@ -42,3 +42,30 @@ fifth row to the list, `health.stock.count_gap`, so all five checks appear.
 Open copy decision: four of the five checks are gated on the
 `anomaly_detection` capability, which is Business and up. The draft carries no
 tier line, because that gate is not decided. If it stays, the section needs one.
+
+## Variant 2: the shell layout
+
+`on-page-v2-en.html`, `on-page-v2-fr.html` and `on-page-v2.css`, built on a
+reference the founder supplied: one outer white shell holding a light pane and
+a dark pane, a two-tone headline (grey line, then ink line), a row of outlined
+chips, one dark pill button with a small round mark, and a wireframe figure
+with floating pill labels.
+
+Two things from the reference were deliberately not copied:
+
+- The blue gradient. The palette is lime and ink; `docs/DESIGN.md` section 11
+  bans blue-purple gradients. The wedge is lime.
+- The radar triangle. Three axes say nothing about stock. The figure is the
+  same wireframe grammar put to the section's own job: a flat dashed line for
+  the recorded stock, a falling lime line for what sales and deliveries say it
+  should be, and the widening wedge between them, which is the gap.
+
+Below 620 px the floating labels collide with the lines, so they become a
+legend under the figure. Checked at 1440 and 390 in both languages: no sideways
+scroll, document exactly 390 at phone width.
+
+**This breaks a never-use rule.** `docs/DESIGN.md` section 11 bans cards inside
+cards, and the shell is a card holding two cards. It is the reference's whole
+structure, so it cannot be kept without the break. If this variant ships, the
+rule needs an entry in section 11's open conflicts, like the frosted-glass one
+at item 0. Variant 1 does not break it.

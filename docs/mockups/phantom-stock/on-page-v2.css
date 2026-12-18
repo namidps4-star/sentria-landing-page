@@ -1,0 +1,92 @@
+/* Variant 2 of the stock-check section, built on the founder's reference:
+   one outer shell holding a light pane and a dark pane, a two-tone headline,
+   a chip row, one dark pill button, and a wireframe figure with floating pill
+   labels. Palette is the site's own: lime and ink, never blue.
+   Shares the neighbour bands and tokens with on-page.css. */
+@import url("on-page.css");
+
+.v2{margin-top:clamp(40px,5vw,60px)}
+
+/* the outer shell: white, thick, one deep soft shadow */
+.shell{
+  background:#fff;border-radius:44px;padding:14px;
+  display:grid;grid-template-columns:0.92fr 1.08fr;gap:14px;
+  box-shadow:0 40px 90px -30px rgba(16,18,22,.3),0 6px 18px rgba(16,18,22,.05);
+}
+
+/* left pane: the checks */
+.pane-l{
+  background:#f4f4f2;border:1px solid #e6e6e2;border-radius:32px;
+  padding:clamp(28px,3vw,42px);
+  display:flex;flex-direction:column;
+}
+.v2-h{
+  font-family:var(--f-display);font-weight:700;
+  font-size:clamp(23px,2.2vw,30px);line-height:1.22;letter-spacing:-.025em;
+}
+.v2-h .dim{display:block;color:#a9aaa4}
+.v2-h .on{display:block;color:var(--tx)}
+.v2-lead{font-size:15px;line-height:1.6;color:var(--mu);margin-top:18px;max-width:34ch}
+.v2-chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+.v2-chip{
+  font-size:13px;font-weight:500;color:#3c3e34;letter-spacing:-.01em;
+  background:#fff;border:1px solid #e3e3df;border-radius:999px;padding:8px 15px;
+}
+.v2-key{
+  margin-top:auto;padding-top:34px;
+}
+.v2-key span{
+  display:inline-flex;align-items:center;gap:11px;
+  font-size:14.5px;font-weight:600;letter-spacing:-.01em;color:var(--cream);
+  background:linear-gradient(180deg,#303128,#0b0c08);
+  border-radius:999px;padding:14px 24px 14px 18px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.17),inset 0 -3px 8px rgba(0,0,0,.45),
+             0 8px 20px -8px rgba(11,12,8,.5);
+}
+.dot{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 34% 32%,var(--lime),#7c9a2a 72%);flex:none}
+
+/* right pane: the result */
+.pane-r{
+  background:linear-gradient(180deg,var(--ink-3),var(--ink));
+  border-radius:32px;padding:clamp(28px,3vw,42px);color:var(--cream);
+}
+.v2-rh{font-family:var(--f-display);font-weight:600;font-size:clamp(22px,2.1vw,28px);letter-spacing:-.025em;line-height:1.2}
+.v2-rlead{font-size:14.5px;line-height:1.6;color:var(--muted);margin-top:14px;max-width:44ch}
+
+/* the wireframe figure */
+.fig{position:relative;margin-top:clamp(22px,3vw,34px)}
+.fig svg{width:100%;height:auto;display:block;overflow:visible}
+.mesh{stroke:#33362a;stroke-width:1;fill:none}
+.mesh.faint{stroke:#24271d}
+.ln-rec{fill:none;stroke:#8f9284;stroke-width:2;stroke-dasharray:5 5}
+.ln-exp{fill:none;stroke:var(--lime);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.wedge{fill:url(#limeFade)}
+.node{fill:var(--ink);stroke:var(--lime);stroke-width:2}
+.tagp{
+  position:absolute;transform:translate(-50%,-50%);
+  font-size:12px;font-weight:500;letter-spacing:-.01em;color:#dcdccf;
+  background:rgba(245,243,234,.07);border:1px solid rgba(245,243,234,.12);
+  border-radius:999px;padding:6px 12px;white-space:nowrap;backdrop-filter:none;
+}
+.tagp.lime{color:var(--paper);background:var(--lime);border-color:var(--lime);font-weight:600}
+.v2-note{font-size:12px;color:#7f8275;margin-top:22px}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;border-radius:34px;padding:10px;gap:10px}
+  .pane-l,.pane-r{border-radius:26px}
+  .v2-key{padding-top:28px}
+  .tagp{font-size:11px;padding:5px 9px}
+}
+
+/* Below 620 px the pane is too narrow for floating labels: they collide with
+   the lines and with each other. The figure keeps its shape and the labels
+   become a legend under it. */
+.fig-leg{display:none}
+@media (max-width:620px){
+  .tagp{display:none}
+  .fig-leg{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:16px}
+  .fig-leg span{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#c9cbbe}
+  .fig-leg i{flex:none;width:20px;height:0;border-top:2px dashed #8f9284}
+  .fig-leg .s-exp i{border-top:2px solid var(--lime)}
+  .fig-leg .s-gap i{height:11px;border:0;border-radius:3px;background:var(--lime);opacity:.45}
+}

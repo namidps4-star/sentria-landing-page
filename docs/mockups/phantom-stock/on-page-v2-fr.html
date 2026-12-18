@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contrôle du stock sur la page d’accueil, variante 2, français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="on-page-v2.css" />
+</head>
+<body>
+
+<section class="sec nb nb-ink">
+  <span class="tag on-ink">Au-dessus&#160;: Cockpit, section 10</span>
+  <div class="wrap">
+    <div class="nb-k">La file de décisions</div>
+    <h2>Ce qui requiert votre attention maintenant.</h2>
+    <div class="q">
+      <div class="q-row"><span class="q-t">La chambre froide 2 dérive au-dessus de 8&#160;&deg;C</span><span class="q-c">94&#160;% de confiance</span></div>
+      <div class="q-row hl"><span class="q-t">Amoxicilline 500&#160;mg&#160;: le stock ne concorde pas</span><span class="q-c">78&#160;% de confiance</span></div>
+      <div class="q-row"><span class="q-t">Un lot de 240 périme dans 11 jours</span><span class="q-c">91&#160;% de confiance</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec draft">
+  <span class="tag on-draft">Brouillon&#160;: nouvelle section, variante 2</span>
+  <div class="wrap">
+
+    <div class="kicker">Contrôle du stock</div>
+    <h2>Le stock enregistré n’est pas le stock en rayon.</h2>
+    <p class="lead">SentrIA rapproche le stock de chaque produit de ses ventes et de ses livraisons. Quand les chiffres ne tombent plus juste, il nomme les produits à compter et les classe selon le montant en jeu.</p>
+
+    <div class="v2">
+      <div class="shell">
+
+        <div class="pane-l">
+          <div class="v2-h"><span class="dim">Cinq contrôles à chaque import,</span><span class="on">une seule liste à compter.</span></div>
+          <p class="v2-lead">Chaque import est lu par rapport au précédent. Rien à installer, et aucune colonne supplémentaire pour quatre des cinq contrôles.</p>
+          <div class="v2-chips">
+            <span class="v2-chip">Stock figé</span>
+            <span class="v2-chip">Stock négatif</span>
+            <span class="v2-chip">Écart de comptage</span>
+            <span class="v2-chip">Écart inexpliqué</span>
+            <span class="v2-chip">Dérive régulière</span>
+          </div>
+          <div class="v2-key"><span><i class="dot"></i>Contrôler mon stock</span></div>
+        </div>
+
+        <div class="pane-r">
+          <div class="v2-rh">12 produits ne concordent pas</div>
+          <p class="v2-rlead">Amoxicilline 500&#160;mg, sur vos 6 derniers imports. Le fichier reste à 48 alors que les ventes et les livraisons le ramènent à 14.</p>
+
+        <div class="fig">
+          <svg viewBox="0 0 600 300" role="img" aria-label="Une ligne plate pour le stock enregistré et une ligne descendante pour le stock attendu, l’écart entre les deux s’élargissant sur six imports">
+            <defs>
+              <linearGradient id="limeFade" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#d6ff3f" stop-opacity=".55" />
+                <stop offset="1" stop-color="#d6ff3f" stop-opacity=".08" />
+              </linearGradient>
+            </defs>
+            <g class="mesh faint"><path d="M40 60 V240" /><path d="M65 60 V240" /><path d="M90 60 V240" /><path d="M115 60 V240" /><path d="M140 60 V240" /><path d="M165 60 V240" /><path d="M190 60 V240" /><path d="M215 60 V240" /><path d="M240 60 V240" /><path d="M265 60 V240" /><path d="M290 60 V240" /><path d="M315 60 V240" /><path d="M340 60 V240" /><path d="M365 60 V240" /><path d="M390 60 V240" /><path d="M415 60 V240" /><path d="M440 60 V240" /><path d="M465 60 V240" /><path d="M490 60 V240" /><path d="M515 60 V240" /><path d="M540 60 V240" /></g>
+            <g class="mesh">
+              <path d="M30 60 H560" /><path d="M30 150 H560" /><path d="M30 240 H560" />
+            </g>
+            <path class="wedge" d="M40 90 L540 90 L540 233 L448 195 L346 161 L244 132 L142 107 Z" />
+            <path class="ln-rec" d="M40 90 H540" />
+            <path class="ln-exp" d="M40 90 L142 107 L244 132 L346 161 L448 195 L540 233" />
+            <circle class="node" cx="540" cy="90" r="5" />
+            <circle class="node" cx="540" cy="233" r="5" />
+          </svg>
+          <span class="tagp" style="left:19%;top:19%">Enregistré 48</span>
+          <span class="tagp lime" style="left:57%;top:52%">34 unités manquantes</span>
+          <span class="tagp" style="left:78%;top:88%">Attendu 14</span>
+          <div class="fig-leg">
+            <span class="s-rec"><i></i>Enregistré 48</span>
+            <span class="s-exp"><i></i>Attendu 14</span>
+            <span class="s-gap"><i></i>34 unités manquantes</span>
+          </div>
+        </div>
+          <div class="v2-note">Pas encore disponible. Chiffres d’exemple.</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec nb nb-sand">
+  <span class="tag">En dessous&#160;: Tarifs, section 11</span>
+  <div class="wrap">
+    <div class="nb-k">Offres</div>
+    <h2>Offres et tarifs.</h2>
+    <div class="plans">
+      <span class="plan">Découverte</span>
+      <span class="plan">Pro</span>
+      <span class="plan pick">Business</span>
+      <span class="plan">Entreprise</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
