@@ -70,6 +70,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
 - Agriculture planned features: `content/agri-planned.ts` (copy EN/FR and which activities show them) feeds `components/agri-planned-features.tsx`, placed by the sector page and the four activity routes.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
+- Stock check on the homepage: `content/stock-check.ts` holds the copy and the example rows, each tagged with the alert key it stands for; `components/stock-check.tsx` renders it between Cockpit and Pricing. None of the five checks is live, so both cards say so.
 
 ## Sensitive files and restricted areas
 

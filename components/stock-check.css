@@ -1,0 +1,59 @@
+/* The stock-check section. Built on wc-cards.css: both cards are .wc-card and keep the
+   premium look of DESIGN.md section 15. This file adds only what that file has no class
+   for: the two-up grid, the ranked rows, and the ink variant of the card. */
+
+.sk-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 28px;
+  align-items: start;
+  margin-top: clamp(40px, 5vw, 60px);
+}
+.sk-grid .wc-card { max-width: none; margin: 0; }
+
+/* ranked rows */
+.sk-rows { list-style: none; margin: 22px 0 0; padding: 0; }
+.sk-row { display: grid; grid-template-columns: 1fr auto; gap: 18px; align-items: center; padding: 15px 0; border-top: 1px solid #ececec; }
+.sk-name { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #4a4a4a; }
+.sk-meta { font-size: 13px; color: #9a9a9a; margin-top: 4px; }
+.sk-right { text-align: right; }
+.sk-units { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; color: #4a4a4a; }
+.sk-money { font-size: 13px; color: #9a9a9a; margin-top: 4px; }
+.sk-bar { height: 5px; border-radius: 999px; background: #f1f1f1; box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.07); overflow: hidden; margin-top: 9px; }
+/* The resting state is the finished bar, so no-JS and reduced motion show it filled
+   (DESIGN.md section 14). The reveal is carried by the card's own data-rv. */
+.sk-bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(180deg, #3b3b3b, #151515); }
+.sk-bar.lead i { background: linear-gradient(180deg, #e6ff7a, #c8f12a); }
+
+/* the detail card: the same card on ink, for the one risk opened in full */
+.wc-card.sk-ink {
+  background: linear-gradient(180deg, #15170d, #0b0c08);
+  color: #c9cbbe;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.05), 0 28px 50px -14px rgba(0, 0, 0, 0.5), 0 70px 100px -40px rgba(0, 0, 0, 0.6);
+}
+.sk-ink .wc-lbl { color: #8b8e80; }
+.sk-ink .wc-title { color: #f5f3ea; }
+.sk-ink .wc-sub { color: #8b8e80; }
+.sk-sev { display: inline-flex; align-items: center; font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: #14150f; background: #ffb84d; border-radius: 999px; padding: 5px 12px; margin: 10px 0 12px; }
+.sk-blocks { list-style: none; margin: 22px 0 0; padding: 0; }
+.sk-block { padding: 17px 0; border-top: 1px solid #2a2c23; }
+.sk-k { font-size: 13px; font-weight: 500; color: #8b8e80; margin-bottom: 7px; }
+.sk-v { font-size: 15px; line-height: 1.55; color: #e8e7dd; }
+.sk-conf { display: flex; align-items: baseline; gap: 10px; margin-bottom: 9px; }
+.sk-conf b { font-family: var(--f-display), sans-serif; font-weight: 600; font-size: 30px; letter-spacing: -0.03em; color: #f5f3ea; }
+.sk-conf span { font-size: 14px; color: #8b8e80; }
+.sk-ink .wc-tile { background: rgba(245, 243, 234, 0.08); }
+.sk-ink .wc-tile b { color: #dcdccf; font-size: 15px; }
+.sk-ink .wc-tile.on { background: linear-gradient(180deg, #4a4c3f 0%, #2a2c22 10%, #16170f 55%, #0e0f0b 100%); }
+.sk-ink .wc-foot { color: #7f8275; }
+
+@media (max-width: 980px) {
+  .sk-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 480px) {
+  /* Two columns crowd the product name at phone width. The gap and the money
+     move under the row instead. */
+  .sk-row { grid-template-columns: 1fr; gap: 0; }
+  .sk-right { text-align: left; display: flex; gap: 12px; align-items: baseline; margin-top: 8px; }
+  .sk-money { margin-top: 0; }
+}

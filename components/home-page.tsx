@@ -8,6 +8,7 @@ import { QuickFit, FitSection } from "@/components/fit"
 import { Faq } from "@/components/faq"
 import { Demo } from "@/components/demo"
 import { Compare } from "@/components/compare"
+import { StockCheck } from "@/components/stock-check"
 import {
   Proof,
   Situations,
@@ -42,6 +43,7 @@ export default function HomePage() {
         <Compare />
         <Method />
         <Cockpit />
+        <StockCheck />
         <Pricing />
         <Flow />
         <FitSection />

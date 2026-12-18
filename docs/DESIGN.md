@@ -4,6 +4,7 @@ Scope: the main landing page (`/en`, `/fr`) and the parts of the site it shares:
 and the type, colour, button and motion rules. Not covered here: the Africa pages and the app.
 
 Sources: `components/home-page.tsx` (section order), `components/hero.tsx`, `components/hero-film.tsx`,
+`components/stock-check.tsx` with `content/stock-check.ts`,
 `components/sections.tsx`, `components/fit.tsx`, `components/compare.tsx`, `components/faq.tsx`,
 `components/demo.tsx`, `components/opening.tsx`, `components/header.tsx`, `components/footer.tsx`,
 `components/motion.tsx`; styles in `app/globals.css` and `app/revamp.css`; copy in `content/en-story.ts`.
@@ -33,6 +34,7 @@ Measured at 1440 px. Top to bottom.
 | 8 | Compare | white | "Not a dashboard. A decision layer." | Contrast with a dashboard. |
 | 9 | Method | near-white | "An operational loop, not another dashboard." | Observe, understand, prioritise, act. |
 | 10 | Cockpit | ink | "What needs your attention now." | A ranked queue with percentages. |
+| 10.5 | Stock check | near-white | "Your records and your shelf disagree." | The products whose recorded stock does not agree with their own sales and deliveries, and one of them opened in full. |
 | 11 | Pricing | sand | "Plans and prices." | Four plans. Business is highlighted in lime. |
 | 12 | Flow | #121313 | "From your data to a defended decision." | Three numbered steps (see section 11). |
 | 13 | Sectors | near-white | "Where do you fit in?" | A sector list with a board: tagline, description, three signals, two links. |
@@ -192,6 +194,7 @@ Open conflicts, to decide:
 - Every white card on the site (`.wc-card`, in `components/wc-cards.css`) has one look. It is the founder's standing decision: apply it to every card on every page, and do not ask again.
 - A large soft squircle (48 px radius) with a deep, diffuse shadow. A quiet grey type scale: weight 500, tight tracking, grey labels in sentence case. Small grey chips that fit their text. Hairline dividers.
 - The action is one full-width glossy black pressed button under the chips, with a lime label on the dark pages. It is a style, not a link: the header and footer carry the demo button.
+- One ink variant exists, `.wc-card.sk-ink` in `components/stock-check.css`: the same card, the same type scale and the same button, on an ink ground. It carries the one risk opened in full beside the white list card in the stock-check section. Nothing else uses it.
 - Bars use soft gradients (glossy black, lime for the highlight).
 - Applies to the pharmacy, wholesaler and activity pages, in EN and FR. New cards inherit it by using `.wc-card`.
 
