@@ -139,22 +139,23 @@ the colour it names, and the axis stays with the graph.
 
 ### Variant 7's annotation
 
-The graph is annotated the way the reference annotates its own, and only that
-way: a small white pill holding a number and nothing else, standing on a thin
-white gridline that runs through the ribbon. Three gridlines, a pair of
-numbers on each. Along the top the file's own figure, 48 at every upload;
-along the bottom what that product's sales and deliveries give, 35, then 20,
-then 14. The numbers are set in a mono face (JetBrains Mono, added to the
-Google Fonts request the mockups already make) with tabular, slashed-zero
-figures.
+The pills on the graph are the reference's and hold nothing but a number: a
+small white pill on a thin white gridline that runs through the ribbon. Three
+gridlines, a pair of numbers on each. The numbers are set in a mono face
+(JetBrains Mono, added to the Google Fonts request the mockups already make)
+with tabular, slashed-zero figures.
 
-The words that used to sit inside those pills are gone from the graph. They
-read as three lines under it, each with the colour it names. Nothing below
-the graph changed: the two figures, the three rows and the small grey lines
-keep the copy and the type they had.
+Bare numbers do not say whose they are, so each row is named in plain grey
+text at its left, outside any box: "boxes your file records" above, reading
+48 at every upload, and "boxes its sales and deliveries give" below, reading
+35, then 20, then 14. One line under the graph says what the space between
+them is: 34 boxes nobody can account for.
 
-Below 620 px the six numbers would collide, so the middle pair goes and the
-ends stay.
+Nothing below the graph changed: the two figures, the three rows and the
+small grey lines keep the copy and the type they had.
+
+Below 620 px the middle pair of numbers goes and the two row names drop
+under the graph, each with the colour of its row.
 
 Shipping the mono means a fifth type family on the site. `docs/DESIGN.md`
 section 4 lists four; it would need the mono added, with the note that it is

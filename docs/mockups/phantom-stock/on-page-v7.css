@@ -41,17 +41,16 @@
 .c7-ax{display:flex;justify-content:space-between;font-size:12px;color:#a8a8a8;
   margin-top:16px;padding:0 clamp(26px,2.6vw,34px)}
 
-/* the words sit under the graph, not in it */
-.c7-reads{display:flex;flex-direction:column;gap:8px;
-  margin:16px clamp(26px,2.6vw,34px) 0;font-size:13.5px;color:#8f8f8f}
-.c7-reads>span{display:flex;align-items:baseline}
-.c7-reads>span::before{content:"";flex:0 0 20px;height:8px;border-radius:3px;
-  margin:5px 11px 0 0;background:#dcdcdc}
-.c7-reads>span.rec::before{background:#2e2e2e}
-.c7-reads>span.exp::before{background:#93c214}
-.c7-reads>span.gap::before{background:var(--lime)}
-.c7-reads b{font-family:var(--f-num);font-weight:600;letter-spacing:-.04em;
-  color:#1f2430;font-variant-numeric:tabular-nums;margin-right:6px}
+/* each row of numbers is named in plain text, not in a box */
+.c7-lab{position:absolute;left:clamp(26px,2.6vw,34px);max-width:22%;
+  transform:translateY(-50%);font-size:12.5px;line-height:1.3;color:#8f8f8f}
+.c7-lab.rec{top:13%}
+.c7-lab.exp{top:89%}
+
+/* and the gap between the rows is said once, under the graph */
+.c7-note{margin:14px clamp(26px,2.6vw,34px) 0;font-size:13.5px;color:#8f8f8f}
+.c7-note b{font-family:var(--f-num);font-weight:600;letter-spacing:-.04em;
+  color:#1f2430;font-variant-numeric:tabular-nums}
 
 /* the two figures, with more weight than variant 4 gave them */
 .c4-big{font-weight:700;letter-spacing:-.035em;color:#1a1a1a;
@@ -63,9 +62,19 @@
 @media (max-width:900px){ .card4{border-radius:34px} }
 
 @media (max-width:620px){
-  /* the six numbers no longer clear each other over a narrow ribbon, so the
-     middle pair goes and the ends stay */
+  /* over a narrow ribbon the six numbers and the row names no longer clear
+     each other: the middle pair goes, and the names drop under the graph,
+     each with the colour of its row */
   .c7-n[style*="60.00"]{display:none}
   .c7-n{padding:5px 10px;font-size:12.5px}
-  .c7-reads{font-size:12.5px}
+  /* out of flow, so the numbers on the graph keep their places */
+  .c7-lab{top:100%;transform:none;max-width:none;right:clamp(26px,2.6vw,34px);
+    display:flex;align-items:baseline;font-size:12.5px}
+  .c7-lab.rec{top:100%;margin-top:12px}
+  .c7-lab.exp{top:100%;margin-top:34px}
+  .c7-ax{margin-top:66px}
+  .c7-lab::before{content:"";flex:0 0 18px;height:8px;border-radius:3px;
+    margin:5px 10px 0 0;background:#2e2e2e}
+  .c7-lab.exp::before{background:#93c214}
+  .c7-note{font-size:12.5px}
 }
