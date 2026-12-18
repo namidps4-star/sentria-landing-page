@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation"
 import { AfricaHero } from "@/components/africa-hero"
+import { PharmacyFeatures } from "@/components/pharmacy-features"
 import { ActivityRing } from "@/components/activity-ring"
 import { SectorHubPage, SectorHeroes, sectorText, type HubSectorKey } from "@/components/sector-hub-page"
 import { HEALTH_SECTOR, HEALTH_PHOTO } from "@/content/health-sector"
@@ -53,6 +54,7 @@ export default async function Page({ params }: { params: Params }) {
           <ActivityRing lang="fr" base="" cards={HEALTH_HUB_CARDS} text={TEXT} />
         </section>
         <SectorHeroes hero="health" lang="fr" />
+        <PharmacyFeatures lang="fr" only="phantom" />
         </>
       }
     />

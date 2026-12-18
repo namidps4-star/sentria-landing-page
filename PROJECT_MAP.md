@@ -71,6 +71,7 @@ None in this repository. The header's "Sign in" link goes to `https://app.sentri
 - Sector page addresses: `content/sector-urls.ts` lists each sector's EN and FR slug; the sector pages, their canonical and hreflang, and the sitemap read it.
 - Agriculture planned features: `content/agri-planned.ts` (copy EN/FR and which activities show them) feeds `components/agri-planned-features.tsx`, placed by the sector page and the four activity routes.
 - Africa activity addresses: `content/africa-urls.ts` maps each French activity key to its English slug; `components/activity-ring.tsx` builds links from it.
+- Phantom stock on the pharmacy pages: `content/pharmacy-blocks.ts` holds the block's copy (`key: "phantom"`, first of `PHARMACY_BLOCKS`) and `components/wc-phantom-card.tsx` draws its card from `content/stock-check.ts`, the same source the homepage section reads, so the two cannot drift. `components/pharmacy-features.tsx` places it on the four pharmacy activity routes; its `only` prop renders one block on its own, which the two healthcare sector pages use for this one. Not live yet, so the card and the block both say so.
 - Stock check on the homepage: `content/stock-check.ts` holds the copy and the example rows, each tagged with the alert key it stands for; `components/stock-check.tsx` renders it between Cockpit and Pricing. None of the five checks is live, so both cards say so. Money is held as a USD example figure (`usd`) and shown in the visitor's currency.
 
 ## Sensitive files and restricted areas

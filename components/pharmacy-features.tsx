@@ -2,7 +2,8 @@
 
 import { useEffect, type ReactNode } from "react"
 import { SLOW_STOCK_COPY } from "@/content/pharmacy-features"
-import { PHARMACY_BLOCKS } from "@/content/pharmacy-blocks"
+import { PHARMACY_BLOCKS, type Block } from "@/content/pharmacy-blocks"
+import { WcPhantomCard } from "./wc-phantom-card"
 import { useSiteCurrency } from "./site-currency"
 import { WcSlowStockCard } from "./wc-slow-stock-card"
 import { WcReceivingCard } from "./wc-receiving-card"
@@ -14,8 +15,9 @@ import { BookDemoButton } from "./book-demo-button"
 import "./pharmacy-cards.css"
 
 /* The pharmacy feature blocks: slow stock, the delivery check, supplier delivery times and transfers between branches.
-   Same layout as the wholesaler blocks; each card moves in when it is seen. */
-export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
+   Same layout as the wholesaler blocks; each card moves in when it is seen.
+   `only` renders a single block, for a page that wants one of them on its own. */
+export function PharmacyFeatures({ lang, only }: { lang: "en" | "fr"; only?: Block["key"] }) {
   const currency = useSiteCurrency()
   const c = SLOW_STOCK_COPY[lang]
   const cta = lang === "en" ? "Book a demo →" : "Demander une démo →"
@@ -38,6 +40,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
   }, [])
 
   const cards: Record<string, ReactNode> = {
+    phantom: <WcPhantomCard lang={lang} currency={currency} />,
     receiving: <WcReceivingCard lang={lang} />,
     suppliers: <WcSupplierCard lang={lang} />,
     branches: <PhBranchMap lang={lang} />,
@@ -45,6 +48,7 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
 
   return (
     <section className="wsf" aria-label={lang === "en" ? "Pharmacy features" : "Fonctions pour les pharmacies"}>
+      {!only && (
       <article className="wsf-item">
         <div className="wrap wsf-grid">
           <div className="wsf-text">
@@ -63,7 +67,8 @@ export function PharmacyFeatures({ lang }: { lang: "en" | "fr" }) {
           </figure>
         </div>
       </article>
-      {PHARMACY_BLOCKS.map((f) => (
+      )}
+      {PHARMACY_BLOCKS.filter((f) => !only || f.key === only).map((f) => (
         <article key={f.key} className="wsf-item">
           <div className="wrap wsf-grid">
             <div className="wsf-text">

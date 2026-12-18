@@ -1,11 +1,13 @@
-/* Three more pharmacy feature blocks, after slow stock: the delivery check, real supplier delivery
-   times, and stock sent between branches before it expires. Each matches a check that runs today
-   (health.receiving.*, the learned lead time in the reorder check, health.branch.swap).
-   Example figures, made up.*/
+/* Four more pharmacy feature blocks, after slow stock: phantom stock, the delivery check, real
+   supplier delivery times, and stock sent between branches before it expires. The last three match
+   a check that runs today (health.receiving.*, the learned lead time in the reorder check,
+   health.branch.swap). Phantom stock is the one that is not live yet; its card says so, and its
+   copy and rows come from content/stock-check.ts, the same source the homepage section uses, so
+   the two cannot drift apart. Example figures, made up.*/
 
 type L = "en" | "fr"
 export type Block = {
-  key: "receiving" | "suppliers" | "branches"
+  key: "phantom" | "receiving" | "suppliers" | "branches"
   alt: Record<L, string>
   kicker: Record<L, string>
   h2: Record<L, [string, string]>
@@ -14,6 +16,26 @@ export type Block = {
 }
 
 export const PHARMACY_BLOCKS: Block[] = [
+  {
+    key: "phantom",
+    alt: {
+      en: "Mockup of a stock check: five products whose recorded stock does not agree with their own sales and deliveries, ranked by the value of the gap",
+      fr: "Maquette d’un contrôle du stock : cinq produits dont le stock enregistré ne concorde pas avec leurs ventes et leurs livraisons, classés selon la valeur de l’écart",
+    },
+    kicker: { en: "Phantom stock", fr: "Stock fantôme" },
+    h2: {
+      en: ["Your records and your shelf", "do not agree."],
+      fr: ["Le stock enregistré n’est pas", "le stock en rayon."],
+    },
+    lead: {
+      en: "Each upload is read against the last. SentrIA balances every product’s recorded stock against its own sales and deliveries, names the ones that stop adding up, and ranks them by the money involved, so you count twelve products instead of three thousand.",
+      fr: "Chaque import est lu par rapport au précédent. SentrIA rapproche le stock enregistré de chaque produit de ses ventes et de ses livraisons, nomme ceux dont les chiffres ne tombent plus juste et les classe selon le montant en jeu : vous comptez douze produits au lieu de trois mille.",
+    },
+    note: {
+      en: "Not live yet. It needs your stock file to carry sales and deliveries since the last upload.",
+      fr: "Pas encore disponible. Votre fichier de stock doit porter les ventes et les livraisons depuis le dernier import.",
+    },
+  },
   {
     key: "receiving",
     alt: {
