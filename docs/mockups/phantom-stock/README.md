@@ -137,29 +137,16 @@ variant 4, which section 11 item 2 already settled as elevation, not a halo.
 Below 620 px the three pills become three readings under the graph, each with
 the colour it names, and the axis stays with the graph.
 
-### Variant 7's annotation
+### Variant 7's pills
 
-The pills on the graph are the reference's and hold nothing but a number: a
-small white pill on a thin white gridline that runs through the ribbon. Three
-gridlines, a pair of numbers on each. The numbers are set in a mono face
-(JetBrains Mono, added to the Google Fonts request the mockups already make)
-with tabular, slashed-zero figures.
-
-Bare numbers do not say whose they are, so each row is named in plain grey
-text at its left, outside any box: "boxes your file records" above, reading
-48 at every upload, and "boxes its sales and deliveries give" below, reading
-35, then 20, then 14. One line under the graph says what the space between
-them is: 34 boxes nobody can account for.
-
-Nothing below the graph changed: the two figures, the three rows and the
-small grey lines keep the copy and the type they had.
-
-Below 620 px the middle pair of numbers goes and the two row names drop
-under the graph, each with the colour of its row.
+Only the numbers inside the graph's pills are adapted from the reference: a
+mono face (JetBrains Mono, added to the Google Fonts request the mockups
+already make) with tabular, slashed-zero figures, and the pill chrome set to
+the reference's, a white rounded pill with a hairline edge and a soft shadow.
+The words beside each number stay in Poppins, and nothing below the graph
+changes: the two figures, the three rows and the small grey lines keep the
+copy and the type they had.
 
 Shipping the mono means a fifth type family on the site. `docs/DESIGN.md`
 section 4 lists four; it would need the mono added, with the note that it is
 for figures inside a chart only.
-
-Open, not fixed because it sits outside the graph: at 390 px the "At stake"
-amount breaks across two lines.
