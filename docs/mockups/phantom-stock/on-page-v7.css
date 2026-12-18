@@ -1,15 +1,15 @@
-/* Variant 7: the premium treatment, built on the founder's sales-report
-   reference. One flowing ribbon instead of a plotted line: the top edge is
-   what the file records, the falling edge is what the product's own sales and
-   deliveries give, and the body between them is the stock nobody can account
-   for. A soft lime wash runs under it to the card's edges, white gridlines
-   cut through it, and the readings float on it in white pills. No sub-bands:
-   the fill is one shape with a gradient, so the picture invents no data. */
+/* Variant 7: the graph follows the founder's second reference. One lime line
+   falls from the level the file records to the level its own sales and
+   deliveries give, with the area under it filled and fading out, dashed
+   uprights rising to the line at each upload, and the readings carried in
+   dark pills. The space the fill leaves between the dotted level and the
+   line is the stock nobody can account for: nothing is drawn there, so the
+   picture invents no data. */
 @import url("on-page-v4.css");
 
 /* The numbers inside the graph's pills are set the way the reference sets
-   its own: a mono face with tabular, slashed-zero figures. This is the only
-   place the mono is used; everything else on the card stays in Poppins. */
+   its own: a mono face with tabular figures. This is the only place the mono
+   is used; everything else on the card stays in Poppins. */
 :root{--f-num:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 
 .card4{border-radius:44px;overflow:hidden;
@@ -18,28 +18,32 @@
 .c7-h{font-family:var(--f-display);font-weight:700;font-size:clamp(21px,2vw,27px);
   letter-spacing:-.03em;color:#1f1f1f;line-height:1.12}
 
-/* the ribbon runs to the card's edges, as the reference's does */
+/* the graph runs to the card's edges, as the reference's does */
 .c7-fig{position:relative;margin:22px calc(-1 * clamp(26px,2.6vw,34px)) 6px}
+.c7-chart{position:relative}
 .c7-fig svg{width:100%;height:auto;display:block}
-.c7-grid{stroke:#fff;stroke-width:1.6;stroke-opacity:.85}
-.c7-rec{fill:none;stroke:#2e2e2e;stroke-width:2;stroke-dasharray:1 6;stroke-linecap:round;opacity:.55}
-.c7-exp{fill:none;stroke:#93c214;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
 
-/* the pills: the reference's chrome, and its figures */
+/* the line, its level, its uprights and the head where it comes to rest */
+.c8-grid{stroke:#93a86e;stroke-width:1.5;stroke-dasharray:4 6;
+  stroke-linecap:round;opacity:.75}
+.c8-rec{fill:none;stroke:#2e2e2e;stroke-width:1.8;stroke-dasharray:1 6;
+  stroke-linecap:round;opacity:.5}
+.c8-exp{fill:none;stroke:#8cc61b;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.c8-head{fill:#8cc61b}
+
+/* the pills: the reference's dark capsule, its figure, its wording */
 .c7-pill{position:absolute;transform:translate(-50%,-50%);
-  background:#fff;border-radius:999px;padding:6px 13px;
-  font-size:12.5px;font-weight:600;letter-spacing:-.015em;color:#1f2430;white-space:nowrap;
-  box-shadow:0 0 0 1px rgba(16,18,22,.03),0 1px 2px rgba(16,18,22,.08),
-             0 5px 14px -3px rgba(16,18,22,.18)}
-.c7-pill b{font-family:var(--f-num);font-weight:500;font-size:13px;
+  background:#16190f;border-radius:999px;padding:7px 15px;
+  font-size:12.5px;font-weight:600;letter-spacing:-.015em;color:#fff;white-space:nowrap;
+  box-shadow:0 1px 2px rgba(16,18,22,.16),0 10px 26px -8px rgba(16,18,22,.45)}
+.c7-pill b{font-family:var(--f-num);font-weight:600;font-size:13px;
   letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.c7-pill em{font-style:normal;font-weight:600;color:#1f1f1f;margin-left:6px}
-.c7-pill i{font-style:normal;font-weight:500;color:#9a9a9a;margin-left:7px}
-.c7-pill.rec{left:65%;top:26%}
-.c7-pill.exp{left:62%;top:72%}
-.c7-pill.gap{left:31%;top:37%;background:var(--lime);color:var(--paper);
-  box-shadow:0 1px 2px rgba(16,18,22,.12),0 8px 20px -4px rgba(140,170,20,.5)}
-.c7-pill.gap i{color:#4e5a1c}
+.c7-pill em{font-style:normal;font-weight:600;margin-left:6px}
+.c7-pill i{font-style:normal;font-weight:500;color:rgba(255,255,255,.6);margin-left:7px}
+.c7-pill.rec{left:30%;top:12%}
+.c7-pill.gap{left:59%;top:41%}
+.c7-pill.gap b{color:var(--lime)}
+.c7-pill.exp{left:62%;top:82%}
 
 .c7-ax{display:flex;justify-content:space-between;font-size:12px;color:#a8a8a8;
   margin-top:12px;padding:0 clamp(26px,2.6vw,34px)}
@@ -54,21 +58,22 @@
 @media (max-width:900px){ .card4{border-radius:34px} }
 
 @media (max-width:620px){
-  /* the pills no longer clear each other over a narrow ribbon: they become
+  /* the pills no longer clear each other over a narrow graph: they become
      three readings under it, each with the colour it names, and the axis
      stays with the graph */
-  .c7-pill{position:static;transform:none;display:flex;align-items:baseline;
-    box-shadow:none;background:none;padding:0;font-size:13.5px}
-  .c7-pill.gap{background:none;color:#1f1f1f;box-shadow:none}
-  .c7-pill.gap i{color:#9a9a9a}
+  .c7-chart{display:contents}
   .c7-fig{display:flex;flex-direction:column}
   .c7-fig svg{order:1}
   .c7-ax{order:2;margin-top:10px}
   .c7-reads{order:3;display:flex;flex-direction:column;gap:9px;
     margin:14px clamp(26px,2.6vw,34px) 0}
+  .c7-pill{position:static;transform:none;display:flex;align-items:baseline;
+    background:none;box-shadow:none;padding:0;font-size:13.5px;color:#1f1f1f}
+  .c7-pill i{color:#9a9a9a}
+  .c7-pill.gap b{color:#1f1f1f}
   .c7-reads>span::before{content:"";flex:0 0 20px;height:8px;border-radius:3px;
     margin:5px 10px 0 0;background:#dcdcdc}
   .c7-reads>span.rec::before{background:#2e2e2e}
-  .c7-reads>span.exp::before{background:#93c214}
+  .c7-reads>span.exp::before{background:#8cc61b}
   .c7-reads>span.gap::before{background:var(--lime)}
 }

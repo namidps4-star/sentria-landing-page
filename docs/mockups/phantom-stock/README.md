@@ -112,40 +112,41 @@ Checked at 1440 and 390 in both languages: no sideways scroll.
 
 `on-page-v7-*.html`, `on-page-v7.css` (which imports variant 4's). Built after
 the founder said the card read like a plain report next to the sales-report
-reference. What the reference has and variant 6 did not:
+reference, then reworked against a second reference the founder gave for the
+graph alone: a lime area chart with a dark annotation pill.
 
-- a soft tinted wash under the figure, running to the card's edges;
-- one flowing ribbon instead of a plotted line, with a vertical gradient from
-  pale to deep lime and a blurred copy beneath it for falloff;
-- thin white gridlines cutting through the ribbon;
-- white pills floating on the figure carrying the numbers, in tabular figures,
-  a bold number and a grey word;
-- heavier figures below (weight 700, tighter tracking) against the grey rows.
+What the graph takes from that second reference:
 
-The ribbon is one shape, not stacked bands. The reference's bands are separate
-series; ours would be decoration, so the depth comes from a gradient instead
-and the picture invents no data. The flat top edge is what the file records,
-the falling edge is what the product's own sales and deliveries give, and the
-body between them is the gap.
+- one lime line, 4 px, rounded, coming to rest under a small arrow head;
+- the area under the line filled with a vertical lime gradient that fades
+  toward the axis without disappearing;
+- dashed uprights at each upload, drawn over the fill and stopping at the
+  line;
+- the readings carried in dark capsules: a mono figure, the noun in white,
+  the rest of the sentence in a dimmer white.
 
-**Two rules to weigh.** `docs/DESIGN.md` section 11 bans a glowing halo behind
-an element: the wash is a tinted ground under a figure rather than a halo
-around an object, but it is close enough that it belongs in section 11's open
-conflicts if this variant ships. The card also keeps the layered shadow of
-variant 4, which section 11 item 2 already settled as elevation, not a halo.
+The line starts at the level the file records and falls to the level the
+product's own sales and deliveries give. The dotted dark rule holds the first
+level across the graph, so the white space the fill leaves between the rule
+and the line is the stock nobody can account for. Nothing is drawn in that
+space: the picture invents no data.
 
-Below 620 px the three pills become three readings under the graph, each with
-the colour it names, and the axis stays with the graph.
+The figure of the missing-stock capsule is in lime; the capsule itself is the
+same as the other two, so the three read as one set.
 
-### Variant 7's pills
+Below 620 px the three capsules become three readings under the graph, each
+with the colour it names, and the axis stays with the graph.
 
-Only the numbers inside the graph's pills are adapted from the reference: a
-mono face (JetBrains Mono, added to the Google Fonts request the mockups
-already make) with tabular, slashed-zero figures, and the pill chrome set to
-the reference's, a white rounded pill with a hairline edge and a soft shadow.
-The words beside each number stay in Poppins, and nothing below the graph
-changes: the two figures, the three rows and the small grey lines keep the
-copy and the type they had.
+### The words stay
+
+The wording inside each reading is the founder's and does not change with the
+look: "48 boxes in your file", "14 boxes after its sales and deliveries",
+"34 boxes missing", and their French. Only the capsule's own look follows the
+reference. Nothing below the graph changes: the two figures, the three rows
+and the small grey lines keep the copy and the type they had.
+
+The figures inside the graph are set in JetBrains Mono, added to the Google
+Fonts request the mockups already make, with tabular figures.
 
 Shipping the mono means a fifth type family on the site. `docs/DESIGN.md`
 section 4 lists four; it would need the mono added, with the note that it is
