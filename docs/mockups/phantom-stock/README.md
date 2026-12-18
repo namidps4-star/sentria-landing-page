@@ -134,33 +134,19 @@ around an object, but it is close enough that it belongs in section 11's open
 conflicts if this variant ships. The card also keeps the layered shadow of
 variant 4, which section 11 item 2 already settled as elevation, not a halo.
 
-Below 620 px the gridline numbers no longer clear each other, so the graph
-keeps its shape alone and three readings go under it, each with the colour it
-names. The axis stays with the graph.
+Below 620 px the three pills become three readings under the graph, each with
+the colour it names, and the axis stays with the graph.
 
-### Variant 7's figures
+### Variant 7's pills
 
-The graph carries its numbers the way the reference carries its own. Three
-gridlines cross the ribbon, and each holds a pair of white pills: the file's
-own figure along the top, what the product's sales and deliveries give along
-the bottom. Nothing to read but the numbers, with one small grey label at the
-start of each row saying whose figures they are.
+Only the numbers inside the graph's pills are adapted from the reference: a
+mono face (JetBrains Mono, added to the Google Fonts request the mockups
+already make) with tabular, slashed-zero figures, and the pill chrome set to
+the reference's, a white rounded pill with a hairline edge and a soft shadow.
+The words beside each number stay in Poppins, and nothing below the graph
+changes: the two figures, the three rows and the small grey lines keep the
+copy and the type they had.
 
-The top row reads 48, 48, 48 and the bottom 35, 20, 14. That is the point of
-the picture: the file never moves while the product's own movements fall away
-under it.
-
-Every figure on the card is set in a mono face (JetBrains Mono, added to the
-Google Fonts request the mockups already make) with tabular numerals and a
-slashed zero: the gridline pills, the two figures, the row amounts and the
-numbers inside the small grey lines. Words stay in Poppins. The round
-placeholders are gone: 89 350 became 96,884 XOF, 3 030 became 3,047 products,
-and the three rows read 61,302 / 13,248 / 8,573 XOF.
-
-English groups thousands with a comma, as the reference does. French keeps a
-space, because a comma is the decimal mark there; a mono space is a full
-character advance and reads as a break, so the gap is set in CSS (`.sp`)
-instead of a space character.
-
-Shipping this means a fifth type family on the site. `docs/DESIGN.md`
-section 4 lists four; it would need the mono added, with what it is for.
+Shipping the mono means a fifth type family on the site. `docs/DESIGN.md`
+section 4 lists four; it would need the mono added, with the note that it is
+for figures inside a chart only.
