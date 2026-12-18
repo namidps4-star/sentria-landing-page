@@ -38,6 +38,26 @@ export const STOCK_CHECK = {
   } as L,
   note: { en: "Not live yet. Example figures.", fr: "Pas encore disponible. Chiffres d’exemple." } as L,
 
+  /* The one product opened in full: the three figures that make the gap plain at a glance.
+     The pharmacy card leads with this; the ranked list sits under it. */
+  example: {
+    product: { en: "Amoxicillin 500 mg, box of 16", fr: "Amoxicilline 500 mg, boîte de 16" } as L,
+    recorded: {
+      label: { en: "Your file records", fr: "Votre fichier enregistre" } as L,
+      value: { en: "48 boxes", fr: "48 boîtes" } as L,
+    },
+    expected: {
+      label: { en: "Its sales and deliveries give", fr: "Ses ventes et ses livraisons donnent" } as L,
+      value: { en: "14 boxes", fr: "14 boîtes" } as L,
+    },
+    gap: {
+      label: { en: "Missing", fr: "Manquantes" } as L,
+      value: { en: "34 boxes", fr: "34 boîtes" } as L,
+      usd: 102,
+    },
+    more: { en: "11 more products do not add up", fr: "11 autres produits ne concordent pas" } as L,
+  },
+
   list: {
     label: { en: "Products to count", fr: "Produits à compter" } as L,
     title: { en: "12 products do not add up", fr: "12 produits ne concordent pas" } as L,
