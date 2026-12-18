@@ -24,3 +24,21 @@ it reports a steady leak measured across uploads.
 
 English only, as the other mockups in this folder are. The copy rule about
 English and French moving together covers the site, not a design reference.
+
+## The draft on the page
+
+`on-page-en.html` and `on-page-fr.html` (shared `on-page.css`) show the same two
+cards as a homepage section, with the bottom of Cockpit (section 10, ink) above
+it and the top of Pricing (section 11, sand) below, so the ground rhythm can be
+judged: ink, near-white, sand. The grey and lime chips in the corners name each
+band; they are mockup furniture, not page copy.
+
+Rendered at 1440 and 390 px (`on-page-<lang>-<width>.png`). No sideways scroll
+at 390 in either language; the document measures exactly 390.
+
+Proposed slot: section 10.5, between Cockpit and Pricing. The section adds a
+fifth row to the list, `health.stock.count_gap`, so all five checks appear.
+
+Open copy decision: four of the five checks are gated on the
+`anomaly_detection` capability, which is Business and up. The draft carries no
+tier line, because that gate is not decided. If it stays, the section needs one.

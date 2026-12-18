@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stock check on the homepage, English</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="on-page.css" />
+</head>
+<body>
+
+<!-- the section above, cropped: Cockpit (10), ink -->
+<section class="sec nb nb-ink">
+  <span class="tag on-ink">Above: Cockpit, section 10</span>
+  <div class="wrap">
+    <div class="nb-k">The decision queue</div>
+    <h2>What needs your attention now.</h2>
+    <div class="q">
+      <div class="q-row"><span class="q-t">Cold room 2 is drifting above 8 &deg;C</span><span class="q-c">94% confidence</span></div>
+      <div class="q-row hl"><span class="q-t">Amoxicillin 500 mg: records and shelf disagree</span><span class="q-c">78% confidence</span></div>
+      <div class="q-row"><span class="q-t">A batch of 240 expires in 11 days</span><span class="q-c">91% confidence</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- the draft -->
+<section class="sec draft">
+  <span class="tag on-draft">Draft: new section</span>
+  <div class="wrap">
+
+    <div class="kicker">Stock check</div>
+    <h2>Your records and your shelf disagree.</h2>
+    <p class="lead">SentrIA balances each product's stock against its own sales and deliveries. When the figures stop
+    adding up, it names the products to count and ranks them by the money involved.</p>
+
+    <div class="grid">
+
+      <section class="wc-card">
+        <div class="wc-label">Products to count</div>
+        <div class="wc-title">12 products do not add up</div>
+        <div class="wc-sub">Checked across your last 6 uploads. Ranked by the value of the gap.</div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <div class="r-name">Amoxicillin 500 mg, box of 16</div>
+            <div class="r-meta">Recorded 48, expected 14 after sales and deliveries</div>
+            <div class="bar hi"><i style="width:92%"></i></div>
+          </div>
+          <div class="r-right"><div class="r-gap">34 units</div><div class="r-money">61 200 XOF</div></div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <div class="r-name">Paracetamol 500 mg, box of 20</div>
+            <div class="r-meta">Sold 22 units with no matching stock movement</div>
+            <div class="bar"><i style="width:64%"></i></div>
+          </div>
+          <div class="r-right"><div class="r-gap">22 units</div><div class="r-money">13 200 XOF</div></div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <div class="r-name">Metformin 850 mg, box of 30</div>
+            <div class="r-meta">Recorded stock below zero on 2 of the last 6 uploads</div>
+            <div class="bar"><i style="width:41%"></i></div>
+          </div>
+          <div class="r-right"><div class="r-gap">9 units</div><div class="r-money">8 550 XOF</div></div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <div class="r-name">Oral rehydration salts, sachet</div>
+            <div class="r-meta">Drifts down about 4% each month, steadily</div>
+            <div class="bar"><i style="width:27%"></i></div>
+          </div>
+          <div class="r-right"><div class="r-gap">31 units</div><div class="r-money">6 200 XOF</div></div>
+        </div>
+
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <div class="r-name">Ibuprofen 400 mg, box of 20</div>
+            <div class="r-meta">Counted 60, the record says 74</div>
+            <div class="bar"><i style="width:18%"></i></div>
+          </div>
+          <div class="r-right"><div class="r-gap">14 units</div><div class="r-money">4 200 XOF</div></div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">12 products</span>
+          <span class="chip">89 350 XOF in question</span>
+          <span class="chip">6 uploads compared</span>
+          <span class="chip">3 018 products clean</span>
+        </div>
+
+        <div class="key">Count these 12 products <span class="ar">&rarr;</span></div>
+        <div class="note">Not live yet. Example figures.</div>
+      </section>
+
+      <section class="wc-card dark">
+        <div class="wc-label">Priority 1 of 12</div>
+        <div class="sev">Warning</div>
+        <div class="wc-title">Amoxicillin 500 mg: records and shelf disagree</div>
+        <div class="wc-sub">health.stock.frozen</div>
+
+        <div class="hr"></div>
+        <div class="block">
+          <div class="b-k">Evidence</div>
+          <div class="b-v">Opening stock <b>52</b>, deliveries <b>0</b>, sales <b>38</b>. Closing stock should be
+          <b>14</b>. Your file records <b>48</b>. The same gap opened on <b>4 of the last 6 uploads</b>.</div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="block">
+          <div class="conf"><em>78%</em><span>confidence</span></div>
+          <div class="b-v">Six uploads is enough to see a pattern, not enough to rule out a late sales entry.</div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="block">
+          <div class="b-k">Impact</div>
+          <div class="b-v"><b>61 200 XOF</b> of stock may not be on the shelf. Reorder, cover and expiry alerts for this
+          product are calculated from the recorded figure, so each of them is currently unreliable.</div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="block">
+          <div class="b-k">Recommended action</div>
+          <div class="b-v">Count this product today and enter the counted quantity. If the shelf holds 14, your reorder
+          point has already passed and this product is about to stock out.</div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="block">
+          <div class="b-k">Outcome</div>
+          <div class="b-v">Tell SentrIA what you found. A confirmed gap raises the confidence on this product's next
+          alert, a false one lowers it.</div>
+        </div>
+
+        <div class="chips">
+          <span class="chip">Counted, gap confirmed</span>
+          <span class="chip">Counted, no gap</span>
+          <span class="chip">Not now</span>
+        </div>
+
+        <div class="key">Log the count <span class="ar">&rarr;</span></div>
+        <div class="note">Not live yet. Example figures.</div>
+      </section>
+
+    </div>
+  </div>
+</section>
+
+<!-- the section below, cropped: Pricing (11), sand -->
+<section class="sec nb nb-sand">
+  <span class="tag">Below: Pricing, section 11</span>
+  <div class="wrap">
+    <div class="nb-k">Plans</div>
+    <h2>Plans and prices.</h2>
+    <div class="plans">
+      <span class="plan">Discovery</span>
+      <span class="plan">Pro</span>
+      <span class="plan pick">Business</span>
+      <span class="plan">Enterprise</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
