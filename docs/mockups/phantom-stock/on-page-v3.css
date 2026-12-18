@@ -1,0 +1,26 @@
+/* Variant 3: the shell layout of variant 2 carrying the full content of
+   variant 1. The ranked list on the left, the one risk opened in full on the
+   right. Card internals come from on-page.css, so the content cannot drift
+   away from variant 1. */
+@import url("on-page.css");
+
+.v3{margin-top:clamp(40px,5vw,60px)}
+.shell{
+  background:#fff;border-radius:44px;padding:14px;
+  display:grid;grid-template-columns:1.05fr 1fr;gap:14px;align-items:stretch;
+  box-shadow:0 40px 90px -30px rgba(16,18,22,.3),0 6px 18px rgba(16,18,22,.05);
+}
+.pane{border-radius:32px;padding:clamp(26px,2.8vw,38px);display:flex;flex-direction:column}
+.pane-l{background:#f4f4f2;border:1px solid #e6e6e2}
+.pane-r{background:linear-gradient(180deg,var(--ink-3),var(--ink))}
+
+/* the action sits at the foot of its pane, so the two panes end level */
+.pane .key{margin-top:auto}
+.pane .chips{margin-top:22px}
+/* the pane is a column, so a pill would stretch to its full width */
+.pane .sev{align-self:flex-start}
+
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;border-radius:34px;padding:10px;gap:10px}
+  .pane{border-radius:26px}
+}

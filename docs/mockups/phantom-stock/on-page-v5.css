@@ -1,0 +1,45 @@
+/* Variant 5: nothing to decode. The picture is the sentence. Two labelled
+   bars, one for what the file records and one for what its own sales and
+   deliveries give. The lime part of the second bar is what is missing. */
+@import url("on-page.css");
+
+.v5{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(36px,4vw,52px)}
+.v5-cta{display:inline-flex;align-items:center;gap:9px;margin-top:26px;font-size:15px;font-weight:600;color:var(--tx);border-bottom:1px solid #c9c9cd;padding-bottom:3px}
+
+.card5{background:#fff;border-radius:40px;padding:clamp(26px,2.6vw,34px);
+  box-shadow:0 0 0 1px rgba(0,0,0,.025),0 2px 3px rgba(0,0,0,.04),0 28px 50px -14px rgba(0,0,0,.16),0 70px 100px -40px rgba(0,0,0,.24)}
+.c5-lbl{font-size:12.5px;color:#a0a0a0;font-weight:500}
+.c5-name{font-family:var(--f-display);font-weight:600;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.025em;color:#3f3f3f;margin-top:5px;line-height:1.2}
+
+/* the two bars */
+.c5-bars{margin-top:24px}
+.c5-line + .c5-line{margin-top:18px}
+.c5-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;font-size:14px;color:#6a6a6a}
+.c5-top b{font-weight:600;color:#2e2e2e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c5-track{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-top:8px;background:#f2f2f2}
+.c5-have{background:linear-gradient(180deg,#3b3b3b,#151515)}
+.c5-miss{background:repeating-linear-gradient(135deg,#d6ff3f 0 9px,#c8f12a 9px 18px);
+  display:flex;align-items:center;justify-content:center}
+.c5-miss span{font-size:12px;font-weight:600;color:var(--paper);letter-spacing:-.01em;white-space:nowrap;padding:0 8px}
+
+/* the one sentence under the bars */
+.c5-gap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+  margin-top:22px;padding-top:18px;border-top:1px solid #ececec}
+.c5-gap b{font-size:clamp(20px,2.1vw,25px);font-weight:600;letter-spacing:-.025em;color:#2e2e2e;font-variant-numeric:tabular-nums}
+.c5-gap span{font-size:14px;color:#6a6a6a;font-variant-numeric:tabular-nums}
+
+.c5-more{font-size:14px;color:#6a6a6a;margin-top:26px}
+.c5-rows{list-style:none;margin:10px 0 0;padding:0}
+.c5-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid #ececec;font-size:14.5px;color:#4a4a4a}
+.c5-row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c5-foot{font-size:12px;color:#a0a0a0;margin-top:16px}
+
+@media (max-width:900px){
+  .v5{grid-template-columns:1fr;gap:34px}
+  .card5{border-radius:32px}
+}
+@media (max-width:420px){
+  /* the hatched block gets too narrow to hold its own label */
+  .c5-miss span{display:none}
+  .c5-top{flex-wrap:wrap;gap:4px}
+}

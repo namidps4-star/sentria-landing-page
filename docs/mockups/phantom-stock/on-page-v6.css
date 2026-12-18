@@ -1,0 +1,42 @@
+/* Variant 6: the graph of variant 4 carrying the plain reading of variant 5.
+   The flat line is what the file records, the falling line is what the
+   product's own sales and deliveries give, and the hatched space between
+   them is the stock nobody can account for. Both ends are labelled on the
+   graph, so there is no legend to decode. */
+@import url("on-page-v4.css");
+
+.c6-fig{position:relative;margin:18px 0 4px}
+.c6-fig svg{width:100%;height:auto;display:block;overflow:visible}
+.c6-grid{stroke:#eeeef1;stroke-width:1}
+.c6-rec{fill:none;stroke:#2e2e2e;stroke-width:2.5;stroke-dasharray:6 6;stroke-linecap:round}
+.c6-exp{fill:none;stroke:#b4e021;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.c6-cap{fill:#2e2e2e}
+.c6-cap.lime{fill:#b4e021}
+
+.c6-end{position:absolute;left:66%;max-width:33%;transform:translateY(-50%);font-size:13px;line-height:1.3}
+.c6-end b{display:block;font-weight:600;color:#2e2e2e;font-variant-numeric:tabular-nums}
+.c6-end i{font-style:normal;color:#a0a0a0;font-size:12px}
+.c6-end.rec{top:21%}
+.c6-end.exp{top:79%}
+.c6-mid{position:absolute;left:31%;top:50%;transform:translate(-50%,-50%);
+  background:var(--lime);color:var(--paper);border-radius:999px;padding:6px 12px;
+  font-size:12.5px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.c6-ax{display:flex;justify-content:space-between;width:63%;font-size:12px;color:#a0a0a0;margin-top:10px}
+
+@media (max-width: 560px){
+  /* the labels no longer fit beside the lines: they become two legend rows
+     under the graph, each with the line it names */
+  .c6-end,.c6-mid{position:static;transform:none}
+  /* the labels left the right-hand third: the graph takes it back */
+  .c6-fig{overflow:hidden}
+  .c6-fig svg{width:156%}
+  .c6-ends{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+  .c6-end{max-width:none;display:flex;align-items:baseline;gap:8px}
+  .c6-end::before{content:"";flex:0 0 22px;height:0;margin-top:7px;border-top:3px solid #2e2e2e}
+  .c6-end.rec::before{border-top-style:dashed}
+  .c6-end.exp::before{border-top-color:#b4e021}
+  .c6-end b{display:inline;flex:0 0 auto}
+  .c6-mid{display:inline-flex;margin-top:12px}
+  .c6-ax{width:100%}
+}

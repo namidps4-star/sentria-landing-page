@@ -69,3 +69,41 @@ cards, and the shell is a card holding two cards. It is the reference's whole
 structure, so it cannot be kept without the break. If this variant ships, the
 rule needs an entry in section 11's open conflicts, like the frosted-glass one
 at item 0. Variant 1 does not break it.
+
+## Variant 3: variant 2's shell with the real content
+
+`on-page-v3-*.html`, `on-page-v3.css`. The shell of variant 2 carrying the two
+cards of variant 1 word for word: the five ranked rows on the left pane, the
+priority panel on the right. The card HTML is lifted from the variant 1 files,
+so the content cannot drift between the two.
+
+It inherits variant 2's break of the cards-inside-cards rule, and it is long:
+1696 px tall at 1440 px, against 888 for variant 4.
+
+## Variant 4: the short read
+
+`on-page-v4-*.html`, `on-page-v4.css`. Built after the founder asked for
+something understood at a glance. Text on the left, one card on the right: a
+stacked figure, a pill naming the gap, two figures (how many products to count,
+how much money is at stake) and three products with their amounts. 888 px tall
+at 1440.
+
+## Variant 5: nothing to decode
+
+`on-page-v5-*.html`, `on-page-v5.css`. No chart. One product, two bars of equal
+length: what the file records, and what its own sales and deliveries give. The
+hatched part of the second bar is the stock nobody can account for, labelled on
+the bar. Then the gap in boxes and in money, and the other products that do not
+add up.
+
+## Variant 6: the reading, on the graph
+
+`on-page-v6-*.html`, `on-page-v6.css` (which imports variant 4's). Variant 4's
+card with variant 5's plain reading moved onto the figure itself: a dashed dark
+line ending in "48 boxes, your file records", a falling lime line ending in
+"14 boxes, its sales and deliveries give", and the hatched space between them
+carrying "34 boxes missing". No legend to decode.
+
+Below 560 px the two end labels become legend rows under the graph, each
+showing the line it names, and the graph widens into the space they leave.
+Checked at 1440 and 390 in both languages: no sideways scroll.

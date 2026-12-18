@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Contrôle du stock sur la page d’accueil, variante 5, français</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="on-page-v5.css" />
+</head>
+<body>
+
+<!-- la section au-dessus, recadrée : Cockpit (10), ink -->
+<section class="sec nb nb-ink">
+  <span class="tag on-ink">Au-dessus&#160;: Cockpit, section 10</span>
+  <div class="wrap">
+    <div class="nb-k">La file de décisions</div>
+    <h2>Ce qui requiert votre attention maintenant.</h2>
+    <div class="q">
+      <div class="q-row"><span class="q-t">La chambre froide 2 dérive au-dessus de 8&#160;&deg;C</span><span class="q-c">94&#160;% de confiance</span></div>
+      <div class="q-row hl"><span class="q-t">Amoxicilline 500&#160;mg&#160;: le stock ne concorde pas</span><span class="q-c">78&#160;% de confiance</span></div>
+      <div class="q-row"><span class="q-t">Un lot de 240 périme dans 11 jours</span><span class="q-c">91&#160;% de confiance</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- le brouillon -->
+<section class="sec draft">
+  <span class="tag on-draft">Brouillon&#160;: nouvelle section, variante 5</span>
+  <div class="wrap">
+
+    <div class="v5">
+      <div class="v5-say">
+        <div class="kicker">Contrôle du stock</div>
+        <h2>Le stock enregistré n’est pas le stock en rayon.</h2>
+        <p class="lead">Votre fichier indique 48 boîtes pour ce produit. Ses propres ventes et livraisons en donnent 14. SentrIA trouve cet écart, nomme les produits à compter et les classe selon le montant en jeu.</p>
+        <span class="v5-cta">Voir comment le contrôle fonctionne <span aria-hidden="true">&rarr;</span></span>
+      </div>
+
+      <div class="card5">
+        <p class="c5-lbl">Depuis votre dernier import</p>
+        <p class="c5-name">Amoxicilline 500&#160;mg, boîte de 16</p>
+
+        <div class="c5-bars">
+          <div class="c5-line">
+            <div class="c5-top"><span>Ce que votre fichier enregistre</span><b>48 boîtes</b></div>
+            <div class="c5-track"><i class="c5-have" style="width:100%"></i></div>
+          </div>
+          <div class="c5-line">
+            <div class="c5-top"><span>Ce que ses ventes et livraisons donnent</span><b>14 boîtes</b></div>
+            <div class="c5-track">
+              <i class="c5-have" style="width:29%"></i>
+              <i class="c5-miss" style="width:71%"><span>34 boîtes sans explication</span></i>
+            </div>
+          </div>
+        </div>
+
+        <p class="c5-gap"><b>34 boîtes manquantes</b><span>61 200 XOF de stock</span></p>
+
+        <p class="c5-more">11 autres produits ne concordent pas non plus&#160;:</p>
+        <ul class="c5-rows">
+          <li class="c5-row"><span>Paracétamol 500&#160;mg</span><b>13 200 XOF</b></li>
+          <li class="c5-row"><span>Metformine 850&#160;mg</span><b>8 550 XOF</b></li>
+          <li class="c5-row"><span>Sels de réhydratation orale</span><b>6 200 XOF</b></li>
+        </ul>
+        <p class="c5-foot">Pas encore disponible. Chiffres d’exemple.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- la section en dessous, recadrée : Tarifs (11), sand -->
+<section class="sec nb nb-sand">
+  <span class="tag">En dessous&#160;: Tarifs, section 11</span>
+  <div class="wrap">
+    <div class="nb-k">Offres</div>
+    <h2>Offres et tarifs.</h2>
+    <div class="plans">
+      <span class="plan">Découverte</span>
+      <span class="plan">Pro</span>
+      <span class="plan pick">Business</span>
+      <span class="plan">Entreprise</span>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

@@ -1,0 +1,50 @@
+/* Variant 4: the short read. One card. A stream that fans out as the gap
+   opens, two figures, three products. Built on the founder's sales-report
+   reference, in the site's palette. */
+@import url("on-page.css");
+
+.v4{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;margin-top:clamp(36px,4vw,52px)}
+.v4-say .lead{margin-top:20px}
+.v4-cta{display:inline-flex;align-items:center;gap:9px;margin-top:26px;font-size:15px;font-weight:600;color:var(--tx);text-decoration:none;border-bottom:1px solid #c9c9cd;padding-bottom:3px}
+
+/* the card */
+.card4{background:#fff;border-radius:40px;padding:clamp(26px,2.6vw,34px);
+  box-shadow:0 0 0 1px rgba(0,0,0,.025),0 2px 3px rgba(0,0,0,.04),0 28px 50px -14px rgba(0,0,0,.16),0 70px 100px -40px rgba(0,0,0,.24)}
+.c4-h{font-family:var(--f-display);font-weight:600;font-size:clamp(20px,1.9vw,25px);letter-spacing:-.025em;color:#3f3f3f;line-height:1.15}
+
+/* stream */
+.c4-fig{position:relative;margin:20px 0 6px}
+.c4-fig svg{width:100%;height:auto;display:block}
+.c4-tick{stroke:#e9e9ec;stroke-width:1}
+.c4-pill{position:absolute;right:2%;top:30%;transform:translateY(-50%);
+  background:#fff;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:600;
+  letter-spacing:-.01em;color:#3f3f3f;font-variant-numeric:tabular-nums;
+  box-shadow:0 2px 8px rgba(0,0,0,.14),0 0 0 1px rgba(0,0,0,.04);white-space:nowrap}
+.c4-ax{display:flex;justify-content:space-between;font-size:12px;color:#a0a0a0;margin-top:8px}
+
+/* the two figures */
+.c4-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.c4-lbl{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;color:#3f3f3f}
+.c4-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);flex:none}
+.c4-dot.amber{background:var(--amber)}
+.c4-big{font-size:clamp(26px,2.9vw,34px);font-weight:600;letter-spacing:-.03em;color:#2e2e2e;font-variant-numeric:tabular-nums;margin-top:5px;line-height:1.1}
+.c4-sub{font-size:12.5px;color:#a0a0a0;margin-top:4px}
+
+/* three products */
+.c4-rows{list-style:none;margin:22px 0 0;padding:0}
+.c4-row{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid #ececec;font-size:14.5px;color:#4a4a4a}
+.c4-row b{font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.c4-foot{font-size:12px;color:#a0a0a0;margin-top:16px}
+
+@media (max-width:900px){
+  .v4{grid-template-columns:1fr;gap:34px}
+  .card4{border-radius:32px}
+  .c4-stats{gap:14px}
+}
+
+/* On a narrow card the floating pill runs past the edge and sits on the
+   stream. There it drops under the chart instead. */
+@media (max-width: 620px){
+  .c4-pill{position:static;transform:none;display:inline-block;margin-top:10px;
+    background:#f4f4f2;box-shadow:none}
+}
