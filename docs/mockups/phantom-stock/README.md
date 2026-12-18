@@ -137,6 +137,13 @@ variant 4, which section 11 item 2 already settled as elevation, not a halo.
 Below 620 px the three pills become three readings under the graph, each with
 the colour it names, and the axis stays with the graph.
 
+### The feature's name on the section
+
+The section's label now carries the feature's own name beside it: "Stock
+check" then a lime chip reading "Phantom stock", and in French "Contrôle du
+stock" then "Stock fantôme". Only the label line changed; the headline, the
+lead, the link and the card are as they were.
+
 ### Variant 7's pills
 
 Only the numbers inside the graph's pills are adapted from the reference: a
