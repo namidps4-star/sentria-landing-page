@@ -473,6 +473,30 @@ export const SECTOR_DATA: Record<SectorKey, SectorData> = {
 }
 
 export const SECTOR_PAGE: Record<string, { sector: SectorKey; name: L; desc: L }> = {
+  "pharmacie": {
+    "sector": "health",
+    "name": { "en": "Pharmacy", "fr": "Pharmacie" },
+    "desc": {
+      "en": "Days of stock per product, expiry alerts by batch and what to reorder, for a pharmacy in Africa.",
+      "fr": "Jours de stock par produit, alertes de p\u00e9remption par lot et quoi recommander, pour une pharmacie en Afrique."
+    }
+  },
+  "grossiste-pharma": {
+    "sector": "health",
+    "name": { "en": "Pharma wholesaler", "fr": "Grossiste pharmaceutique" },
+    "desc": {
+      "en": "Short-dated batches, branch transfers and customers drifting away, for a pharmaceutical wholesaler in Africa.",
+      "fr": "Lots \u00e0 date courte, transferts entre agences et clients qui d\u00e9crochent, pour un grossiste pharmaceutique en Afrique."
+    }
+  },
+  "exploitation-agricole": {
+    "sector": "agriculture",
+    "name": { "en": "Farm", "fr": "Exploitation agricole" },
+    "desc": {
+      "en": "Harvest storage, spoilage risk and input expiry, ranked with the evidence, for a farm in Africa.",
+      "fr": "Stockage de r\u00e9colte, risque de d\u00e9t\u00e9rioration et p\u00e9remption des intrants, pour une exploitation agricole en Afrique."
+    }
+  },
   "clinique-hopital": {
     "sector": "health",
     "name": { "en": "Clinic / Hospital", "fr": "Clinique / Hôpital" },
