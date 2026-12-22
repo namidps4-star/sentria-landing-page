@@ -18,7 +18,7 @@ Stack: Next.js 16.4.6, React 19, TypeScript 5.7 (strict), ESLint 9 (`eslint-conf
 | `styles/`, `app/*.css` | Stylesheets. `app/globals.css` and `app/revamp.css` are the homepage's tokens and base styles; `styles/` holds the section partials imported by the layouts. |
 | `public/` | Static files served as-is (photos, icons, email logo). About 60 MB. `public/agri/` holds the photos of the agriculture planned blocks. |
 | `assets/` | Source images. Not served. |
-| `docs/` | `DESIGN.md` (design law for the homepage) and `mockups/` (design references). |
+| `docs/` | `DESIGN.md` (design law for the homepage), `google-search-console.md` (what the code does for search, what a person still has to do in Search Console, and where indexation is decided) and `mockups/` (design references). |
 | `email/` | Outreach email footer (`footer.html`, `footer.txt`). Not part of the build. |
 | `legacy/` | The previous single-page site (`legacy/index.html`). Excluded from lint and types; used as the reference for the content guard. |
 | `tests/e2e/` | Playwright browser suites, run by `scripts/verify.sh` (through `run-all.js`) against the production build. `routes.js` reads every route from the build and the sitemap; `perf.js` checks LCP, CLS, INP and load time against `perf-budget.json`. |
