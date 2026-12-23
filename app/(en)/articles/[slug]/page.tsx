@@ -7,6 +7,7 @@ import { notFound } from "next/navigation"
 import { Header } from "@/components/header"
 import { Footer } from "@/components/sections"
 import { ARTICLE_PAGES, ARTICLES, isLive, liveUpdate, type ArticlePage } from "@/content/articles"
+import { ArticleVisualBlock } from "@/components/article-visual"
 import { ArticleCard } from "@/components/article-card"
 import { ARTICLE_MARKS } from "@/content/article-marks"
 import { ArticleFx } from "@/components/article-fx"
@@ -181,6 +182,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
                     </p>
                   )}
                 </section>
+                {page.visuals?.filter((v) => v.after === si).map((v) => (
+                  <ArticleVisualBlock key={v.title} visual={v} />
+                ))}
                 {si === 1 && page.figures && page.figures.length > 0 && (
                   <figure className="blog-figures">
                     {page.figures.map((f) => (

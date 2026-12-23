@@ -4,6 +4,7 @@ import { FEFO_PAGES } from "./article-pages/fefo"
 import { EXPIRY_WASTE_PAGES } from "./article-pages/expiry-waste"
 import { COLD_CHAIN_PAGES } from "./article-pages/cold-chain"
 import { WHOLESALE_SHORT_DATED_PAGES } from "./article-pages/wholesale-short-dated"
+import { TAG_BY_LOT } from "./article-pages/tag-by-lot"
 
 // Articles page content: the listing (ARTICLES) and the article pages (ARTICLE_PAGES).
 
@@ -118,6 +119,18 @@ export const ARTICLES: Article[] = [
     image: "/articles/rfid-device.jpg",
   },
   {
+    id: "tag-pharmacy-stock-by-lot",
+    sector: "health",
+    dept: "pharmacy",
+    tag: { en: "Health › Pharmacy", fr: "Santé › Pharmacie" },
+    title: {
+      en: "How to tag pharmacy stock by lot, and type each date once",
+      fr: "Étiqueter le stock d’une pharmacie par lot, et saisir chaque date une seule fois",
+    },
+    minutes: 5,
+    image: "/articles/rfid-pharmacist-aisle.jpg",
+  },
+  {
     id: "pharmacy-stock-outs",
     sector: "health",
     dept: "pharmacy",
@@ -130,6 +143,30 @@ export const ARTICLES: Article[] = [
     image: "/articles/pharm.jpg",
   },
 ]
+
+/** A drawing or table placed full width after the section with index `after`. Its text is in the article's own language. */
+export type ArticleVisual =
+  | {
+      kind: "lots"
+      after: number
+      title: string
+      caption: string
+      labels: { delivery: string; sort: string; typeOnce: string }
+      groups: { product: string; lot: string; expiry: string; boxes: number; boxesLabel: string; tags: string[] }[]
+    }
+  | {
+      kind: "table"
+      after: number
+      title: string
+      caption: string
+      head: string[]
+      /** Columns shown in a monospace face, such as tag ids and lots. */
+      mono?: number[]
+      /** Columns dropped on a phone, so the table fits without sideways scrolling. */
+      hideSm?: number[]
+      /** `tone` turns the last cell of the row into a coloured status. */
+      rows: { cells: string[]; tone?: "ok" | "warn" | "bad" }[]
+    }
 
 // The two article pages. One URL per language, each with its own text.
 export type ArticlePage = {
@@ -152,10 +189,11 @@ export type ArticlePage = {
   publishAt?: string
   sources?: { label: string; url: string }[]
   figures?: { src: string; alt: string }[]
+  visuals?: ArticleVisual[]
 }
 
 
-export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES, ...COLD_CHAIN_PAGES, ...WHOLESALE_SHORT_DATED_PAGES]
+export const ARTICLE_PAGES: ArticlePage[] = [...PHARMACY_STOCK_COUNT, ...PHARMACY_STOCK_OUTS, ...FEFO_PAGES, ...EXPIRY_WASTE_PAGES, ...COLD_CHAIN_PAGES, ...WHOLESALE_SHORT_DATED_PAGES, ...TAG_BY_LOT]
 
 
 /* Text changes that go live on a set date, without a new deploy. Until `from`

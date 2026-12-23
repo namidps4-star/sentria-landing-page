@@ -9,6 +9,12 @@ export const ARTICLE_MARKS: Record<string, string[]> = {
     "les livraisons des grossistes peuvent prendre une à deux semaines",
     "où les étiquettes RFID trouvent leur place",
   ],
+  "tag-pharmacy-stock-by-lot": ["only a number", "once per group", "tag every box in it"],
+  "etiqueter-le-stock-par-lot": [
+    "n'est qu'un numéro",
+    "une seule fois par groupe",
+    "étiqueter chaque boîte du groupe",
+  ],
   "pharmacy-stock-outs": ["no longer covers sales until the next delivery", "the sale is lost", "the stock was falling for days"],
   "ruptures-de-stock-en-pharmacie": [
     "ne couvre plus les ventes jusqu'à la prochaine livraison",
