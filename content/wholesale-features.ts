@@ -22,8 +22,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "SentrIA classe vos produits par valeur, en classe A, B ou C. La classe A est comptée chaque semaine, la classe C est commandée à la demande.",
     },
     note: {
-      en: "",
-      fr: "",
+      en: "Not live yet.",
+      fr: "Pas encore disponible.",
     },
   },
   {
@@ -56,8 +56,8 @@ export const WHOLESALE_FEATURES: WholesaleFeature[] = [
       fr: "Chaque lot périmé est rapproché du relevé de retour du distributeur. SentrIA signale la date limite à temps : l’avoir est réclamé au lieu d’être passé en perte.",
     },
     note: {
-      en: "",
-      fr: "",
+      en: "Not live yet.",
+      fr: "Pas encore disponible.",
     },
   },
   {
